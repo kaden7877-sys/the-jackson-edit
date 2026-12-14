@@ -433,3 +433,21 @@ html.lb-open .totop{opacity:0;pointer-events:none}
 #lbcount{font-variant-numeric:tabular-nums}
 .ph.has-note:has(.note.scrim)::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;pointer-events:none;background:linear-gradient(to top,rgba(12,22,28,.5),rgba(12,22,28,0));border-radius:0 0 inherit inherit}
 .note.scrim{z-index:1}
+
+/* r25 each note gets its own hand */
+.note svg{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(10,30,60,.5));flex:none}
+.note.n-cat{left:auto;right:5%;top:5%;bottom:auto;flex-direction:column;align-items:flex-end;text-align:right;gap:.15em;transform:rotate(3deg);transform-origin:100% 0;font-size:clamp(12px,7.4cqw,25px)}
+.note.n-cat svg{order:0;width:2.6em;height:2.1em;margin:0 1.2em 0 0}
+.mo .note.n-cat{transform:rotate(3deg) translateY(-8px)}
+.mo .card.in .note.n-cat{transform:rotate(3deg)}
+.note.n-iguana{top:6%;bottom:auto;left:5%;align-items:flex-start;gap:.2em;transform:rotate(-5deg);transform-origin:0 0;font-size:clamp(13px,6.8cqw,28px)}
+.note.n-iguana svg{order:0;width:2.9em;height:2em;margin:.7em 0 0 .1em}
+.mo .note.n-iguana{transform:rotate(-5deg) translateY(-8px)}
+.mo .card.in .note.n-iguana{transform:rotate(-5deg)}
+.note.n-gull{left:auto;right:5%;bottom:5%;align-items:flex-end;text-align:right;gap:.1em;transform:rotate(2deg);transform-origin:100% 100%;font-size:clamp(12px,7.4cqw,25px)}
+.note.n-gull{flex-direction:column}
+.note.n-gull svg{order:0;width:2.5em;height:1.8em;margin:0 3.2em .1em 0}
+.mo .note.n-gull{transform:rotate(2deg) translateY(8px)}
+.mo .card.in .note.n-gull{transform:rotate(2deg)}
+@media (prefers-reduced-motion:reduce){.note.n-cat{transform:rotate(3deg)!important}.note.n-iguana{transform:rotate(-5deg)!important}.note.n-gull{transform:rotate(2deg)!important}}
+.note.n-iguana{top:12%;left:6%}
