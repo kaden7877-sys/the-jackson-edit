@@ -374,3 +374,21 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .form-msg:empty{display:none}
 .form-msg.err{color:#9B2C2C}
 .form .btn[disabled]{opacity:.6;pointer-events:none}
+
+/* r21 one look everywhere + the pelican note */
+/* cards: same frosted frame on every device (no per-device blur differences) */
+.card a,.card a:hover{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.46))!important}
+/* filter bar: the same floating glass pill on phones as on desktop */
+@media (max-width:760px){
+ .chips{width:auto;max-width:100%;margin:22px 0 18px;border-radius:99px;border:1px solid var(--gbd);padding:4px;top:70px}
+ .chip{height:36px;padding:0 13px;font-size:13px}
+}
+/* the note, written onto the pelican photo */
+.ph.has-note{position:relative;container-type:inline-size}
+.note{position:absolute;left:4.5%;bottom:6%;display:flex;align-items:flex-end;gap:.3em;pointer-events:none;
+ font-family:var(--serif);font-style:italic;line-height:1.08;color:#fff;font-size:clamp(12px,6.4cqw,24px);
+ text-shadow:0 1px 2px rgba(10,30,60,.45),0 4px 18px rgba(10,30,60,.35);transform:rotate(-3deg);transform-origin:0 100%}
+.note svg{order:2;flex:none;width:2.4em;height:1.6em;margin:0 0 1.5em -.1em;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(10,30,60,.5))}
+.mo .note{opacity:0;transform:rotate(-3deg) translateY(8px);transition:opacity 1s var(--ease) .5s,transform 1s var(--ease) .5s}
+.mo .card.in .note{opacity:1;transform:rotate(-3deg)}
+@media (prefers-reduced-motion:reduce){.note{opacity:1!important;transform:rotate(-3deg)!important}}
