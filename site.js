@@ -147,11 +147,14 @@
  var d=document,lb=d.getElementById('lb'),grid=d.getElementById('grid');if(!lb||!grid)return;
  var img=d.getElementById('lbi'),t=d.getElementById('lbt'),c=d.getElementById('lbc'),l=d.getElementById('lbl'),
   cards=[].slice.call(grid.querySelectorAll('.card')),list=[],k=0,back=null;
+ var cnt=d.getElementById('lbcount');
  function vis(){return cards.filter(function(x){return !x.hidden})}
  function show(i){
   k=(i+list.length)%list.length;var a=list[k].querySelector('a'),im=a.querySelector('img');
   img.classList.add('ld');img.onload=function(){img.classList.remove('ld')};
-  img.src=im.currentSrc||im.src;img.alt=im.alt;
+  img.src=im.dataset.full||im.currentSrc||im.src;img.alt=im.alt;
+  if(cnt)cnt.textContent=(k+1)+' of '+list.length;
+  [k+1,k-1].forEach(function(j){var q=list[(j+list.length)%list.length].querySelector('img');if(q&&q.dataset.full){var pre=new Image();pre.src=q.dataset.full}});
   t.textContent=a.querySelector('.cap b').textContent;c.textContent=a.querySelector('.cap i').textContent;
   l.href=a.href;l.setAttribute('aria-label','Available as a print: '+t.textContent+' on Fine Art America (opens in a new tab)');
   if(img.complete)img.classList.remove('ld');
@@ -192,5 +195,20 @@
    .then(function(r){return r.json().catch(function(){return {ok:false}})})
    .then(function(j){if(j.ok){location.href='/thanks'}else{throw new Error(j.error||'')}})
    .catch(function(err){m.textContent=err.message||"Sorry, your message couldn't be sent. Please try again.";m.className='form-msg err';b.disabled=false;b.textContent='Send message'});
+ });
+})();
+
+/* r22 tilt + back to top */
+(function(){
+ var d=document,W=window,rm=W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var tt=d.getElementById('totop');
+ if(tt){var on=false;function chk(){var s=(W.scrollY||0)>W.innerHeight*1.2;if(s!==on){on=s;tt.classList.toggle('show',s)}}
+  W.addEventListener('scroll',chk,{passive:true});chk();
+  tt.addEventListener('click',function(e){e.preventDefault();W.scrollTo({top:0,behavior:rm?'auto':'smooth'})});}
+ if(rm||!W.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ d.querySelectorAll('.card a').forEach(function(a){
+  a.addEventListener('pointermove',function(e){var r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   a.classList.add('tilt');a.style.transform='translateY(-5px) rotateX('+(-y*5).toFixed(2)+'deg) rotateY('+(x*6).toFixed(2)+'deg)'});
+  a.addEventListener('pointerleave',function(){a.classList.remove('tilt');a.style.transform=''});
  });
 })();

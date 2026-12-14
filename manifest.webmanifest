@@ -1,0 +1,14 @@
+{
+  "name": "The Jackson Edit",
+  "short_name": "Jackson Edit",
+  "description": "Fine art photography by Kaden Jackson, Atlantic Beach, Florida.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F1EC",
+  "theme_color": "#F3F1EC",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
