@@ -369,3 +369,8 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){.slide img{transform:none;transition:none}}
 .stage.quick .slide,.stage.quick .slide.on{transition:opacity .28s var(--ease),visibility 0s}
 .stage.quick .slide img{transition:none;transform:none}
+/* r20 contact form status */
+.form-msg{margin:0;font-size:14px;color:var(--mute);min-height:0}
+.form-msg:empty{display:none}
+.form-msg.err{color:#9B2C2C}
+.form .btn[disabled]{opacity:.6;pointer-events:none}

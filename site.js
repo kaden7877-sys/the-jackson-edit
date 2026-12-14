@@ -177,3 +177,20 @@
  img.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(dx<0?k+1:k-1);else if(dy>90)close()},{passive:true});
 })();
+
+/* r20 contact form: send without leaving the page, show friendly errors */
+(function(){
+ var f=document.getElementById('cform');if(!f||!window.fetch)return;
+ var m=document.getElementById('cmsg'),b=f.querySelector('button[type=submit]');
+ if(/[?&]error=1/.test(location.search)){m.textContent="Sorry, that didn't go through. Please try again.";m.className='form-msg err'}
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!f.reportValidity()){return}
+  var d={};new FormData(f).forEach(function(v,k){d[k]=v});
+  b.disabled=true;b.textContent='Sending…';m.textContent='';m.className='form-msg';
+  fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+   .then(function(r){return r.json().catch(function(){return {ok:false}})})
+   .then(function(j){if(j.ok){location.href='/thanks'}else{throw new Error(j.error||'')}})
+   .catch(function(err){m.textContent=err.message||"Sorry, your message couldn't be sent. Please try again.";m.className='form-msg err';b.disabled=false;b.textContent='Send message'});
+ });
+})();
