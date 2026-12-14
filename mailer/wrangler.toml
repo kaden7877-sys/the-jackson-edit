@@ -1,0 +1,17 @@
+# Contact form mailer for thejacksonedit.co.
+# The destination address is a secret (CONTACT_TO) stored in Cloudflare,
+# not in this public repository.
+name = "jackson-contact"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+routes = [
+  { pattern = "thejacksonedit.co/api/contact", zone_name = "thejacksonedit.co" },
+  { pattern = "www.thejacksonedit.co/api/contact", zone_name = "thejacksonedit.co" }
+]
+
+send_email = [
+  { name = "EMAIL" }
+]

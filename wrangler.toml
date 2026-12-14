@@ -1,6 +1,0 @@
-name = "the-jackson-edit"
-pages_build_output_dir = "."
-compatibility_date = "2026-12-01"
-
-[[send_email]]
-name = "EMAIL"
