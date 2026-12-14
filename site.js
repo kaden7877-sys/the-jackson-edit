@@ -39,7 +39,7 @@
  function load(k){var im=sl[(k+n)%n].querySelector('img');if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src')}}
  function show(k){
   sl[i].classList.remove('on');sl[i].setAttribute('aria-hidden','true');
-  i=(k+n)%n;load(i);load(i+1);
+  i=(k+n)%n;load(i);load(i+1);load(i+2);
   sl[i].classList.add('on');sl[i].setAttribute('aria-hidden','false');
   rn.textContent=(i<9?'0':'')+(i+1);rt.textContent=sl[i].dataset.t;
   left=T;t0=performance.now();setBar(0);
@@ -48,7 +48,7 @@
  var sc=d.getElementById('scrub'),kn=d.getElementById('knob'),drag=false;
  function setBar(p){var f=(i+Math.max(0,Math.min(1,p)))/n;rp.style.transform='scaleX('+f+')';if(kn)kn.style.left=(f*100)+'%'}
  function tick(now){
-  if(!paused&&vis){var p=1-(left-(now-t0))/T;if(p>=1){show(i+1);p=0}setBar(p)}
+  if(!paused&&vis){var p=1-(left-(now-t0))/T;if(p>=1){var nx=sl[(i+1)%n].querySelector('img');if(nx.complete&&nx.naturalWidth){show(i+1);p=0}else{load(i+1);p=1}}setBar(p)}
   raf=requestAnimationFrame(tick);
  }
  function setPause(p){
