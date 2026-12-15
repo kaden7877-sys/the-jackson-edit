@@ -17,32 +17,38 @@
  "colorful-buildings-by-the-sea": {
   "place": "U.S. Virgin Islands",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM"
+  "lens": "EF 17\u201340mm f/4L USM",
+  "title": "Harbor hillside"
  },
  "iguana-by-the-rocky-shoreline": {
   "place": "U.S. Virgin Islands",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM"
+  "lens": "EF 17\u201340mm f/4L USM",
+  "title": "Iguana"
  },
  "wild-donkeys-on-a-mountain-trail": {
   "place": "St. John, U.S. Virgin Islands",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM"
+  "lens": "EF 17\u201340mm f/4L USM",
+  "title": "Donkeys on St. John"
  },
  "tall-cacti-under-a-clear-sky": {
   "place": "U.S. Virgin Islands",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM"
+  "lens": "EF 17\u201340mm f/4L USM",
+  "title": "Cactus"
  },
  "seaside-pool-and-distant-islands": {
   "place": "U.S. Virgin Islands",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM"
+  "lens": "EF 17\u201340mm f/4L USM",
+  "title": "Pool deck"
  },
  "vibrant-rooster": {
   "place": "U.S. Virgin Islands",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm"
+  "lens": "EF 70\u2013200mm",
+  "title": "Rooster"
  },
  "shoreline-walk": {
   "place": "Atlantic Beach, FL"
@@ -51,7 +57,8 @@
   "place": "Atlantic Beach, FL"
  },
  "dusk": {
-  "place": "Atlantic Beach, FL"
+  "place": "Atlantic Beach, FL",
+  "title": "Daybreak"
  },
  "glints": {
   "place": "Atlantic Beach, FL"
@@ -68,42 +75,50 @@
  "sunset-over-tranquil-ocean": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM"
+  "lens": "EF 17\u201340mm f/4L USM",
+  "title": "Mirror sand"
  },
  "sunset-over-ocean-waves": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM"
+  "lens": "EF 17\u201340mm f/4L USM",
+  "title": "Cloud bank"
  },
  "seagull-strolling-on-sandy-beach": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm"
+  "lens": "EF 70\u2013200mm",
+  "title": "Gull on the move"
  },
  "sanderling-bathing-in-the-tide": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm"
+  "lens": "EF 70\u2013200mm",
+  "title": "Sanderling"
  },
  "bird-in-shimmering-water": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm"
+  "lens": "EF 70\u2013200mm",
+  "title": "Shorebird"
  },
  "refreshing-ocean-waves": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm"
+  "lens": "EF 70\u2013200mm",
+  "title": "Foam"
  },
  "two-pelicans-soaring": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm"
+  "lens": "EF 70\u2013200mm",
+  "title": "Pelicans"
  },
  "beach-house-in-the-dunes": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM"
+  "lens": "EF 17\u201340mm f/4L USM",
+  "title": "Dune house"
  },
  "golden-hour-plate": {
   "place": "Atlantic Beach, FL"
@@ -111,7 +126,8 @@
  "cargo-ship-on-open-water": {
   "place": "Mayport, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm"
+  "lens": "EF 70\u2013200mm",
+  "title": "Cargo ship"
  },
  "storm-over-the-marsh": {
   "place": "Jacksonville, FL",
@@ -121,7 +137,8 @@
  "field-with-wildflowers": {
   "place": "Jacksonville, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM"
+  "lens": "EF 17\u201340mm f/4L USM",
+  "title": "Marsh wildflowers"
  },
  "egret-in-the-pines": {
   "place": "Northeast Florida"
@@ -129,12 +146,14 @@
  "egret-with-catch": {
   "place": "Northeast Florida",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm"
+  "lens": "EF 70\u2013200mm",
+  "title": "Egret with breakfast"
  },
  "duck-standing-in-clear-water": {
   "place": "Northeast Florida",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm"
+  "lens": "EF 70\u2013200mm",
+  "title": "Duck"
  },
  "wings-open": {
   "place": "Northeast Florida"
@@ -142,22 +161,26 @@
  "dewy-orange-flower": {
   "place": "Northeast Florida",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM"
+  "lens": "EF 17\u201340mm f/4L USM",
+  "title": "Orange canna"
  },
  "vibrant-red-seed-pods": {
   "place": "Northeast Florida",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM"
+  "lens": "EF 17\u201340mm f/4L USM",
+  "title": "Red seed pods"
  },
  "tabby-cat-in-sunlight": {
   "camera": "Canon EOS Rebel T3i",
   "lens": "EF 17\u201340mm f/4L USM",
-  "place": "Atlantic Beach, FL"
+  "place": "Atlantic Beach, FL",
+  "title": "Tabby"
  },
  "black-and-white-cat-profile": {
   "camera": "Canon EOS Rebel T3i",
   "lens": "EF 17\u201340mm f/4L USM",
-  "place": "Atlantic Beach, FL"
+  "place": "Atlantic Beach, FL",
+  "title": "Tuxedo cat"
  },
  "vacancy": {
   "place": "Manitou Springs, CO"

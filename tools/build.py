@@ -31,6 +31,7 @@ for p in base:
     r = dict(p); r.update(s)
     r.setdefault('collection', p.get('collection'))
     over = places.get(r['slug'], {})
+    r['orig_title'] = r['title']
     r['title'] = over.get('title', r['title'])
     r['place'] = over.get('place')
     x = exif.get(s.get('orig') or '', None)
@@ -89,7 +90,6 @@ FOOT = f'''<footer class="foot"><div class="wrap foot-in">
  <a class="mark" href="/">The Jackson Edit</a>
  <p>Fine art photography by Kaden Jackson · Atlantic Beach, Florida</p>
  <p class="foot-links"><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a><a class="quiet" href="{FAA}" target="_blank" rel="noopener">Prints ↗</a></p>
- <p class="aside">All birds appear courtesy of themselves.</p>
  <p class="small">© Kaden Jackson. All photographs are protected by copyright. <a class="u" href="/licensing">Using a photo</a> · <a class="u" href="/faq">FAQ</a> · <a class="u" href="/press">Press</a></p>
 </div></footer>'''
 
@@ -152,7 +152,7 @@ for i, r in enumerate(order):
     orient = 'Square' if abs(r['w'] - r['h']) < 20 else ('Vertical' if r['h'] > r['w'] else 'Horizontal')
     rows.append(('Format', orient))
     spec = ''.join(f'<div><dt>{k}</dt><dd>{v if k in ("Focal length","Date","Place","Collection") else e(str(v)) if v else "—"}</dd></div>' for k, v in rows)
-    notes = explain(x) if x else []
+    notes = []
     expl = ''
     if notes:
         expl = '<section class="pd-why rv"><p class="eyebrow">The settings, in plain English</p><ul>' + ''.join(f'<li>{e(t)}</li>' for t in notes) + '</ul></section>'
@@ -209,9 +209,8 @@ cams = Counter((r['x'] or {}).get('camera') for r in order if r['x'])
 dated = [when(r['x']) for r in order if r['x'] and r['x'].get('date')]
 early = sum(1 for w in dated if w['d'].hour < 10)
 idx = head('Index of photographs', f'Every photograph on The Jackson Edit in one list: {n} photographs with their stories, camera settings and color palettes.', '/photos') + f'''<main id="main" class="wrap lst">
-<header class="lst-head"><p class="eyebrow">Index</p><h1>Every <em>photograph</em>.</h1>
-<p>All {n} photographs on the site, each with its own page: the story behind it, the camera settings, the time of day and the colors that make it up.</p>
-<ul class="facts"><li><b>{n}</b><span>photographs</span></li><li><b>{len(cols)}</b><span>collections</span></li><li><b>{len(cams)}</b><span>cameras</span></li><li><b>{early} of {len(dated)}</b><span>dated shots taken before 10 am</span></li></ul></header>
+<header class="lst-head"><p class="eyebrow">Index</p><h1>All the <em>photos</em>.</h1>
+<p>Every photo on the site in one list. Tap one for the story and the camera details.</p></header>
 <ol class="ix">{''.join(items)}</ol>
 </main>
 ''' + tail()
@@ -240,8 +239,8 @@ for p in posts:
     write(f"notes/{p['slug']}.html", body)
     cards.append(f'<li class="rv"><a href="/notes/{p["slug"]}"><span class="ph" style="aspect-ratio:4/3"><img src="{feat["src"]}" alt="" loading="lazy" decoding="async"></span><span class="nl-t"><i>{datetime.date.fromisoformat(p["date"]).strftime("%b %-d, %Y")} · {p["mins"]} min</i><b>{e(p["title"])}</b><span>{e(p["dek"])}</span></span></a></li>')
 write('notes/index.html', head('Field notes', 'Short notes from behind the camera: light, timing, gear and the stories behind the photographs.', '/notes/') + f'''<main id="main" class="wrap lst">
-<header class="lst-head"><p class="eyebrow">Field notes</p><h1>Notes from <em>behind the camera</em>.</h1>
-<p>Short pieces on light, timing, gear and the habits behind the photographs. Written for anyone curious about how a picture came to be.</p></header>
+<header class="lst-head"><p class="eyebrow">Field notes</p><h1><em>Notes</em></h1>
+<p>A few short write-ups about how some of these photos happened.</p></header>
 <ul class="nl">{''.join(cards)}</ul>
 </main>
 ''' + tail())
@@ -265,14 +264,17 @@ write('sitemap.xml', '\n'.join(sm) + '\n')
 s = V
 for r in order:
     if r['set'] == 'portfolio':
-        s = re.sub(r'(<figure class="slide[^"]*"(?: data-mstart)? data-t="' + re.escape(e(r['title'], quote=True)) + r'")(?: data-p="[^"]*")?', r'\1 data-p="' + r['url'] + '"', s, count=1)
+        s, k = re.subn(r'(<figure class="slide[^"]*"(?: data-mstart)? data-t=")(?:' + re.escape(e(r['orig_title'], quote=True)) + '|' + re.escape(e(r['title'], quote=True)) + r')("[^>]*?)(?: data-p="[^"]*")?( aria-hidden)', lambda m: m.group(1) + e(r['title'], quote=True) + m.group(2) + f' data-p="{r["url"]}"' + m.group(3), s, count=1)
+        assert k == 1, r['title']
     else:
         s, k = re.subn(r'(<li class="card" data-tags="[^"]+")(?: data-p="[^"]*")?><a href="(?:' + re.escape(e(r['faa'], quote=True)) + '|' + re.escape(r['url']) + r')"[^>]*>',
                        lambda m: f'{m.group(1)} data-p="{r["url"]}"><a href="{r["url"]}" aria-label="{e(r["title"])}: story and details">', s, count=1)
         assert k == 1, r['title']
+        if r['title'] != r['orig_title']:
+            s = s.replace(f'<b>{e(r["orig_title"], quote=False)}</b><i>', f'<b>{e(r["title"], quote=False)}</b><i>', 1)
 s = s.replace('<p id="rt" class="title"', '<p id="rt" class="title"')
 s = re.sub(r'<p class="title" id="rt" aria-live="polite">(?:<a[^>]*>)?([^<]*)(?:</a>)?</p>', lambda m: f'<p class="title" id="rt" aria-live="polite"><a id="rtl" href="{order[0]["url"]}">{m.group(1)}</a></p>', s, count=1)
-s = s.replace('<p>Tap any photograph to see it larger.</p>', '<p>Tap any photograph for its story and details.</p>')
+s = s.replace('Tap any photograph to see it larger.', 'Tap any photo for the story behind it.')
 open(os.path.join(ROOT, 'index.html'), 'w').write(s)
 for f in ['index.html', 'contact.html', 'thanks.html', '404.html']:
     p = os.path.join(ROOT, f); t = open(p).read()

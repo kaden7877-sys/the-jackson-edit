@@ -1,7 +1,7 @@
 {
  "DSC_0053.jpg": {
-  "camera": "NIKON D3200",
-  "lens": "55\u2013200mm f/4\u20135.6",
+  "camera": "Nikon D3200",
+  "lens": "Nikkor 55–200mm f/4–5.6",
   "fl": 200,
   "fl35": 300,
   "shutter": "1/1250",
@@ -11,7 +11,7 @@
  },
  "IMG_0084.jpg": {
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 75\u2013300mm f/4\u20135.6 IS USM",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
   "fl": 140,
   "fl35": 224,
   "shutter": "1/1250",
@@ -21,7 +21,7 @@
  },
  "IMG_0245.jpg": {
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 75\u2013300mm f/4\u20135.6 IS USM",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
   "fl": 75,
   "fl35": 120,
   "shutter": "1/125",
@@ -31,7 +31,7 @@
  },
  "IMG_0413.jpg": {
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 75\u2013300mm f/4\u20135.6 IS USM",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
   "fl": 145,
   "fl35": 232,
   "shutter": "1/1250",
@@ -71,7 +71,7 @@
  },
  "IMG_1569.JPG": {
   "camera": "iPhone 15",
-  "lens": "Main camera (26mm equiv.)",
+  "lens": "iPhone main camera",
   "fl": 5.96,
   "fl35": 26,
   "shutter": "1/320",
@@ -81,7 +81,7 @@
  },
  "IMG_1884.jpg": {
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF-S 18\u201355mm f/3.5\u20135.6 IS II",
+  "lens": "EF-S 18–55mm f/3.5–5.6 IS II",
   "fl": 55,
   "fl35": 88,
   "shutter": "1/250",
@@ -91,7 +91,7 @@
  },
  "IMG_6960.jpg": {
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
+  "lens": "EF 17–40mm f/4L USM",
   "fl": 40,
   "fl35": 64,
   "shutter": "1/320",
@@ -101,7 +101,7 @@
  },
  "IMG_7091.jpg": {
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
+  "lens": "EF 17–40mm f/4L USM",
   "fl": 40,
   "fl35": 64,
   "shutter": "1/320",
@@ -111,7 +111,7 @@
  },
  "IMG_7722.JPG": {
   "camera": "Canon EOS 10D",
-  "lens": "17\u201340mm",
+  "lens": "EF 17–40mm f/4L USM",
   "fl": 40,
   "fl35": 64,
   "shutter": "1/250",
@@ -121,7 +121,7 @@
  },
  "IMG_8350.JPG": {
   "camera": "Canon EOS 10D",
-  "lens": null,
+  "lens": "EF 17–40mm f/4L USM",
   "fl": 17,
   "fl35": 27,
   "shutter": "1/160",
@@ -131,7 +131,7 @@
  },
  "_MG_7693.JPG": {
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
+  "lens": "EF 17–40mm f/4L USM",
   "fl": 40,
   "fl35": 64,
   "shutter": "1/250",
@@ -141,7 +141,7 @@
  },
  "_MG_7784.JPG": {
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
+  "lens": "EF 17–40mm f/4L USM",
   "fl": 40,
   "fl35": 64,
   "shutter": "1/1000",
@@ -151,7 +151,7 @@
  },
  "_MG_8187.jpg": {
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 75\u2013300mm f/4\u20135.6 IS USM",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
   "fl": 195,
   "fl35": 312,
   "shutter": "1/250",
@@ -161,7 +161,7 @@
  },
  "_MG_8761.jpg": {
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 75\u2013300mm f/4\u20135.6 IS USM",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
   "fl": 75,
   "fl35": 120,
   "shutter": "1/800",
@@ -171,7 +171,7 @@
  },
  "_MG_9803.jpg": {
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 75\u2013300mm f/4\u20135.6 IS USM",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
   "fl": 75,
   "fl35": 120,
   "shutter": "1/4000",
