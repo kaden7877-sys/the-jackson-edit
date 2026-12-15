@@ -136,7 +136,7 @@ em{font-style:italic;color:var(--acc)}
 /* tablet */
 @media (max-width:1000px){
  .grid{columns:2}
- .intro,.about,.page{grid-template-columns:1fr}
+ .intro,.about,.page{grid-template-columns:minmax(0,1fr)}
  .intro{align-items:start}
  .page{padding-top:120px;align-content:start}
 }
@@ -593,7 +593,7 @@ html.lb-open .totop{opacity:0;pointer-events:none}
 .lb-more{font-size:14px;font-weight:500;white-space:nowrap;border-bottom:1px solid currentColor}
 @media (max-width:1000px){
  .pd-body,.st-sec{grid-template-columns:1fr}
- .pd-spec{position:static}
+ .pd-spec{position:relative;top:auto}
 }
 @media (max-width:760px){
  .pd-hero{padding:calc(var(--nav) + 16px) 12px 0}
@@ -649,7 +649,7 @@ html.vt .pd-in{animation-delay:calc(var(--k,0)*110ms + 250ms)}
 .tidbit{position:absolute;z-index:4;margin:0;padding:10px 15px;border-radius:16px;font:400 15px/1.4 var(--sans);letter-spacing:.005em;color:#fff;
  background:linear-gradient(135deg,rgba(28,28,30,.42),rgba(28,28,30,.26));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
  border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.18);text-wrap:pretty;
- opacity:0;transform:translateY(10px);transition:opacity .8s var(--ease),transform .9s var(--ease);pointer-events:none;width:max-content}
+ opacity:0;transform:translateY(10px);transition:opacity .8s var(--ease),transform .9s var(--ease);pointer-events:none;width:max-content;max-width:calc(100vw - 40px);left:14px;bottom:14px}
 .tidbit.show{opacity:1;transform:none}
 .pd-hero{position:relative}
 .tidbit:empty{display:none}
@@ -722,3 +722,7 @@ html.vt .pd-in{animation-delay:calc(var(--k,0)*110ms + 250ms)}
 @media (max-width:760px){.prog.segd .trk{gap:3px}}
 @media (prefers-reduced-motion:reduce){.seg,.peek{transition:none}}
 @media (hover:none){.ctl button:hover{background:transparent}.ctl #rpause:hover{background:var(--ink)}.ctl button:active{background:rgba(255,255,255,.6)}.ctl #rpause:active{background:var(--acc)}}
+/* r29 nothing may widen the page on phones (iOS zooms out and drifts sideways if it does) */
+main{overflow-x:clip}
+.form input,.form textarea{width:100%;min-width:0;box-sizing:border-box}
+.page>*{min-width:0}
