@@ -640,3 +640,27 @@ html.vt .pd-in{animation-delay:calc(var(--k,0)*110ms + 250ms)}
 @media (prefers-reduced-motion:reduce){.grid .ph img,.nl .ph img,.press-g .ph img{scale:none;translate:none}.slide img{transform:none;transition:none}.tidbit{transition:opacity .2s}.chips{transition:none}}
 /* r29 phone menu: solid enough that nothing behind it shows through */
 @media (max-width:760px){.links{background:#F8F7F4;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* r30 phones & tablets: same look, far lighter on Safari's memory and GPU */
+@media (hover:none) and (pointer:coarse){
+ @view-transition{navigation:none}
+ .pd-hero img{view-transition-name:none}
+ /* the soft color wash: still there, but painted once instead of blurred and animated every frame */
+ .aura i{filter:none;animation:none;will-change:auto;opacity:.6}
+ .aura::after{display:none}
+ /* glass only where it matters (top bar, filter bar, captions); everything else gets a frosted solid */
+ .pg,.pd-rel a,.st-links a,.facts li,.faq details,.nt-more a,.tick,.btn-ink,.pd-spec,.pd-tags{-webkit-backdrop-filter:none;backdrop-filter:none}
+ .pg,.pd-rel a,.st-links a,.facts li,.faq details,.nt-more a,.pd-spec,.pd-tags{background:rgba(255,255,255,.72)}
+ .btn-ink{background:#1b2224}
+ .tick{background:rgba(255,255,255,.6)}
+ /* photos appear immediately; no entrance flips that can strand a card invisible */
+ .mo .card,.mo .card.in,.mo .card.fade{opacity:1;transform:none;transition:none}
+ .mo .card.mid{translate:none}
+ /* big photos stay still: no layer-scaling of multi-megapixel images */
+ .slide img,.slide.on img{transform:none;transition:none}
+ .pd-hero img{transform:none;opacity:1;will-change:auto}
+ html:not(.vt) .pd-hero img{animation:pdHeroT .9s var(--ease) backwards}
+ .card a:hover .ph img{transform:none}
+ .mo .stage{will-change:auto}
+}
+@keyframes pdHeroT{from{opacity:0}}
