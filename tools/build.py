@@ -197,12 +197,17 @@ def fov_svg(x, w, h):
         x2, y2 = cx + R * math.sin(t), cy - R * math.cos(t)
         return f'<path class="{cls}" d="M{cx} {cy}L{x1:.1f} {y1:.1f}A{R} {R} 0 0 1 {x2:.1f} {y2:.1f}Z"/>'
     word = 'wide' if fl35 <= 30 else 'normal' if fl35 <= 70 else 'zoomed in'
+    fl = x.get('fl'); ln = (x.get('lens') or '').replace(' main camera', '').replace(' 4x telephoto', '')
+    if 'iPhone' in (x.get('camera') or ''):
+        lensline = f"{x.get('camera')} {'4x telephoto' if fl35 >= 90 else 'main camera'}, {fl35}mm full-frame equiv."
+    else:
+        lensline = (ln if 'prime' in ln.lower() else f"{ln} at {fl:g}mm") + (f" ({fl35}mm full-frame equiv.)" if fl35 != fl else '')
     if fl35 > 200 * 1.12: cmp = f'Tighter than any iPhone 18 Pro lens. Its longest, the {rz} ({rf}mm), sees {ref:.0f}°.'
     elif abs(a - ref) < 1.5: cmp = f'About the same as the iPhone 18 Pro {rz} lens ({rf}mm, {ref:.0f}°).'
     else: cmp = f'Closest iPhone 18 Pro lens: {rz} ({rf}mm), {ref:.0f}°.'
     return (f'<figure class="fov"><svg viewBox="0 0 240 122" role="img" aria-label="The lens saw {a:.0f} degrees across. {e(cmp)}">'
             f'{wedge(ref, "fov-ref")}{wedge(a, "fov-lens")}<circle cx="{cx}" cy="{cy}" r="3.5"/></svg>'
-            f'<figcaption><b>{a:.0f}°</b> across the frame, {word}<span><i class="k-lens"></i>This lens <i class="k-ref"></i>iPhone 18 Pro {rz}</span><em class="fov-cmp">{e(cmp)}</em></figcaption></figure>')
+            f'<figcaption><b>{a:.0f}°</b> across the frame, {word}<em class="fov-lensname">{e(lensline)}</em><span><i class="k-lens"></i>This lens <i class="k-ref"></i>iPhone 18 Pro {rz}</span><em class="fov-cmp">{e(cmp)}</em></figcaption></figure>')
 
 MAPV = json.load(open(f'{T}/mapviews.json'))
 VIEW = {'Atlantic Beach, FL': ('atlantic-beach', (-81.3987, 30.3344)), 'Mayport, FL': ('mayport', (-81.432, 30.3936)),
@@ -274,7 +279,7 @@ for i, r in enumerate(order):
         if x.get('f'): rows.append(('Aperture', f"f/{x['f']:g}"))
         if x.get('shutter'): rows.append(('Shutter', f"{x['shutter']} sec"))
         if x.get('iso'): rows.append(('ISO', str(x['iso'])))
-    if w:
+    if w and (x or {}).get('camera') != 'Canon EOS 10D':  # the 10D's clock runs about two hours off, so its times aren't trustworthy
         rows.append(('Time of day', w['label']))
         rows.append(('Month', w['month']))
     if r.get('place'): rows.append(('Place', e(r['place'])))

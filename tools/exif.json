@@ -178,5 +178,215 @@
   "f": 4.0,
   "iso": 100,
   "date": "2026:09:15 07:27:29"
+ },
+ "CRW_8246": {
+  "camera": "Canon EOS 10D",
+  "lens": "EF 17–40mm f/4L USM",
+  "fl": 17,
+  "fl35": 27,
+  "shutter": "1/30",
+  "f": 16.0,
+  "iso": 100,
+  "date": "2026:09:15 21:19:38"
+ },
+ "2026-09-16__MG_0859": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
+  "fl": 85,
+  "fl35": 136,
+  "shutter": "1/800",
+  "f": 5.6,
+  "iso": 200,
+  "date": "2026:09:16 07:49:29"
+ },
+ "_MG_8154": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
+  "fl": 210,
+  "fl35": 336,
+  "shutter": "1/320",
+  "f": 5.6,
+  "iso": 640,
+  "date": "2026:08:18 07:23:01"
+ },
+ "IMG_7368": {
+  "camera": "Canon EOS 10D",
+  "lens": "EF 17–40mm f/4L USM",
+  "fl": 40,
+  "fl35": 64,
+  "shutter": "1/180",
+  "f": 8.0,
+  "iso": 100,
+  "date": "2026:08:16 11:45:18"
+ },
+ "_MG_1778": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "EF 17–40mm f/4L USM",
+  "fl": 19,
+  "fl35": 30,
+  "shutter": "1/4000",
+  "f": 8.0,
+  "iso": 100,
+  "date": "2026:09:17 08:05:12"
+ },
+ "2026-09-16__MG_1053": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
+  "fl": 300,
+  "fl35": 480,
+  "shutter": "1/800",
+  "f": 5.6,
+  "iso": 200,
+  "date": "2026:09:16 07:55:16"
+ },
+ "_MG_5728": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
+  "fl": 90,
+  "fl35": 144,
+  "shutter": "1/125",
+  "f": 16.0,
+  "iso": 100,
+  "date": "2026:08:13 07:37:17"
+ },
+ "_MG_8884": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
+  "fl": 80,
+  "fl35": 128,
+  "shutter": "1/160",
+  "f": 4.0,
+  "iso": 250,
+  "date": "2026:09:03 14:51:10"
+ },
+ "IMG_0173": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
+  "fl": 75,
+  "fl35": 120,
+  "shutter": "1/800",
+  "f": 8.0,
+  "iso": 200,
+  "date": "2026:07:26 19:13:21"
+ },
+ "IMG_8382": {
+  "camera": "Canon EOS 10D",
+  "lens": "EF 17–40mm f/4L USM",
+  "fl": 17,
+  "fl35": 27,
+  "shutter": "1/160",
+  "f": 8.0,
+  "iso": 100,
+  "date": "2026:09:16 09:48:50"
+ },
+ "_MG_7510": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
+  "fl": 125,
+  "fl35": 200,
+  "shutter": "1/640",
+  "f": 5.0,
+  "iso": 100,
+  "date": "2026:08:17 13:27:15"
+ },
+ "_MG_4881": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
+  "fl": 300,
+  "fl35": 480,
+  "shutter": "1/500",
+  "f": 8.0,
+  "iso": 250,
+  "date": "2026:08:06 07:30:58"
+ },
+ "_MG_0249": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "EF 17–40mm f/4L USM",
+  "fl": 40,
+  "fl35": 64,
+  "shutter": "1/2500",
+  "f": 4.0,
+  "iso": 400,
+  "date": "2026:09:15 14:28:11"
+ },
+ "_MG_0267": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "EF 17–40mm f/4L USM",
+  "fl": 40,
+  "fl35": 64,
+  "shutter": "1/800",
+  "f": 8.0,
+  "iso": 400,
+  "date": "2026:09:15 14:28:31"
+ },
+ "DSC_0207": {
+  "camera": "Nikon D3200",
+  "lens": "Nikkor 55–200mm f/4–5.6",
+  "fl": 200,
+  "fl35": 300,
+  "shutter": "1/4000",
+  "f": 5.6,
+  "iso": 320,
+  "date": "2026:10:12 16:52:04"
+ },
+ "2026-10-12_DSC_0014": {
+  "camera": "Nikon D3200",
+  "lens": "Nikkor 55–200mm f/4–5.6",
+  "fl": 86,
+  "fl35": 129,
+  "shutter": "1/160",
+  "f": 4.2,
+  "iso": 200,
+  "date": "2026:10:12 18:28:37"
+ },
+ "IMG_4062": {
+  "camera": "iPhone 17 Pro Max",
+  "lens": "iPhone 17 Pro Max 4x telephoto",
+  "fl": 16.89,
+  "fl35": 100,
+  "shutter": "1/1000",
+  "f": 2.8,
+  "iso": 20,
+  "date": "2026:08:16 14:59:21"
+ },
+ "DSC_0203": {
+  "camera": "Nikon D3200",
+  "lens": "Nikkor 55–200mm f/4–5.6",
+  "fl": 200,
+  "fl35": 300,
+  "shutter": "1/4000",
+  "f": 5.6,
+  "iso": 280,
+  "date": "2026:10:12 16:52:01"
+ },
+ "IMG_9936-Prompt": {
+  "camera": "iPhone 17 Pro Max",
+  "lens": "iPhone 17 Pro Max 4x telephoto",
+  "fl": 16.89,
+  "fl35": 100,
+  "shutter": "1/250",
+  "f": 2.8,
+  "iso": 50,
+  "date": "2026:09:30 13:25:24"
+ },
+ "IMG_4136": {
+  "camera": "iPhone 17 Pro Max",
+  "lens": "iPhone 17 Pro Max main camera",
+  "fl": 6.76,
+  "fl35": 24,
+  "shutter": "1/9100",
+  "f": 1.8,
+  "iso": 80,
+  "date": "2026:08:16 16:11:01"
+ },
+ "IMG_2954": {
+  "camera": "Canon EOS Rebel T6",
+  "lens": "EF-S 18–55mm f/3.5–5.6 IS II",
+  "fl": 42,
+  "fl35": 67,
+  "shutter": "1/250",
+  "f": 10.0,
+  "iso": 100,
+  "date": "2026:04:08 06:43:39"
  }
 }

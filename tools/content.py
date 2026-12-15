@@ -32,7 +32,7 @@ def notes(F):
              dek='It\'s a Canon 10D, and it still works fine.',
              body=f'''<p>The photo that opens the home page, {L('shoreline-walk','Shoreline walk',F)}, was taken on a Canon EOS 10D. It came out in 2003 and it's 6.3 megapixels, way less than any phone now.</p>
 <p>Doesn't really matter. The sun came through the clouds, a couple walked by with their dog, and the camera caught it. A newer camera would've gotten more detail, but it wouldn't have been the same picture.</p>
-<p>{L('light-over-the-islands','Light over the islands',F)} and {L('colorful-buildings-by-the-sea','Harbor hillside',F)} are from the same camera, and so is the {L('iguana-by-the-rocky-shoreline','iguana',F)}. Funny thing is, Harbor hillside is one of the most colorful shots on the site. Most everything else is a Canon Rebel T3i. The full list is on the <a class="u" href="/about#kit">About page</a>.</p>'''),
+<p>{L('light-over-the-islands','Light over the islands',F)}, {L('storm-over-the-marsh','Storm over the marsh',F)}, {L('sunset-over-ocean-waves','Cloud bank',F)} and the {L('iguana-by-the-rocky-shoreline','iguana',F)} are from the same camera. Most of the rest is a Canon Rebel T3i. The full list is on the <a class="u" href="/about#kit">About page</a>.</p>'''),
         dict(slug='virgin-islands', date='2026-12-14', mins=1, photo='channel-marker',
              title='Out in the Virgin Islands',
              title_html='Out in the <em>Virgin Islands</em>',

@@ -1,200 +1,220 @@
 {
-"/img/pf/shore-3072.webp": {
-"slug": "shoreline-walk",
-"collection": "Horizons",
-"orig": "IMG_8350.JPG",
-"story": "Early walk, good company, and the sun just breaking through the clouds."
-},
-"/img/pf/tower-full.jpg": {
-"slug": "beachfront-tower",
-"collection": "Black & White",
-"orig": "IMG_0413.jpg",
-"story": "A big old building and one person strolling by underneath it."
-},
-"/img/pf/mums-full.jpg": {
-"slug": "yellow-mums",
-"collection": "Archive",
-"orig": "IMG_1042.jpg",
-"story": "Mums soaking up a warm fall afternoon in Manitou Springs."
-},
-"/img/pf/gull-full.jpg": {
-"slug": "wings-open",
-"collection": "Coastal Wildlife",
-"orig": "IMG_0084.jpg",
-"story": "A gull coming in for a landing on a post, wings all the way out."
-},
-"/img/pf/ferry-full.jpg": {
-"slug": "the-red-ferry",
-"collection": "Marina",
-"orig": "IMG_6960.jpg",
-"story": "A little red ferry chugging across the bay, in no hurry."
-},
-"/img/pf/rays-full.jpg": {
-"slug": "rays-over-the-surf",
-"collection": "Horizons",
-"orig": "IMG_1884.jpg",
-"story": "The sun pushing through the clouds first thing in the morning. Worth getting up early for."
-},
-"/img/pf/egret-full.jpg": {
-"slug": "egret-in-the-pines",
-"collection": "Coastal Wildlife",
-"orig": "DSC_0053.jpg",
-"story": "An egret cruising between the pines like it owns the place."
-},
-"/img/pf/motel-full.jpg": {
-"slug": "vacancy",
-"collection": "Black & White",
-"orig": "IMG_1197.jpg",
-"story": "An old motel sign in Manitou Springs, promising the best views in town."
-},
-"/img/pf/chick-full.jpg": {
-"slug": "chick-in-the-sun",
-"collection": "Coastal Wildlife",
-"orig": "_MG_8187.jpg",
-"story": "A little fluff ball standing out in the morning sun."
-},
-"/img/pf/private-full.jpg": {
-"slug": "private",
-"collection": "Marina",
-"orig": "IMG_7091.jpg",
-"story": "A mooring ball floating in water so clear you can see the line running down."
-},
-"/img/pf/marsh-3088.webp": {
-"slug": "storm-over-the-marsh",
-"collection": "Horizons",
-"orig": null,
-"story": "A storm rolling in over the marsh, with the last bit of light sneaking out underneath."
-},
-"/img/pf/glint-full.jpg": {
-"slug": "glints",
-"collection": "Archive",
-"orig": "IMG_0245.jpg",
-"story": "Morning sun on the water."
-},
-"/img/pf/walker-full.jpg": {
-"slug": "low-tide",
-"collection": "Black & White",
-"orig": "_MG_8761.jpg",
-"story": "A guy in a sun hat taking his time down the beach at low tide."
-},
-"/img/pf/islands-full.jpg": {
-"slug": "light-over-the-islands",
-"collection": "Horizons",
-"orig": "IMG_7722.JPG",
-"story": "Light breaking through the clouds over the islands."
-},
-"/img/pf/pigeon-full.jpg": {
-"slug": "takeoff",
-"collection": "Coastal Wildlife",
-"orig": "IMG_0528.jpg",
-"story": "A pigeon taking off over the dunes."
-},
-"/img/pf/venture-full.jpg": {
-"slug": "lady-venture",
-"collection": "Marina",
-"orig": "_MG_7693.JPG",
-"story": "The Lady Venture tied up in the harbor, late in the day."
-},
-"/img/pf/marker-full.jpg": {
-"slug": "channel-marker",
-"collection": "Marina",
-"orig": "_MG_7784.JPG",
-"story": "Channel marker number 2, out on its own in all that blue."
-},
-"/img/pf/plate-full.jpg": {
-"slug": "golden-hour-plate",
-"collection": "Archive",
-"orig": "IMG_1569.JPG",
-"story": "Deviled eggs in the evening sun."
-},
-"/img/pf/dusk-full.jpg": {
-"slug": "daybreak",
-"collection": "Horizons",
-"orig": "_MG_9803.jpg",
-"story": "The sun coming up behind the clouds over the ocean."
-},
-"/img/two-pelicans-soaring.jpg": {
-"slug": "two-pelicans-soaring",
-"story": "Two pelicans gliding side by side, wings almost in sync."
-},
-"/img/sanderling-bathing-in-the-tide.jpg": {
-"slug": "sanderling-bathing-in-the-tide",
-"story": "A sanderling taking a bath in the shallows."
-},
-"/img/vibrant-rooster-in-natural-setting.jpg": {
-"slug": "vibrant-rooster",
-"story": "A rooster who clearly knew he looked good."
-},
-"/img/iguana-by-the-rocky-shoreline.jpg": {
-"slug": "iguana-by-the-rocky-shoreline",
-"story": "An iguana catching some sun on the rocks by the water."
-},
-"/img/tabby-cat-in-sunlight.jpg": {
-"slug": "tabby-cat-in-sunlight",
-"story": "My cat Equis, looking up into a patch of light."
-},
-"/img/sunset-over-tranquil-ocean.jpg": {
-"slug": "sunset-over-tranquil-ocean",
-"story": "The sun over a calm ocean, showing up a second time in the wet sand."
-},
-"/img/colorful-buildings-by-the-sea.jpg": {
-"slug": "colorful-buildings-by-the-sea",
-"story": "A hillside packed with colorful buildings over the harbor."
-},
-"/img/bird-in-shimmering-water.jpg": {
-"slug": "bird-in-shimmering-water",
-"story": "A little shorebird resting in the shallows."
-},
-"/img/egret-with-catch-in-black-and-white.jpg": {
-"slug": "egret-with-catch",
-"story": "An egret with breakfast."
-},
-"/img/seagull-strolling-on-sandy-beach.jpg": {
-"slug": "seagull-strolling-on-sandy-beach",
-"story": "A gull walking the edge of the waves like it's late for something."
-},
-"/img/massive-cargo-ship-on-open-waters.jpg": {
-"slug": "cargo-ship-on-open-water",
-"story": "A cargo ship heading out to sea. It's bigger than it looks."
-},
-"/img/black-and-white-cat-profile.jpg": {
-"slug": "black-and-white-cat-profile",
-"story": "Bluey at the window, quietly watching the world go by."
-},
-"/img/duck-standing-in-clear-water.jpg": {
-"slug": "duck-standing-in-clear-water",
-"story": "A duck standing in clear water with its reflection right below it."
-},
-"/img/seaside-pool-and-distant-islands.jpg": {
-"slug": "seaside-pool-and-distant-islands",
-"story": "An empty pool deck looking out at the islands."
-},
-"/img/monochrome-field-with-wildflowers.jpg": {
-"slug": "field-with-wildflowers",
-"story": "Wildflowers out front and the marsh going on forever behind them."
-},
-"/img/vibrant-red-seed-pods.jpg": {
-"slug": "vibrant-red-seed-pods",
-"story": "Red seed pods against a gray sky."
-},
-"/img/sunset-over-ocean-waves.jpg": {
-"slug": "sunset-over-ocean-waves",
-"story": "A long line of clouds with the sun peeking out underneath."
-},
-"/img/coastal-beach-house-amidst-sand-dunes.jpg": {
-"slug": "beach-house-in-the-dunes",
-"story": "A beach house tucked in behind the dunes."
-},
-"/img/dewy-orange-flower-against-gray-sky.jpg": {
-"slug": "dewy-orange-flower",
-"story": "An orange canna after the rain."
-},
-"/img/tall-cacti-under-a-clear-sky.jpg": {
-"slug": "tall-cacti-under-a-clear-sky",
-"story": "Cactus reaching up into a clear blue sky."
-},
-"/img/wild-donkeys-on-a-mountain-trail.jpg": {
-"slug": "wild-donkeys-on-a-mountain-trail",
-"story": "Two donkeys on a trail on St. John. One of them clearly had some questions."
-}
+ "/img/pf/shore-3072.webp": {
+  "slug": "shoreline-walk",
+  "collection": "Horizons",
+  "orig": "IMG_8350.JPG",
+  "story": "Early walk, good company, and the sun just breaking through the clouds."
+ },
+ "/img/pf/tower-full.jpg": {
+  "slug": "beachfront-tower",
+  "collection": "Black & White",
+  "orig": "IMG_0413.jpg",
+  "story": "A big old building and one person strolling by underneath it."
+ },
+ "/img/pf/mums-full.jpg": {
+  "slug": "yellow-mums",
+  "collection": "Archive",
+  "orig": "IMG_1042.jpg",
+  "story": "Mums soaking up a warm fall afternoon in Manitou Springs."
+ },
+ "/img/pf/gull-full.jpg": {
+  "slug": "wings-open",
+  "collection": "Coastal Wildlife",
+  "orig": "IMG_0084.jpg",
+  "story": "A gull coming in for a landing on a post, wings all the way out."
+ },
+ "/img/pf/ferry-full.jpg": {
+  "slug": "the-red-ferry",
+  "collection": "Marina",
+  "orig": "IMG_6960.jpg",
+  "story": "A little red ferry chugging across the bay, in no hurry."
+ },
+ "/img/pf/rays-full.jpg": {
+  "slug": "rays-over-the-surf",
+  "collection": "Horizons",
+  "orig": "IMG_1884.jpg",
+  "story": "The sun pushing through the clouds first thing in the morning. Worth getting up early for."
+ },
+ "/img/pf/egret-full.jpg": {
+  "slug": "egret-in-the-pines",
+  "collection": "Coastal Wildlife",
+  "orig": "DSC_0053.jpg",
+  "story": "An egret cruising between the pines like it owns the place."
+ },
+ "/img/pf/motel-full.jpg": {
+  "slug": "vacancy",
+  "collection": "Black & White",
+  "orig": "IMG_1197.jpg",
+  "story": "An old motel sign in Manitou Springs, promising the best views in town."
+ },
+ "/img/pf/chick-full.jpg": {
+  "slug": "chick-in-the-sun",
+  "collection": "Coastal Wildlife",
+  "orig": "_MG_8187.jpg",
+  "story": "A little fluff ball standing out in the morning sun."
+ },
+ "/img/pf/private-full.jpg": {
+  "slug": "private",
+  "collection": "Marina",
+  "orig": "IMG_7091.jpg",
+  "story": "A mooring ball floating in water so clear you can see the line running down."
+ },
+ "/img/pf/marsh-3088.webp": {
+  "slug": "storm-over-the-marsh",
+  "collection": "Horizons",
+  "orig": "CRW_8246",
+  "story": "A storm rolling in over the marsh, with the last bit of light sneaking out underneath."
+ },
+ "/img/pf/glint-full.jpg": {
+  "slug": "glints",
+  "collection": "Archive",
+  "orig": "IMG_0245.jpg",
+  "story": "Morning sun on the water."
+ },
+ "/img/pf/walker-full.jpg": {
+  "slug": "low-tide",
+  "collection": "Black & White",
+  "orig": "_MG_8761.jpg",
+  "story": "A guy in a sun hat taking his time down the beach at low tide."
+ },
+ "/img/pf/islands-full.jpg": {
+  "slug": "light-over-the-islands",
+  "collection": "Horizons",
+  "orig": "IMG_7722.JPG",
+  "story": "Light breaking through the clouds over the islands."
+ },
+ "/img/pf/pigeon-full.jpg": {
+  "slug": "takeoff",
+  "collection": "Coastal Wildlife",
+  "orig": "IMG_0528.jpg",
+  "story": "A pigeon taking off over the dunes."
+ },
+ "/img/pf/venture-full.jpg": {
+  "slug": "lady-venture",
+  "collection": "Marina",
+  "orig": "_MG_7693.JPG",
+  "story": "The Lady Venture tied up in the harbor, late in the day."
+ },
+ "/img/pf/marker-full.jpg": {
+  "slug": "channel-marker",
+  "collection": "Marina",
+  "orig": "_MG_7784.JPG",
+  "story": "Channel marker number 2, out on its own in all that blue."
+ },
+ "/img/pf/plate-full.jpg": {
+  "slug": "golden-hour-plate",
+  "collection": "Archive",
+  "orig": "IMG_1569.JPG",
+  "story": "Deviled eggs in the evening sun."
+ },
+ "/img/pf/dusk-full.jpg": {
+  "slug": "daybreak",
+  "collection": "Horizons",
+  "orig": "_MG_9803.jpg",
+  "story": "The sun coming up behind the clouds over the ocean."
+ },
+ "/img/two-pelicans-soaring.jpg": {
+  "slug": "two-pelicans-soaring",
+  "story": "Two pelicans gliding side by side, wings almost in sync.",
+  "orig": "2026-09-16__MG_0859"
+ },
+ "/img/sanderling-bathing-in-the-tide.jpg": {
+  "slug": "sanderling-bathing-in-the-tide",
+  "story": "A sanderling taking a bath in the shallows.",
+  "orig": "DSC_0207"
+ },
+ "/img/vibrant-rooster-in-natural-setting.jpg": {
+  "slug": "vibrant-rooster",
+  "story": "A rooster who clearly knew he looked good.",
+  "orig": "_MG_8154"
+ },
+ "/img/iguana-by-the-rocky-shoreline.jpg": {
+  "slug": "iguana-by-the-rocky-shoreline",
+  "story": "An iguana catching some sun on the rocks by the water.",
+  "orig": "IMG_7368"
+ },
+ "/img/tabby-cat-in-sunlight.jpg": {
+  "slug": "tabby-cat-in-sunlight",
+  "story": "My cat Equis, looking up into a patch of light.",
+  "orig": "2026-10-12_DSC_0014"
+ },
+ "/img/sunset-over-tranquil-ocean.jpg": {
+  "slug": "sunset-over-tranquil-ocean",
+  "story": "The sun over a calm ocean, showing up a second time in the wet sand.",
+  "orig": "_MG_1778"
+ },
+ "/img/colorful-buildings-by-the-sea.jpg": {
+  "slug": "colorful-buildings-by-the-sea",
+  "story": "A hillside packed with colorful buildings over the harbor.",
+  "orig": "IMG_4062"
+ },
+ "/img/bird-in-shimmering-water.jpg": {
+  "slug": "bird-in-shimmering-water",
+  "story": "A little shorebird resting in the shallows.",
+  "orig": "DSC_0203"
+ },
+ "/img/egret-with-catch-in-black-and-white.jpg": {
+  "slug": "egret-with-catch",
+  "story": "An egret with breakfast.",
+  "orig": "_MG_4881"
+ },
+ "/img/seagull-strolling-on-sandy-beach.jpg": {
+  "slug": "seagull-strolling-on-sandy-beach",
+  "story": "A gull walking the edge of the waves like it's late for something.",
+  "orig": "2026-09-16__MG_1053"
+ },
+ "/img/massive-cargo-ship-on-open-waters.jpg": {
+  "slug": "cargo-ship-on-open-water",
+  "story": "A cargo ship heading out to sea. It's bigger than it looks.",
+  "orig": "_MG_5728"
+ },
+ "/img/black-and-white-cat-profile.jpg": {
+  "slug": "black-and-white-cat-profile",
+  "story": "Bluey at the window, quietly watching the world go by.",
+  "orig": "_MG_8884"
+ },
+ "/img/duck-standing-in-clear-water.jpg": {
+  "slug": "duck-standing-in-clear-water",
+  "story": "A duck standing in clear water with its reflection right below it.",
+  "orig": "IMG_9936-Prompt"
+ },
+ "/img/seaside-pool-and-distant-islands.jpg": {
+  "slug": "seaside-pool-and-distant-islands",
+  "story": "An empty pool deck looking out at the islands.",
+  "orig": "IMG_4136"
+ },
+ "/img/monochrome-field-with-wildflowers.jpg": {
+  "slug": "field-with-wildflowers",
+  "story": "Wildflowers out front and the marsh going on forever behind them.",
+  "orig": "IMG_0173"
+ },
+ "/img/vibrant-red-seed-pods.jpg": {
+  "slug": "vibrant-red-seed-pods",
+  "story": "Red seed pods against a gray sky.",
+  "orig": "_MG_0249"
+ },
+ "/img/sunset-over-ocean-waves.jpg": {
+  "slug": "sunset-over-ocean-waves",
+  "story": "A long line of clouds with the sun peeking out underneath.",
+  "orig": "IMG_8382"
+ },
+ "/img/coastal-beach-house-amidst-sand-dunes.jpg": {
+  "slug": "beach-house-in-the-dunes",
+  "story": "A beach house tucked in behind the dunes.",
+  "orig": "IMG_2954"
+ },
+ "/img/dewy-orange-flower-against-gray-sky.jpg": {
+  "slug": "dewy-orange-flower",
+  "story": "An orange canna after the rain.",
+  "orig": "_MG_0267"
+ },
+ "/img/tall-cacti-under-a-clear-sky.jpg": {
+  "slug": "tall-cacti-under-a-clear-sky",
+  "story": "Cactus reaching up into a clear blue sky."
+ },
+ "/img/wild-donkeys-on-a-mountain-trail.jpg": {
+  "slug": "wild-donkeys-on-a-mountain-trail",
+  "story": "Two donkeys on a trail on St. John. One of them clearly had some questions.",
+  "orig": "_MG_7510"
+ }
 }
