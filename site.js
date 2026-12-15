@@ -19,7 +19,7 @@
 
  /* gallery columns, built directly instead of CSS columns (Safari can drop photos at column breaks) */
  var gridEl=d.getElementById('grid'),allCards=gridEl?[].slice.call(gridEl.querySelectorAll('.card')):[],ncol=0;
- function colsWanted(){var w=window.innerWidth;return w<=380?1:w<=1000?2:3}
+ function colsWanted(){var w=window.innerWidth,tab=Math.min(screen.width,screen.height)>=700;return w<=380?1:(w>1000||(tab&&w>=700))?3:2}
  function layout(force){
   if(!gridEl)return;var k=colsWanted();if(k===ncol&&!force)return;ncol=k;
   var hs=[],uls=[];gridEl.innerHTML='';gridEl.classList.add('mc');
