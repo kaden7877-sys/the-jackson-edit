@@ -100,7 +100,6 @@
  d.addEventListener('visibilitychange',function(){setVis(!d.hidden)});
  if('IntersectionObserver' in window)new IntersectionObserver(function(es){setVis(es[0].isIntersecting&&!d.hidden)},{threshold:.25}).observe(st);
  if(rm)bp.setAttribute('aria-pressed','true');
- var ms=st.querySelector('[data-mstart]');if(ms&&innerHeight>innerWidth*1.15){show(sl.indexOf(ms))}
  load(1);t0=performance.now();raf=requestAnimationFrame(tick);
 })();
 
