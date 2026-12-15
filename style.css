@@ -591,9 +591,9 @@ html.lb-open .totop{opacity:0;pointer-events:none}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:var(--ease)}
 ::view-transition-group(hero){animation-duration:.75s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
 .pd-hero{background:none;perspective:1200px}
-.pd-hero img{view-transition-name:hero;transform-origin:50% 0;transform:translateY(calc(var(--sp,0)*48px)) scale(calc(1 - var(--sp,0)*.07));filter:brightness(calc(1 - var(--sp,0)*.18));will-change:transform}
-html:not(.vt) .pd-hero img{animation:pdHero 1.6s var(--ease) both}
-@keyframes pdHero{from{opacity:0;transform:scale(1.04);filter:blur(12px) brightness(1.08)}to{opacity:1}}
+.pd-hero img{view-transition-name:hero;transform-origin:50% 0;transform:translateY(calc(var(--sp,0)*48px)) scale(calc(1 - var(--sp,0)*.07));opacity:calc(1 - var(--sp,0)*.25);will-change:transform}
+html:not(.vt) .pd-hero img{animation:pdHero 1.6s var(--ease) backwards}
+@keyframes pdHero{from{opacity:0;transform:scale(1.035)}to{opacity:1}}
 .pd-in{opacity:0;transform:translateY(18px);animation:pdIn 1s var(--ease) forwards;animation-delay:calc(var(--k,0)*110ms + 420ms)}
 html.vt .pd-in{animation-delay:calc(var(--k,0)*110ms + 250ms)}
 @keyframes pdIn{to{opacity:1;transform:none}}
@@ -613,13 +613,13 @@ html.vt .pd-in{animation-delay:calc(var(--k,0)*110ms + 250ms)}
 .ix a{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (prefers-reduced-motion:reduce){
  .pd-in,html:not(.vt) .pd-hero img{animation:none;opacity:1;transform:none}
- .pd-hero img{transform:none;filter:none}
+ .pd-hero img{transform:none;opacity:1}
  .pd-spec.rv:not(.in) dl div{opacity:1;transform:none}
  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 
 /* r28 scroll zoom, story tidbits, one bar at a time */
-.grid .ph img,.nl .ph img,.press-g .ph img{scale:var(--z,1);translate:0 var(--ty,0px);will-change:scale,translate}
+.grid .ph img,.nl .ph img,.press-g .ph img{scale:var(--z,1);translate:0 var(--ty,0px)}
 .slide img{transform:scale(1.04);transition:transform 10s cubic-bezier(.25,.1,.25,1)}
 .slide.on img{transform:none}
 .stage.quick .slide img{transition:none;transform:none}

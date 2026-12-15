@@ -60,10 +60,10 @@
  if(sc){
   var was=false;
   function at(x){var r=sc.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.floor((x-r.left)/r.width*n)))}
-  var all=false;function loadAll(){if(all)return;all=true;for(var q=0;q<n;q++)load(q)}
+  var all=false,coarse=window.matchMedia('(pointer: coarse)').matches;function loadAll(){if(all)return;if(coarse){for(var q=-2;q<=2;q++)load(i+q);return}all=true;for(var q=0;q<n;q++)load(q)}
   sc.addEventListener('pointerenter',loadAll);sc.addEventListener('focus',loadAll);
   sc.addEventListener('pointerdown',function(e){loadAll();st.classList.add('quick');drag=true;was=paused;setPause(true);sc.classList.add('drag');try{sc.setPointerCapture(e.pointerId)}catch(_){}var k=at(e.clientX);if(k!==i)show(k);e.preventDefault()});
-  sc.addEventListener('pointermove',function(e){if(!drag)return;var k=at(e.clientX);if(k!==i)show(k)});
+  sc.addEventListener('pointermove',function(e){if(!drag)return;var k=at(e.clientX);if(k!==i){show(k);if(coarse){load(k+1);load(k-1)}}});
   function up(){if(!drag)return;drag=false;sc.classList.remove('drag');setTimeout(function(){st.classList.remove('quick')},400);setPause(was)}
   sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
   sc.addEventListener('keydown',function(e){var k=null;if(e.key==='ArrowRight'||e.key==='ArrowUp')k=i+1;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')k=i-1;else if(e.key==='Home')k=0;else if(e.key==='End')k=n-1;if(k!==null){e.preventDefault();e.stopPropagation();show(Math.max(0,Math.min(n-1,k)))}});
