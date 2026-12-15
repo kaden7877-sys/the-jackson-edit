@@ -19,10 +19,10 @@
 
  /* gallery columns, built directly instead of CSS columns (Safari can drop photos at column breaks) */
  var gridEl=d.getElementById('grid'),allCards=gridEl?[].slice.call(gridEl.querySelectorAll('.card')):[],ncol=0;
- function colsWanted(){var w=window.innerWidth,tab=Math.min(screen.width,screen.height)>=700;return w<=380?1:(w>1000||(tab&&w>=700))?3:2}
+ function colsWanted(){var w=window.innerWidth,tab=Math.min(screen.width,screen.height)>=700,phone=!tab&&window.matchMedia('(pointer: coarse)').matches;return (w<=380||phone)?1:(w>1000||(tab&&w>=700))?3:2}
  function layout(force){
   if(!gridEl)return;var k=colsWanted();if(k===ncol&&!force)return;ncol=k;
-  var hs=[],uls=[];gridEl.innerHTML='';gridEl.classList.add('mc');
+  var hs=[],uls=[];gridEl.innerHTML='';gridEl.classList.add('mc');gridEl.classList.toggle('one',k===1);
   for(var q=0;q<k;q++){var li=d.createElement('li');li.className='mcol';li.setAttribute('role','none');var ul=d.createElement('ul');ul.setAttribute('role','list');li.appendChild(ul);gridEl.appendChild(li);uls.push(ul);hs.push(0)}
   allCards.forEach(function(c){
    if(c.hidden){uls[0].appendChild(c);return}

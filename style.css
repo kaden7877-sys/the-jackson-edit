@@ -670,3 +670,11 @@ html.vt .pd-in{animation-delay:calc(var(--k,0)*110ms + 250ms)}
 .grid.mc .mcol{flex:1 1 0;min-width:0;list-style:none}
 .grid.mc .mcol>ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 @media (max-width:760px){.grid.mc{gap:12px}}
+
+/* r32 one column on phones: roomier cards */
+.grid.mc.one .card{margin-bottom:18px}
+.grid.mc.one .card a{padding:8px;border-radius:20px}
+.grid.mc.one .ph{border-radius:14px}
+.grid.mc.one .cap{padding:12px 6px 4px}
+.grid.mc.one .cap b{font-size:16px}
+.grid.mc.one .cap i{font-size:13px}
