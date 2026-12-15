@@ -107,6 +107,16 @@ def palette(path, n=5, min_chroma=40, min_share=.0003, red=False, max_acc=2):
             # drop the main color that's closest to another one, so every swatch stays distinct
             pick.remove(min(base_, key=lambda q: min(de(q, o) for o in pick if o != q) * (1 + w[q])))
         pick.append(a); added += 1
+    # make sure the brightest and darkest notable tones are there (a white wing, a deep shadow)
+    for ext in (max,):
+        cand = [j for j in range(len(C)) if reps[j] is not None and w[j] >= .005]
+        if not cand: continue
+        e_ = ext(cand, key=lambda j: reps[j][1][0])
+        if e_ in pick or not all(de(e_, q) > 15 for q in pick): continue
+        base_ = [q for q in pick if chroma[q] <= 35 and q not in extra]
+        if len(pick) >= n and len(base_) > 3:
+            pick.remove(min(base_, key=lambda q: min(de(q, o) for o in pick if o != q) * (1 + w[q])))
+        if len(pick) < n: pick.append(e_)
     for j in order:  # top up if duplicates left us short
         if len(pick) >= n: break
         if j not in pick and all(de(j, q) > 5 for q in pick): pick.append(j)
