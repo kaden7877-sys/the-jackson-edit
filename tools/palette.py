@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Find every distinct color in each photo and match it to Pantone.
 
-Library: Pantone Solid Coated (Pantone Plus Series, 1,341 colors), using
-Pantone's published sRGB values (tools/pantone-solid-coated.json).
+Library: Pantone Solid Coated (Formula Guide), about 2,370 colors: the
+1,341 Plus Series colors plus the newer chips added since (2000-, 3000-,
+4000- and 6000-series), using Pantone's published sRGB values
+(tools/pantone-solid-coated.json). Metallic, neon and pastel mixing-base inks
+are left out because a screen can't show them and a flat photo color
+shouldn't be matched to one.
 
 How it works:
 - converts each photo from its own color profile (many are Display P3) to
@@ -71,8 +75,9 @@ def de2000(a, b):
 
 
 _lib = json.load(open(os.path.join(ROOT, 'tools', 'pantone-solid-coated.json')))
-# 871 C–877 C are metallic inks; a flat photo color shouldn't be matched to a metallic
-_lib['colors'] = [c for c in _lib['colors'] if c[0] not in {f'{n} C' for n in range(871, 878)}]
+# leave out metallics (871–877 C), neons (801–807 C) and the pastel mixing bases (0131 C etc.)
+_skip = {f'{n} C' for n in list(range(871, 878)) + list(range(801, 808))}
+_lib['colors'] = [c for c in _lib['colors'] if c[0] not in _skip and not __import__('re').search(r' 0\d{3} C$', c[0])]
 PMS_NAME = ['PANTONE ' + n for n, _ in _lib['colors']]
 PMS_HEX = [h for _, h in _lib['colors']]
 PMS_LAB = srgb_to_lab(np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in PMS_HEX]))

@@ -13,39 +13,39 @@
 ],
 [
 "#4b4f54",
-16
+10
+],
+[
+"#4f5e67",
+8
 ],
 [
 "#707372",
-12
+11
 ],
 [
-"#7c878e",
+"#8e9089",
 3
 ],
 [
-"#a39382",
+"#7e93a7",
 4
 ],
 [
-"#bf9474",
+"#b7926c",
 1
 ],
 [
-"#8e9fbc",
-4
+"#98a4ae",
+13
 ],
 [
-"#98a4ae",
-12
+"#b3a08e",
+2
 ],
 [
 "#cda077",
 1
-],
-[
-"#b2b4b2",
-2
 ],
 [
 "#e7b78a",
@@ -53,7 +53,7 @@
 ],
 [
 "#bbc7d6",
-8
+9
 ],
 [
 "#efbe7d",
@@ -61,7 +61,7 @@
 ],
 [
 "#d0d3d4",
-10
+11
 ],
 [
 "#fdd086",
@@ -75,14 +75,14 @@
 "pms": [
 "PANTONE 446 C",
 "PANTONE 7540 C",
+"PANTONE 6223 C",
 "PANTONE 424 C",
-"PANTONE 430 C",
-"PANTONE 7530 C",
-"PANTONE 4655 C",
-"PANTONE 535 C",
+"PANTONE 7539 C",
+"PANTONE 2164 C",
+"PANTONE 2467 C",
 "PANTONE 7543 C",
+"PANTONE 4268 C",
 "PANTONE 728 C",
-"PANTONE 421 C",
 "PANTONE 720 C",
 "PANTONE 537 C",
 "PANTONE 156 C",
@@ -108,27 +108,35 @@
 2
 ],
 [
-"#3f4444",
-20
+"#454142",
+6
 ],
 [
-"#4b4f54",
-22
+"#4e4b48",
+33
 ],
 [
-"#63666a",
+"#54585a",
+3
+],
+[
+"#646566",
 4
 ],
 [
 "#707372",
-11
+8
+],
+[
+"#7e7e82",
+3
 ],
 [
 "#888b8d",
 9
 ],
 [
-"#97999b",
+"#999998",
 7
 ],
 [
@@ -143,12 +151,14 @@
 "pms": [
 "PANTONE Neutral Black C",
 "PANTONE Black 7 C",
-"PANTONE 446 C",
-"PANTONE 7540 C",
-"PANTONE Cool Gray 10 C",
+"PANTONE 4287 C",
+"PANTONE 2336 C",
+"PANTONE 425 C",
+"PANTONE 4195 C",
 "PANTONE 424 C",
+"PANTONE 4278 C",
 "PANTONE Cool Gray 8 C",
-"PANTONE Cool Gray 7 C",
+"PANTONE 4289 C",
 "PANTONE Cool Gray 6 C",
 "PANTONE Cool Gray 4 C"
 ]
@@ -163,7 +173,7 @@
 "palette": [
 [
 "#212721",
-19
+20
 ],
 [
 "#3f2021",
@@ -179,7 +189,7 @@
 ],
 [
 "#3d441e",
-9
+8
 ],
 [
 "#74531c",
@@ -199,31 +209,31 @@
 ],
 [
 "#cf7f00",
-6
-],
-[
-"#c69214",
-3
-],
-[
-"#eaaa00",
 7
 ],
 [
-"#f6be00",
-10
-],
-[
-"#efbe7d",
+"#c59014",
 4
 ],
 [
-"#fbd872",
+"#efb661",
+3
+],
+[
+"#f6be00",
+13
+],
+[
+"#e9cda5",
 2
 ],
 [
 "#ffd900",
 9
+],
+[
+"#fbdd7a",
+2
 ]
 ],
 "pms": [
@@ -237,12 +247,12 @@
 "PANTONE 119 C",
 "PANTONE 146 C",
 "PANTONE 145 C",
-"PANTONE 1245 C",
-"PANTONE 124 C",
+"PANTONE 3547 C",
+"PANTONE 2009 C",
 "PANTONE 7408 C",
-"PANTONE 156 C",
-"PANTONE 1215 C",
-"PANTONE Medium Yellow C"
+"PANTONE 4029 C",
+"PANTONE Medium Yellow C",
+"PANTONE 2004 C"
 ]
 },
 {
@@ -266,15 +276,23 @@
 1
 ],
 [
-"#3d3935",
-3
-],
-[
 "#473729",
 1
 ],
 [
-"#603d20",
+"#3b3b46",
+3
+],
+[
+"#454142",
+6
+],
+[
+"#653819",
+1
+],
+[
+"#5f4029",
 1
 ],
 [
@@ -282,31 +300,31 @@
 2
 ],
 [
+"#575257",
+10
+],
+[
 "#53565a",
-68
+52
 ],
 [
-"#696158",
-5
-],
-[
-"#63666a",
+"#646566",
 11
+],
+[
+"#6c6463",
+9
 ],
 [
 "#816040",
 1
 ],
 [
-"#746661",
-4
-],
-[
-"#c09c83",
+"#bc9e7a",
 1
 ],
 [
-"#c6aa76",
+"#c3ad8b",
 1
 ]
 ],
@@ -314,17 +332,19 @@
 "PANTONE Neutral Black C",
 "PANTONE Black 4 C",
 "PANTONE Black C",
-"PANTONE Black 7 C",
 "PANTONE 7533 C",
-"PANTONE 161 C",
+"PANTONE 4133 C",
+"PANTONE 4287 C",
+"PANTONE 1545 C",
+"PANTONE 2472 C",
 "PANTONE 7519 C",
+"PANTONE 4294 C",
 "PANTONE Cool Gray 11 C",
-"PANTONE 405 C",
-"PANTONE Cool Gray 10 C",
+"PANTONE 4195 C",
+"PANTONE 2334 C",
 "PANTONE 7505 C",
-"PANTONE 410 C",
-"PANTONE 7521 C",
-"PANTONE 466 C"
+"PANTONE 6008 C",
+"PANTONE 4249 C"
 ]
 },
 {
@@ -336,55 +356,59 @@
 "alt": "A small red and cream ferry boat crossing choppy water below a green island hillside",
 "palette": [
 [
+"#212721",
+4
+],
+[
 "#3f2021",
 1
 ],
 [
-"#332f21",
-5
+"#1c4220",
+1
 ],
 [
 "#3d441e",
-7
+9
 ],
 [
-"#0d5257",
-8
+"#1c4a50",
+7
 ],
 [
 "#555025",
 2
 ],
 [
-"#3e5d58",
-14
+"#445d5c",
+13
 ],
 [
-"#635939",
-2
-],
-[
-"#625d20",
+"#675e33",
 1
 ],
 [
-"#5b6770",
-7
+"#786748",
+1
 ],
 [
-"#7d622e",
-1
+"#5f6e77",
+4
+],
+[
+"#5b7671",
+4
 ],
 [
 "#717c7d",
 12
 ],
 [
-"#ad7c59",
+"#a47f54",
 1
 ],
 [
-"#c58b68",
+"#cb9576",
 1
 ],
 [
@@ -392,31 +416,27 @@
 5
 ],
 [
-"#c1b2b6",
-20
-],
-[
-"#d0c4c5",
-17
+"#c4b8bd",
+37
 ]
 ],
 "pms": [
+"PANTONE Black 3 C",
 "PANTONE 4975 C",
-"PANTONE Black 2 C",
+"PANTONE 2411 C",
 "PANTONE 5747 C",
-"PANTONE 7476 C",
+"PANTONE 4189 C",
 "PANTONE 5815 C",
-"PANTONE 5477 C",
-"PANTONE 7770 C",
-"PANTONE 581 C",
-"PANTONE 431 C",
-"PANTONE 7560 C",
+"PANTONE 4188 C",
+"PANTONE 7757 C",
+"PANTONE 2328 C",
+"PANTONE 6222 C",
+"PANTONE 2463 C",
 "PANTONE 444 C",
-"PANTONE 4645 C",
-"PANTONE 7515 C",
+"PANTONE 6010 C",
+"PANTONE 4034 C",
 "PANTONE 5295 C",
-"PANTONE 435 C",
-"PANTONE 434 C"
+"PANTONE 2473 C"
 ]
 },
 {
@@ -437,30 +457,30 @@
 ],
 [
 "#222223",
-23
+21
 ],
 [
-"#473729",
+"#3d3935",
 12
 ],
 [
-"#425563",
+"#67502d",
+6
+],
+[
+"#4c5f71",
 2
 ],
 [
-"#744f28",
-3
-],
-[
-"#7d622e",
-3
-],
-[
-"#816040",
+"#715c2a",
 1
 ],
 [
-"#736635",
+"#83602b",
+2
+],
+[
+"#816040",
 1
 ],
 [
@@ -468,7 +488,7 @@
 2
 ],
 [
-"#7a7256",
+"#88764f",
 1
 ],
 [
@@ -480,7 +500,7 @@
 1
 ],
 [
-"#cab64b",
+"#d2b467",
 1
 ],
 [
@@ -496,17 +516,17 @@
 "PANTONE Black 6 C",
 "PANTONE 296 C",
 "PANTONE Neutral Black C",
-"PANTONE 7533 C",
-"PANTONE 7545 C",
-"PANTONE 463 C",
-"PANTONE 7560 C",
+"PANTONE Black 7 C",
+"PANTONE 6014 C",
+"PANTONE 4138 C",
+"PANTONE 147 C",
+"PANTONE 4028 C",
 "PANTONE 7505 C",
-"PANTONE 7756 C",
 "PANTONE 7559 C",
-"PANTONE 7497 C",
+"PANTONE 4242 C",
 "PANTONE 7557 C",
 "PANTONE 465 C",
-"PANTONE 7751 C",
+"PANTONE 4023 C",
 "PANTONE 141 C",
 "PANTONE 7401 C"
 ]
@@ -521,15 +541,15 @@
 "palette": [
 [
 "#222223",
-17
+18
 ],
 [
-"#572932",
+"#51252f",
 1
 ],
 [
 "#003e51",
-2
+3
 ],
 [
 "#3d441e",
@@ -544,8 +564,8 @@
 1
 ],
 [
-"#5e514d",
-4
+"#5d551d",
+1
 ],
 [
 "#59621d",
@@ -556,28 +576,28 @@
 1
 ],
 [
-"#326295",
+"#69616c",
+4
+],
+[
+"#526e3e",
 1
 ],
 [
-"#63666a",
-3
-],
-[
-"#8c8279",
+"#687c7b",
 2
 ],
 [
-"#5f8fb4",
-27
+"#8e7a6b",
+2
 ],
 [
-"#7a99ac",
-10
+"#7594b3",
+39
 ],
 [
 "#98a4ae",
-19
+16
 ],
 [
 "#a7a8aa",
@@ -586,19 +606,19 @@
 ],
 "pms": [
 "PANTONE Neutral Black C",
-"PANTONE 504 C",
+"PANTONE 4103 C",
 "PANTONE 3035 C",
 "PANTONE 5747 C",
 "PANTONE 1545 C",
 "PANTONE 450 C",
-"PANTONE 411 C",
+"PANTONE 2308 C",
 "PANTONE 378 C",
 "PANTONE 7699 C",
-"PANTONE 653 C",
-"PANTONE Cool Gray 10 C",
-"PANTONE Warm Gray 8 C",
-"PANTONE 7454 C",
-"PANTONE 5425 C",
+"PANTONE 4285 C",
+"PANTONE 4215 C",
+"PANTONE 4187 C",
+"PANTONE 4271 C",
+"PANTONE 2157 C",
 "PANTONE 7543 C",
 "PANTONE Cool Gray 6 C"
 ]
@@ -624,31 +644,39 @@
 7
 ],
 [
-"#3f4444",
+"#454142",
+3
+],
+[
+"#4e4b48",
 3
 ],
 [
 "#54585a",
-16
-],
-[
-"#63666a",
 5
 ],
 [
+"#646566",
+13
+],
+[
+"#716d6e",
+2
+],
+[
 "#707372",
-6
+2
+],
+[
+"#7e7e82",
+1
 ],
 [
 "#888b8d",
 1
 ],
 [
-"#97999b",
-1
-],
-[
-"#a7a8aa",
+"#999998",
 1
 ],
 [
@@ -668,13 +696,15 @@
 "PANTONE Black 6 C",
 "PANTONE Neutral Black C",
 "PANTONE Black 7 C",
-"PANTONE 446 C",
+"PANTONE 4287 C",
+"PANTONE 2336 C",
 "PANTONE 425 C",
-"PANTONE Cool Gray 10 C",
+"PANTONE 4195 C",
+"PANTONE 4292 C",
 "PANTONE 424 C",
+"PANTONE 4278 C",
 "PANTONE Cool Gray 8 C",
-"PANTONE Cool Gray 7 C",
-"PANTONE Cool Gray 6 C",
+"PANTONE 4289 C",
 "PANTONE Cool Gray 4 C",
 "PANTONE Cool Gray 1 C",
 "PANTONE 663 C"
@@ -689,11 +719,15 @@
 "alt": "A fluffy black and white chick standing in bright sunlight on a gray surface",
 "palette": [
 [
-"#3d3935",
-22
+"#222223",
+8
 ],
 [
-"#893b67",
+"#4e4544",
+14
+],
+[
+"#824259",
 1
 ],
 [
@@ -701,39 +735,35 @@
 1
 ],
 [
-"#696158",
-8
-],
-[
-"#9e6a38",
-1
+"#6c6463",
+11
 ],
 [
 "#75787b",
-23
+25
+],
+[
+"#a47449",
+1
+],
+[
+"#b66c6d",
+1
 ],
 [
 "#d86018",
 1
 ],
 [
-"#7c878e",
-26
-],
-[
-"#b07c83",
-1
+"#8d949b",
+21
 ],
 [
 "#b9975b",
 1
 ],
 [
-"#c996b6",
-1
-],
-[
-"#e7b78a",
+"#cf92b7",
 1
 ],
 [
@@ -741,35 +771,35 @@
 1
 ],
 [
-"#91d6ac",
+"#addfb3",
 1
 ],
 [
-"#d9d9d6",
+"#dcd59a",
+1
+],
+[
+"#d7d9d2",
 18
-],
-[
-"#f1e6b2",
-1
 ]
 ],
 "pms": [
-"PANTONE Black 7 C",
-"PANTONE 689 C",
+"PANTONE Neutral Black C",
+"PANTONE 4273 C",
+"PANTONE 4076 C",
 "PANTONE 7593 C",
-"PANTONE 405 C",
-"PANTONE 7574 C",
+"PANTONE 2334 C",
 "PANTONE Cool Gray 9 C",
+"PANTONE 2318 C",
+"PANTONE 2341 C",
 "PANTONE 1595 C",
-"PANTONE 430 C",
-"PANTONE 5005 C",
+"PANTONE 6211 C",
 "PANTONE 465 C",
-"PANTONE 680 C",
-"PANTONE 720 C",
+"PANTONE 2057 C",
 "PANTONE 7549 C",
-"PANTONE 345 C",
-"PANTONE Cool Gray 1 C",
-"PANTONE 7499 C"
+"PANTONE 2254 C",
+"PANTONE 614 C",
+"PANTONE 6197 C"
 ]
 },
 {
@@ -786,46 +816,38 @@
 ],
 [
 "#285c4d",
-2
-],
-[
-"#006272",
-2
+1
 ],
 [
 "#006f62",
 1
 ],
 [
-"#007d8a",
-3
-],
-[
-"#00857d",
-2
-],
-[
-"#5b7f95",
-11
-],
-[
-"#4f868e",
-32
-],
-[
-"#768692",
-13
-],
-[
-"#279989",
+"#337179",
 6
 ],
 [
-"#6399ae",
-11
+"#007c80",
+5
 ],
 [
-"#00a3ad",
+"#4f868e",
+14
+],
+[
+"#6c8797",
+23
+],
+[
+"#6b8f9c",
+23
+],
+[
+"#4797a8",
+2
+],
+[
+"#00a499",
 6
 ],
 [
@@ -833,8 +855,16 @@
 1
 ],
 [
+"#4ba6aa",
+4
+],
+[
+"#71b0b4",
+7
+],
+[
 "#5cb8b2",
-8
+4
 ],
 [
 "#ffb1bb",
@@ -848,17 +878,17 @@
 "pms": [
 "PANTONE 1955 C",
 "PANTONE 626 C",
-"PANTONE 3155 C",
 "PANTONE 562 C",
-"PANTONE 7713 C",
-"PANTONE 7717 C",
-"PANTONE 5415 C",
+"PANTONE 2213 C",
+"PANTONE 3557 C",
 "PANTONE 5483 C",
-"PANTONE 7544 C",
-"PANTONE 7473 C",
-"PANTONE 7696 C",
-"PANTONE 7467 C",
+"PANTONE 6113 C",
+"PANTONE 2178 C",
+"PANTONE 2220 C",
+"PANTONE 3272 C",
 "PANTONE 1777 C",
+"PANTONE 6136 C",
+"PANTONE 2232 C",
 "PANTONE 7472 C",
 "PANTONE 176 C",
 "PANTONE 663 C"
@@ -874,46 +904,38 @@
 "palette": [
 [
 "#222223",
-40
+42
 ],
 [
-"#1d252d",
-4
+"#393d47",
+8
 ],
 [
-"#253746",
-5
+"#3b4559",
+7
 ],
 [
 "#4b4f54",
-14
-],
-[
-"#63666a",
-10
-],
-[
-"#796e65",
-2
-],
-[
-"#75787b",
-2
-],
-[
-"#888b8d",
-3
-],
-[
-"#968c83",
-2
-],
-[
-"#a7a8aa",
 4
 ],
 [
-"#b6ada5",
+"#4f5a6b",
+8
+],
+[
+"#716d6e",
+8
+],
+[
+"#676f7f",
+2
+],
+[
+"#968c83",
+3
+],
+[
+"#949fac",
 2
 ],
 [
@@ -922,11 +944,15 @@
 ],
 [
 "#bbbcbc",
-3
+7
+],
+[
+"#e7ceb5",
+4
 ],
 [
 "#d7d2cb",
-5
+3
 ],
 [
 "#efd19f",
@@ -935,25 +961,29 @@
 [
 "#f1e6b2",
 1
+],
+[
+"#e3eaba",
+1
 ]
 ],
 "pms": [
 "PANTONE Neutral Black C",
-"PANTONE 433 C",
-"PANTONE 7546 C",
+"PANTONE 4140 C",
+"PANTONE 2379 C",
 "PANTONE 7540 C",
-"PANTONE Cool Gray 10 C",
-"PANTONE Warm Gray 10 C",
-"PANTONE Cool Gray 9 C",
-"PANTONE Cool Gray 8 C",
+"PANTONE 4139 C",
+"PANTONE 4292 C",
+"PANTONE 4129 C",
 "PANTONE Warm Gray 7 C",
-"PANTONE Cool Gray 6 C",
-"PANTONE Warm Gray 4 C",
+"PANTONE 6218 C",
 "PANTONE 727 C",
 "PANTONE Cool Gray 4 C",
+"PANTONE 2309 C",
 "PANTONE Warm Gray 1 C",
 "PANTONE 155 C",
-"PANTONE 7499 C"
+"PANTONE 7499 C",
+"PANTONE 6190 C"
 ]
 },
 {
@@ -970,22 +1000,26 @@
 ],
 [
 "#222223",
-15
+12
 ],
 [
 "#31261d",
-17
+15
+],
+[
+"#382f2d",
+19
 ],
 [
 "#4f2c1d",
-4
+3
 ],
 [
-"#3f4444",
-14
+"#4e3524",
+3
 ],
 [
-"#603d20",
+"#714623",
 1
 ],
 [
@@ -993,15 +1027,15 @@
 1
 ],
 [
-"#816040",
-4
-],
-[
 "#996017",
 1
 ],
 [
-"#967126",
+"#836a4d",
+3
+],
+[
+"#9d7748",
 1
 ],
 [
@@ -1009,16 +1043,12 @@
 1
 ],
 [
-"#cc8a00",
+"#bc8c3d",
 1
 ],
 [
-"#b9975b",
-1
-],
-[
-"#daaa00",
-1
+"#ddad33",
+2
 ],
 [
 "#fbdb65",
@@ -1033,17 +1063,17 @@
 "PANTONE Black 6 C",
 "PANTONE Neutral Black C",
 "PANTONE Black 4 C",
+"PANTONE 412 C",
 "PANTONE 4625 C",
-"PANTONE 446 C",
-"PANTONE 161 C",
+"PANTONE 2322 C",
+"PANTONE 2320 C",
 "PANTONE 7560 C",
-"PANTONE 7505 C",
 "PANTONE 1395 C",
-"PANTONE 7558 C",
+"PANTONE 4243 C",
+"PANTONE 6011 C",
 "PANTONE 4505 C",
-"PANTONE 131 C",
-"PANTONE 465 C",
-"PANTONE 110 C",
+"PANTONE 4026 C",
+"PANTONE 6004 C",
 "PANTONE 120 C",
 "PANTONE 7499 C"
 ]
@@ -1065,39 +1095,54 @@
 1
 ],
 [
-"#3f4444",
+"#454142",
+1
+],
+[
+"#4e4b48",
 1
 ],
 [
 "#54585a",
-3
+2
 ],
 [
-"#63666a",
+"#646566",
 1
 ],
 [
-"#75787b",
-21
+"#716d6e",
+1
+],
+[
+"#707372",
+4
+],
+[
+"#7e7e82",
+16
 ],
 [
 "#888b8d",
 36
 ],
 [
-"#97999b",
+"#999998",
 35
 ]
 ],
 "pms": [
 "PANTONE Neutral Black C",
 "PANTONE Black 7 C",
-"PANTONE 446 C",
+"PANTONE 4287 C",
+"PANTONE 2336 C",
 "PANTONE 425 C",
-"PANTONE Cool Gray 10 C",
-"PANTONE Cool Gray 9 C",
+"PANTONE 4195 C",
+"PANTONE 4292 C",
+"PANTONE 424 C",
+"PANTONE 4278 C",
 "PANTONE Cool Gray 8 C",
-"PANTONE Cool Gray 7 C"
+"PANTONE 4289 C"
 ]
 },
 {
@@ -1122,7 +1167,7 @@
 ],
 [
 "#333f48",
-20
+21
 ],
 [
 "#3f4444",
@@ -1130,7 +1175,7 @@
 ],
 [
 "#4b4f54",
-7
+5
 ],
 [
 "#65665c",
@@ -1141,20 +1186,20 @@
 3
 ],
 [
-"#776e64",
+"#727563",
 4
 ],
 [
-"#7a7256",
-3
+"#898067",
+6
 ],
 [
-"#919388",
-3
+"#97999b",
+2
 ],
 [
-"#9b945f",
-3
+"#a89968",
+1
 ],
 [
 "#a69f88",
@@ -1169,8 +1214,8 @@
 1
 ],
 [
-"#d6d2c4",
-2
+"#cabfa5",
+3
 ]
 ],
 "pms": [
@@ -1182,14 +1227,14 @@
 "PANTONE 7540 C",
 "PANTONE 417 C",
 "PANTONE Cool Gray 10 C",
-"PANTONE 404 C",
-"PANTONE 7497 C",
-"PANTONE 415 C",
-"PANTONE 451 C",
+"PANTONE 4222 C",
+"PANTONE 6207 C",
+"PANTONE Cool Gray 7 C",
+"PANTONE 7503 C",
 "PANTONE 7536 C",
 "PANTONE 452 C",
 "PANTONE 4525 C",
-"PANTONE 7527 C"
+"PANTONE 4240 C"
 ]
 },
 {
@@ -1209,78 +1254,78 @@
 1
 ],
 [
-"#3d3935",
-3
+"#332f21",
+1
+],
+[
+"#454142",
+4
 ],
 [
 "#555025",
-2
+4
 ],
 [
 "#535435",
 1
 ],
 [
-"#53565a",
-4
-],
-[
 "#385e9d",
 11
 ],
 [
-"#65665c",
-4
-],
-[
 "#426da9",
-27
+18
 ],
 [
-"#7a7256",
+"#716d6e",
+3
+],
+[
+"#786f55",
 5
 ],
 [
-"#407ec9",
-2
+"#517db9",
+11
+],
+[
+"#76828d",
+1
 ],
 [
 "#5e8ab4",
 8
 ],
 [
-"#888b8d",
-14
+"#8c8985",
+16
 ],
 [
 "#9d968d",
 6
 ],
 [
-"#a7a8aa",
-3
-],
-[
 "#c8c9c7",
-2
+3
 ]
 ],
 "pms": [
 "PANTONE Neutral Black C",
 "PANTONE 533 C",
-"PANTONE Black 7 C",
+"PANTONE Black 2 C",
+"PANTONE 4287 C",
 "PANTONE 5815 C",
 "PANTONE 7764 C",
-"PANTONE Cool Gray 11 C",
 "PANTONE 7684 C",
-"PANTONE 417 C",
 "PANTONE 7683 C",
-"PANTONE 7497 C",
-"PANTONE 660 C",
+"PANTONE 4292 C",
+"PANTONE 6208 C",
+"PANTONE 4150 C",
+"PANTONE 6220 C",
 "PANTONE 646 C",
-"PANTONE Cool Gray 8 C",
+"PANTONE 2332 C",
 "PANTONE 402 C",
-"PANTONE Cool Gray 6 C",
 "PANTONE Cool Gray 3 C"
 ]
 },
@@ -1293,11 +1338,11 @@
 "alt": "A navy blue boat named Lady Venture docked in a harbor below green hills dotted with houses",
 "palette": [
 [
-"#253746",
-10
+"#332f21",
+8
 ],
 [
-"#4e5b31",
+"#2e334e",
 3
 ],
 [
@@ -1305,44 +1350,44 @@
 1
 ],
 [
-"#635939",
-7
+"#3b5c7f",
+9
 ],
 [
 "#9d432c",
 1
 ],
 [
-"#326295",
-10
+"#656635",
+5
 ],
 [
-"#5b6770",
-9
+"#606e81",
+11
+],
+[
+"#8b7c5e",
+5
 ],
 [
 "#89813d",
-6
+5
 ],
 [
-"#768692",
-13
-],
-[
-"#6787b7",
+"#7188a8",
 3
-],
-[
-"#c66e4e",
-1
 ],
 [
 "#f9423a",
 1
 ],
 [
-"#b9975b",
-3
+"#83909b",
+13
+],
+[
+"#c39367",
+1
 ],
 [
 "#a7c6ed",
@@ -1358,19 +1403,19 @@
 ]
 ],
 "pms": [
-"PANTONE 7546 C",
-"PANTONE 574 C",
+"PANTONE Black 2 C",
+"PANTONE 4145 C",
 "PANTONE 463 C",
-"PANTONE 7770 C",
+"PANTONE 6112 C",
 "PANTONE 7593 C",
-"PANTONE 653 C",
-"PANTONE 431 C",
+"PANTONE 7750 C",
+"PANTONE 4136 C",
+"PANTONE 2326 C",
 "PANTONE 5825 C",
-"PANTONE 7544 C",
-"PANTONE 7682 C",
-"PANTONE 7618 C",
+"PANTONE 6110 C",
 "PANTONE Warm Red C",
-"PANTONE 465 C",
+"PANTONE 6219 C",
+"PANTONE 2313 C",
 "PANTONE 2717 C",
 "PANTONE 141 C",
 "PANTONE 5315 C"
@@ -1386,11 +1431,11 @@
 "palette": [
 [
 "#00263e",
-5
+6
 ],
 [
-"#003b5c",
-6
+"#00426a",
+5
 ],
 [
 "#6d3332",
@@ -1398,47 +1443,47 @@
 ],
 [
 "#00587c",
-6
+5
 ],
 [
 "#9a3324",
 1
 ],
 [
-"#44693d",
+"#4e6548",
 1
 ],
 [
-"#006a8e",
-4
+"#1a658f",
+6
 ],
 [
-"#41748d",
-7
+"#287da1",
+8
 ],
 [
 "#737b4c",
 1
 ],
 [
-"#4e87a0",
-8
-],
-[
-"#c26e60",
+"#b66c6d",
 1
 ],
 [
-"#6399ae",
+"#5489a3",
 7
 ],
 [
-"#ff585d",
+"#e5554f",
 1
 ],
 [
-"#62b5e5",
-10
+"#6ba4b8",
+5
+],
+[
+"#8bbee8",
+11
 ],
 [
 "#8dc8e8",
@@ -1446,24 +1491,24 @@
 ],
 [
 "#a3c7d2",
-26
+27
 ]
 ],
 "pms": [
 "PANTONE 2965 C",
-"PANTONE 302 C",
+"PANTONE 2188 C",
 "PANTONE 7629 C",
 "PANTONE 308 C",
 "PANTONE 484 C",
-"PANTONE 7743 C",
-"PANTONE 7706 C",
-"PANTONE 7698 C",
+"PANTONE 2409 C",
+"PANTONE 2152 C",
+"PANTONE 2454 C",
 "PANTONE 5763 C",
-"PANTONE 7697 C",
-"PANTONE 7607 C",
-"PANTONE 7696 C",
-"PANTONE 178 C",
-"PANTONE 2915 C",
+"PANTONE 2341 C",
+"PANTONE 2208 C",
+"PANTONE 2348 C",
+"PANTONE 549 C",
+"PANTONE 2141 C",
 "PANTONE 2905 C",
 "PANTONE 551 C"
 ]
@@ -1478,86 +1523,86 @@
 "palette": [
 [
 "#212721",
-12
+13
 ],
 [
 "#4f2c1d",
-2
+3
 ],
 [
 "#3e4827",
-5
-],
-[
-"#774212",
 2
 ],
 [
 "#505759",
-13
+14
 ],
 [
 "#816040",
 10
 ],
 [
+"#686f12",
+1
+],
+[
 "#b94700",
 1
 ],
 [
-"#6d712e",
-1
-],
-[
 "#9e6a38",
-6
+9
 ],
 [
-"#5e8ab4",
+"#5c82a5",
 4
 ],
 [
-"#b58150",
-7
+"#a18269",
+4
 ],
 [
-"#978c87",
+"#928b8a",
 12
 ],
 [
-"#cda077",
-4
+"#c6893f",
+3
 ],
 [
-"#ddcba4",
-16
-],
-[
-"#c5cfda",
+"#bc9e7a",
 5
 ],
 [
+"#c5cfda",
+6
+],
+[
 "#d2d755",
-2
+1
+],
+[
+"#efdbb2",
+12
 ]
 ],
 "pms": [
 "PANTONE Black 3 C",
 "PANTONE 4625 C",
 "PANTONE 5743 C",
-"PANTONE 731 C",
 "PANTONE 445 C",
 "PANTONE 7505 C",
+"PANTONE 2307 C",
 "PANTONE 1525 C",
-"PANTONE 5757 C",
 "PANTONE 7574 C",
-"PANTONE 646 C",
-"PANTONE 729 C",
-"PANTONE 408 C",
-"PANTONE 728 C",
-"PANTONE 468 C",
+"PANTONE 2158 C",
+"PANTONE 4048 C",
+"PANTONE 4290 C",
+"PANTONE 7510 C",
+"PANTONE 6008 C",
 "PANTONE 538 C",
-"PANTONE 584 C"
+"PANTONE 584 C",
+"PANTONE 7506 C"
 ]
 },
 {
@@ -1578,42 +1623,38 @@
 ],
 [
 "#382e2c",
-8
+9
 ],
 [
-"#333f48",
-10
+"#393d47",
+14
 ],
 [
 "#5c3d31",
 6
 ],
 [
-"#4b4f54",
-17
-],
-[
-"#5e514d",
-4
+"#4e4b48",
+16
 ],
 [
 "#7b4d35",
 4
 ],
 [
-"#946037",
-4
-],
-[
-"#9e6a38",
+"#8f583b",
 3
 ],
 [
-"#ad7c59",
+"#9d6e46",
+4
+],
+[
+"#a18269",
 1
 ],
 [
-"#c6893f",
+"#b58150",
 1
 ],
 [
@@ -1621,11 +1662,15 @@
 1
 ],
 [
+"#eca154",
+1
+],
+[
 "#ffc56e",
 1
 ],
 [
-"#f8e08e",
+"#fed880",
 1
 ],
 [
@@ -1637,18 +1682,18 @@
 "PANTONE Black 6 C",
 "PANTONE Neutral Black C",
 "PANTONE 440 C",
-"PANTONE 432 C",
+"PANTONE 4140 C",
 "PANTONE 7596 C",
-"PANTONE 7540 C",
-"PANTONE 411 C",
+"PANTONE 2336 C",
 "PANTONE 7588 C",
-"PANTONE 4635 C",
-"PANTONE 7574 C",
-"PANTONE 4645 C",
-"PANTONE 7510 C",
+"PANTONE 2469 C",
+"PANTONE 4261 C",
+"PANTONE 4048 C",
+"PANTONE 729 C",
 "PANTONE 7509 C",
+"PANTONE 157 C",
 "PANTONE 1355 C",
-"PANTONE 1205 C",
+"PANTONE 2005 C",
 "PANTONE 7499 C"
 ]
 },
@@ -1668,7 +1713,7 @@
 2
 ],
 [
-"#2c5697",
+"#1d57a5",
 26
 ],
 [
@@ -1676,44 +1721,39 @@
 12
 ],
 [
-"#886b25",
+"#88764f",
 1
 ],
 [
-"#407ec9",
+"#517db9",
 9
 ],
 [
-"#768692",
-5
-],
-[
 "#6787b7",
-20
+14
 ],
 [
 "#998542",
 1
 ],
 [
-"#7d9bc1",
-13
+"#7890b0",
+30
 ],
 [
 "#8e9fbc",
-14
+7
 ]
 ],
 "pms": [
 "PANTONE Neutral Black C",
-"PANTONE 7685 C",
+"PANTONE 2133 C",
 "PANTONE 7683 C",
-"PANTONE 1265 C",
-"PANTONE 660 C",
-"PANTONE 7544 C",
+"PANTONE 4242 C",
+"PANTONE 4150 C",
 "PANTONE 7682 C",
 "PANTONE 4505 C",
-"PANTONE 652 C",
+"PANTONE 6109 C",
 "PANTONE 535 C"
 ]
 },
@@ -1729,42 +1769,47 @@
 "faa": "https://fineartamerica.com/featured/sanderling-bathing-in-the-tide-kaden-jackson.html",
 "palette": [
 [
+"#4f5e67",
+4
+],
+[
 "#696158",
 1
 ],
 [
-"#5b6770",
-61
+"#5f6e77",
+49
 ],
 [
-"#63666a",
+"#716e6a",
+2
+],
+[
+"#6b7073",
 6
 ],
 [
-"#75787b",
-8
+"#6a7883",
+29
 ],
 [
-"#717c7d",
-8
+"#76828d",
+3
 ],
 [
-"#7c878e",
-14
-],
-[
-"#97999b",
-1
+"#83909b",
+7
 ]
 ],
 "pms": [
+"PANTONE 6223 C",
 "PANTONE 405 C",
-"PANTONE 431 C",
-"PANTONE Cool Gray 10 C",
-"PANTONE Cool Gray 9 C",
-"PANTONE 444 C",
-"PANTONE 430 C",
-"PANTONE Cool Gray 7 C"
+"PANTONE 6222 C",
+"PANTONE 2333 C",
+"PANTONE 6214 C",
+"PANTONE 6221 C",
+"PANTONE 6220 C",
+"PANTONE 6219 C"
 ]
 },
 {
@@ -1792,23 +1837,19 @@
 ],
 [
 "#3d441e",
-4
+6
 ],
 [
-"#603d20",
-7
-],
-[
-"#524727",
-3
+"#5f4029",
+5
 ],
 [
 "#73381d",
-3
+4
 ],
 [
 "#5c462b",
-16
+18
 ],
 [
 "#8a2a2b",
@@ -1828,18 +1869,22 @@
 ],
 [
 "#737b4c",
-2
+1
 ],
 [
 "#cd545b",
 2
 ],
 [
-"#b58150",
-3
+"#a47f54",
+2
 ],
 [
-"#c6aa76",
+"#74956c",
+1
+],
+[
+"#bc9e7a",
 4
 ]
 ],
@@ -1848,8 +1893,7 @@
 "PANTONE Black 2 C",
 "PANTONE 483 C",
 "PANTONE 5747 C",
-"PANTONE 161 C",
-"PANTONE 449 C",
+"PANTONE 2472 C",
 "PANTONE 168 C",
 "PANTONE 462 C",
 "PANTONE 7623 C",
@@ -1858,8 +1902,9 @@
 "PANTONE 160 C",
 "PANTONE 5763 C",
 "PANTONE 7418 C",
-"PANTONE 729 C",
-"PANTONE 466 C"
+"PANTONE 6010 C",
+"PANTONE 2263 C",
+"PANTONE 6008 C"
 ]
 },
 {
@@ -1878,60 +1923,60 @@
 13
 ],
 [
-"#4e4934",
-8
+"#5a5040",
+11
 ],
 [
 "#744f28",
-3
+4
 ],
 [
-"#6e6259",
-9
-],
-[
-"#7d622e",
+"#6c5d34",
 2
 ],
 [
-"#946037",
+"#8f583b",
 1
 ],
 [
 "#487a7b",
-19
+9
 ],
 [
-"#94795d",
-8
-],
-[
-"#998542",
+"#837a58",
 1
 ],
 [
-"#6399ae",
-13
+"#508590",
+18
+],
+[
+"#8e7a6b",
+8
+],
+[
+"#9d7748",
+3
+],
+[
+"#af8c62",
+1
 ],
 [
 "#c6893f",
 1
 ],
 [
-"#bd9b60",
-3
+"#7fa9ae",
+17
 ],
 [
-"#7fa9ae",
-12
+"#b6a284",
+4
 ],
 [
 "#cda077",
 1
-],
-[
-"#d3bc8d",
-2
 ],
 [
 "#e0c09f",
@@ -1940,20 +1985,20 @@
 ],
 "pms": [
 "PANTONE Black 7 C",
-"PANTONE 7771 C",
+"PANTONE 4245 C",
 "PANTONE 463 C",
-"PANTONE Warm Gray 11 C",
-"PANTONE 7560 C",
-"PANTONE 4635 C",
+"PANTONE 7561 C",
+"PANTONE 2469 C",
 "PANTONE 7475 C",
-"PANTONE 7504 C",
-"PANTONE 4505 C",
-"PANTONE 7696 C",
+"PANTONE 2327 C",
+"PANTONE 2212 C",
+"PANTONE 4271 C",
+"PANTONE 6011 C",
+"PANTONE 6009 C",
 "PANTONE 7510 C",
-"PANTONE 7562 C",
 "PANTONE 5493 C",
+"PANTONE 4252 C",
 "PANTONE 728 C",
-"PANTONE 467 C",
 "PANTONE 726 C"
 ]
 },
@@ -1970,7 +2015,7 @@
 "palette": [
 [
 "#222223",
-56
+43
 ],
 [
 "#31261d",
@@ -1978,14 +2023,18 @@
 ],
 [
 "#4f2c1d",
-2
+1
 ],
 [
-"#4b4f54",
-8
+"#3b3b46",
+16
 ],
 [
-"#7b4d35",
+"#6f5d58",
+6
+],
+[
+"#8f583b",
 1
 ],
 [
@@ -1993,15 +2042,11 @@
 1
 ],
 [
-"#956c58",
-3
-],
-[
 "#717c7d",
-5
+9
 ],
 [
-"#89813d",
+"#837a58",
 1
 ],
 [
@@ -2009,11 +2054,11 @@
 1
 ],
 [
-"#978c87",
-3
+"#a89968",
+1
 ],
 [
-"#a89968",
+"#bf9474",
 1
 ],
 [
@@ -2022,14 +2067,14 @@
 ],
 [
 "#cda788",
-2
+1
 ],
 [
 "#cfc493",
 1
 ],
 [
-"#bec6c4",
+"#b9c9cc",
 9
 ]
 ],
@@ -2037,19 +2082,19 @@
 "PANTONE Neutral Black C",
 "PANTONE Black 4 C",
 "PANTONE 4625 C",
-"PANTONE 7540 C",
-"PANTONE 7588 C",
+"PANTONE 4133 C",
+"PANTONE 4258 C",
+"PANTONE 2469 C",
 "PANTONE 7505 C",
-"PANTONE 4715 C",
 "PANTONE 444 C",
-"PANTONE 5825 C",
+"PANTONE 2327 C",
 "PANTONE 479 C",
-"PANTONE 408 C",
 "PANTONE 7503 C",
+"PANTONE 4655 C",
 "PANTONE 5783 C",
 "PANTONE 4665 C",
 "PANTONE 4535 C",
-"PANTONE 441 C"
+"PANTONE 4155 C"
 ]
 },
 {
@@ -2064,27 +2109,27 @@
 "faa": "https://fineartamerica.com/featured/sunset-over-tranquil-ocean-kaden-jackson.html",
 "palette": [
 [
-"#221c35",
+"#392734",
 7
 ],
 [
 "#453536",
-8
+10
 ],
 [
-"#004f71",
+"#3b3b46",
+5
+],
+[
+"#004860",
 1
 ],
 [
-"#4b4f54",
-4
+"#746661",
+15
 ],
 [
-"#5e514d",
-14
-],
-[
-"#4f758b",
+"#597482",
 5
 ],
 [
@@ -2092,58 +2137,58 @@
 2
 ],
 [
-"#83786f",
-15
+"#8e7a6b",
+11
 ],
 [
-"#768692",
-6
+"#76828d",
+10
 ],
 [
-"#aa8066",
+"#a18269",
 5
 ],
 [
-"#8e9089",
-7
+"#b7926c",
+3
 ],
 [
-"#c09c83",
-7
+"#b79a81",
+5
 ],
 [
 "#aca39a",
-12
-],
-[
-"#c6aa76",
-1
+11
 ],
 [
 "#d9b48f",
-6
+2
+],
+[
+"#d3bba8",
+8
 ],
 [
 "#d9e1e2",
-2
+1
 ]
 ],
 "pms": [
-"PANTONE 276 C",
+"PANTONE 6077 C",
 "PANTONE 439 C",
-"PANTONE 3025 C",
-"PANTONE 7540 C",
-"PANTONE 411 C",
-"PANTONE 5405 C",
+"PANTONE 4133 C",
+"PANTONE 4160 C",
+"PANTONE 410 C",
+"PANTONE 6115 C",
 "PANTONE 4715 C",
-"PANTONE Warm Gray 9 C",
-"PANTONE 7544 C",
-"PANTONE 479 C",
-"PANTONE 7539 C",
-"PANTONE 7521 C",
+"PANTONE 4271 C",
+"PANTONE 6220 C",
+"PANTONE 4048 C",
+"PANTONE 2467 C",
+"PANTONE 2312 C",
 "PANTONE Warm Gray 5 C",
-"PANTONE 466 C",
 "PANTONE 727 C",
+"PANTONE 481 C",
 "PANTONE 7541 C"
 ]
 },
@@ -2179,48 +2224,48 @@
 3
 ],
 [
-"#da291c",
+"#5b7954",
 1
 ],
 [
-"#ab5c57",
-1
-],
-[
-"#737b4c",
-1
-],
-[
-"#8c7732",
-1
-],
-[
-"#94795d",
+"#88764f",
 2
 ],
 [
-"#c66e4e",
-2
-],
-[
-"#d38235",
+"#a47449",
 1
 ],
 [
-"#bf9474",
-5
+"#8d8b53",
+1
+],
+[
+"#d57559",
+2
+],
+[
+"#aa9071",
+4
+],
+[
+"#de8c59",
+1
+],
+[
+"#cda077",
+2
 ],
 [
 "#c1b2b6",
-24
+23
 ],
 [
 "#c4bcb7",
 15
 ],
 [
-"#e1b87f",
-6
+"#debc8b",
+5
 ]
 ],
 "pms": [
@@ -2229,17 +2274,17 @@
 "PANTONE 462 C",
 "PANTONE 425 C",
 "PANTONE 7505 C",
-"PANTONE 485 C",
-"PANTONE 7523 C",
-"PANTONE 5763 C",
-"PANTONE 4495 C",
-"PANTONE 7504 C",
-"PANTONE 7618 C",
-"PANTONE 7412 C",
-"PANTONE 4655 C",
+"PANTONE 4214 C",
+"PANTONE 4242 C",
+"PANTONE 2318 C",
+"PANTONE 4238 C",
+"PANTONE 6026 C",
+"PANTONE 4256 C",
+"PANTONE 2432 C",
+"PANTONE 728 C",
 "PANTONE 435 C",
 "PANTONE 406 C",
-"PANTONE 7508 C"
+"PANTONE 3596 C"
 ]
 },
 {
@@ -2254,62 +2299,82 @@
 "faa": "https://fineartamerica.com/featured/bird-in-shimmering-water-kaden-jackson.html",
 "palette": [
 [
-"#3d3935",
+"#4e4b48",
 1
 ],
 [
-"#4b4f54",
+"#54585a",
+1
+],
+[
+"#4f5e67",
+6
+],
+[
+"#635c4f",
+1
+],
+[
+"#4c5f71",
 4
 ],
 [
-"#696158",
+"#5f6e77",
+16
+],
+[
+"#6b7073",
+4
+],
+[
+"#786f55",
 1
 ],
 [
-"#5b6770",
-44
-],
-[
-"#7a7256",
-1
-],
-[
-"#707372",
-2
-],
-[
-"#717c7d",
-6
+"#6a7883",
+24
 ],
 [
 "#7e7f74",
 2
 ],
 [
-"#768692",
-35
+"#7e8389",
+3
 ],
 [
-"#97999b",
+"#768692",
+32
+],
+[
+"#999998",
 2
 ],
 [
-"#98a4ae",
-4
+"#949fac",
+2
+],
+[
+"#a2aaad",
+1
 ]
 ],
 "pms": [
-"PANTONE Black 7 C",
-"PANTONE 7540 C",
-"PANTONE 405 C",
-"PANTONE 431 C",
-"PANTONE 7497 C",
-"PANTONE 424 C",
-"PANTONE 444 C",
+"PANTONE 2336 C",
+"PANTONE 425 C",
+"PANTONE 6223 C",
+"PANTONE 4231 C",
+"PANTONE 4138 C",
+"PANTONE 6222 C",
+"PANTONE 6214 C",
+"PANTONE 6208 C",
+"PANTONE 6221 C",
 "PANTONE 416 C",
+"PANTONE 6212 C",
 "PANTONE 7544 C",
-"PANTONE Cool Gray 7 C",
-"PANTONE 7543 C"
+"PANTONE 4289 C",
+"PANTONE 6218 C",
+"PANTONE 429 C"
 ]
 },
 {
@@ -2332,16 +2397,20 @@
 4
 ],
 [
-"#3f4444",
-6
+"#454142",
+9
 ],
 [
-"#54585a",
-38
+"#505250",
+17
 ],
 [
-"#63666a",
-47
+"#53565a",
+7
+],
+[
+"#646566",
+58
 ],
 [
 "#d9d9d6",
@@ -2351,9 +2420,10 @@
 "pms": [
 "PANTONE Neutral Black C",
 "PANTONE Black 7 C",
-"PANTONE 446 C",
-"PANTONE 425 C",
-"PANTONE Cool Gray 10 C",
+"PANTONE 4287 C",
+"PANTONE 6216 C",
+"PANTONE Cool Gray 11 C",
+"PANTONE 4195 C",
 "PANTONE Cool Gray 1 C"
 ]
 },
@@ -2373,83 +2443,83 @@
 2
 ],
 [
-"#373a36",
-2
-],
-[
-"#4b4f54",
+"#3d3935",
 1
 ],
 [
-"#51534a",
-2
-],
-[
-"#696158",
-33
-],
-[
-"#63666a",
+"#393d47",
 1
 ],
 [
-"#776e64",
-5
-],
-[
-"#75787b",
-10
-],
-[
-"#83786f",
-2
-],
-[
-"#8c857b",
-2
-],
-[
-"#888b8d",
-4
-],
-[
-"#8e9089",
-4
-],
-[
-"#9e978e",
+"#505250",
 3
 ],
 [
-"#97999b",
-12
+"#696158",
+34
 ],
 [
-"#afa9a0",
-11
+"#716e6a",
+10
 ],
 [
-"#c5b9ac",
-6
+"#786f55",
+2
+],
+[
+"#7e7e82",
+4
+],
+[
+"#898067",
+5
+],
+[
+"#8c8985",
+4
+],
+[
+"#8f8b90",
+4
+],
+[
+"#999998",
+13
+],
+[
+"#a7a392",
+3
+],
+[
+"#aea8a5",
+9
+],
+[
+"#c1b2a2",
+4
+],
+[
+"#d1c1a8",
+3
 ]
 ],
 "pms": [
 "PANTONE Neutral Black C",
-"PANTONE 447 C",
-"PANTONE 7540 C",
-"PANTONE 418 C",
+"PANTONE Black 7 C",
+"PANTONE 4140 C",
+"PANTONE 6216 C",
 "PANTONE 405 C",
-"PANTONE Cool Gray 10 C",
-"PANTONE 404 C",
-"PANTONE Cool Gray 9 C",
-"PANTONE Warm Gray 9 C",
-"PANTONE 403 C",
-"PANTONE Cool Gray 8 C",
-"PANTONE 7539 C",
-"PANTONE Black 0961 C",
-"PANTONE Cool Gray 7 C",
-"PANTONE 401 C",
-"PANTONE 7528 C"
+"PANTONE 2333 C",
+"PANTONE 6208 C",
+"PANTONE 4278 C",
+"PANTONE 6207 C",
+"PANTONE 2332 C",
+"PANTONE 4277 C",
+"PANTONE 4289 C",
+"PANTONE 6204 C",
+"PANTONE 2331 C",
+"PANTONE 4267 C",
+"PANTONE 4247 C"
 ]
 },
 {
@@ -2472,24 +2542,32 @@
 6
 ],
 [
-"#3f4444",
+"#454142",
+4
+],
+[
+"#505250",
 6
 ],
 [
-"#54585a",
-5
+"#646566",
+3
 ],
 [
-"#63666a",
+"#716d6e",
+4
+],
+[
+"#707372",
+6
+],
+[
+"#7e7e82",
+53
+],
+[
+"#999998",
 1
-],
-[
-"#75787b",
-56
-],
-[
-"#888b8d",
-7
 ],
 [
 "#bbbcbc",
@@ -2503,11 +2581,13 @@
 "pms": [
 "PANTONE Neutral Black C",
 "PANTONE Black 7 C",
-"PANTONE 446 C",
-"PANTONE 425 C",
-"PANTONE Cool Gray 10 C",
-"PANTONE Cool Gray 9 C",
-"PANTONE Cool Gray 8 C",
+"PANTONE 4287 C",
+"PANTONE 6216 C",
+"PANTONE 4195 C",
+"PANTONE 4292 C",
+"PANTONE 424 C",
+"PANTONE 4278 C",
+"PANTONE 4289 C",
 "PANTONE Cool Gray 4 C",
 "PANTONE Cool Gray 1 C"
 ]
@@ -2532,29 +2612,29 @@
 10
 ],
 [
-"#3f4444",
-11
+"#454142",
+16
 ],
 [
-"#4b4f54",
-43
+"#505250",
+36
 ],
 [
-"#63666a",
+"#53565a",
 2
 ],
 [
-"#707372",
-2
+"#646566",
+4
 ]
 ],
 "pms": [
 "PANTONE Neutral Black C",
 "PANTONE Black 7 C",
-"PANTONE 446 C",
-"PANTONE 7540 C",
-"PANTONE Cool Gray 10 C",
-"PANTONE 424 C"
+"PANTONE 4287 C",
+"PANTONE 6216 C",
+"PANTONE Cool Gray 11 C",
+"PANTONE 4195 C"
 ]
 },
 {
@@ -2569,20 +2649,12 @@
 "faa": "https://fineartamerica.com/featured/duck-standing-in-clear-water-kaden-jackson.html",
 "palette": [
 [
-"#222223",
-6
-],
-[
 "#332f21",
-11
+9
 ],
 [
 "#3e2b2e",
-15
-],
-[
-"#403a60",
-1
+21
 ],
 [
 "#3d441e",
@@ -2593,19 +2665,23 @@
 15
 ],
 [
-"#1d4f91",
+"#3d4e80",
 1
+],
+[
+"#51534a",
+6
 ],
 [
 "#4e5b31",
 3
 ],
 [
-"#635939",
-12
+"#645b64",
+4
 ],
 [
-"#7b6469",
+"#675e33",
 8
 ],
 [
@@ -2614,41 +2690,45 @@
 ],
 [
 "#747136",
-5
+4
+],
+[
+"#5c7e51",
+2
 ],
 [
 "#737b4c",
+4
+],
+[
+"#4c82a8",
+1
+],
+[
+"#948082",
 5
 ],
 [
-"#5b7f95",
-1
-],
-[
-"#6787b7",
-1
-],
-[
 "#d0c4c5",
-8
+7
 ]
 ],
 "pms": [
-"PANTONE Neutral Black C",
 "PANTONE Black 2 C",
 "PANTONE Black 5 C",
-"PANTONE 5265 C",
 "PANTONE 5747 C",
 "PANTONE 5815 C",
-"PANTONE 7686 C",
+"PANTONE 4142 C",
+"PANTONE 418 C",
 "PANTONE 574 C",
-"PANTONE 7770 C",
-"PANTONE 437 C",
+"PANTONE 4293 C",
+"PANTONE 7757 C",
 "PANTONE 7683 C",
 "PANTONE 7761 C",
+"PANTONE 2265 C",
 "PANTONE 5763 C",
-"PANTONE 5415 C",
-"PANTONE 7682 C",
+"PANTONE 2149 C",
+"PANTONE 4115 C",
 "PANTONE 434 C"
 ]
 },
@@ -2672,27 +2752,35 @@
 3
 ],
 [
-"#3f4444",
-6
-],
-[
-"#53565a",
-4
-],
-[
-"#63666a",
-1
-],
-[
-"#75787b",
+"#454142",
 3
 ],
 [
-"#888b8d",
-16
+"#4e4b48",
+5
 ],
 [
-"#97999b",
+"#54585a",
+2
+],
+[
+"#646566",
+1
+],
+[
+"#707372",
+1
+],
+[
+"#7e7e82",
+5
+],
+[
+"#898d8d",
+13
+],
+[
+"#999998",
 17
 ],
 [
@@ -2711,12 +2799,14 @@
 "pms": [
 "PANTONE Neutral Black C",
 "PANTONE Black 7 C",
-"PANTONE 446 C",
-"PANTONE Cool Gray 11 C",
-"PANTONE Cool Gray 10 C",
-"PANTONE Cool Gray 9 C",
-"PANTONE Cool Gray 8 C",
-"PANTONE Cool Gray 7 C",
+"PANTONE 4287 C",
+"PANTONE 2336 C",
+"PANTONE 425 C",
+"PANTONE 4195 C",
+"PANTONE 424 C",
+"PANTONE 4278 C",
+"PANTONE 423 C",
+"PANTONE 4289 C",
 "PANTONE Cool Gray 6 C",
 "PANTONE Cool Gray 4 C",
 "PANTONE Cool Gray 2 C"
@@ -2742,36 +2832,36 @@
 3
 ],
 [
-"#3f4444",
+"#454142",
 3
 ],
 [
-"#54585a",
+"#505250",
+3
+],
+[
+"#646566",
 6
-],
-[
-"#63666a",
-3
 ],
 [
 "#707372",
 10
 ],
 [
-"#888b8d",
-12
+"#7e7e82",
+4
 ],
 [
-"#97999b",
-14
+"#888b8d",
+8
+],
+[
+"#999998",
+8
 ],
 [
 "#a7a8aa",
-15
-],
-[
-"#bbbcbc",
-2
+22
 ],
 [
 "#d9d9d6",
@@ -2785,14 +2875,14 @@
 "pms": [
 "PANTONE 426 C",
 "PANTONE Black 7 C",
-"PANTONE 446 C",
-"PANTONE 425 C",
-"PANTONE Cool Gray 10 C",
+"PANTONE 4287 C",
+"PANTONE 6216 C",
+"PANTONE 4195 C",
 "PANTONE 424 C",
+"PANTONE 4278 C",
 "PANTONE Cool Gray 8 C",
-"PANTONE Cool Gray 7 C",
+"PANTONE 4289 C",
 "PANTONE Cool Gray 6 C",
-"PANTONE Cool Gray 4 C",
 "PANTONE Cool Gray 1 C",
 "PANTONE 663 C"
 ]
@@ -2809,52 +2899,48 @@
 "faa": "https://fineartamerica.com/featured/vibrant-red-seed-pods-kaden-jackson.html",
 "palette": [
 [
-"#382f2d",
-13
+"#551c25",
+4
 ],
 [
-"#5d2a2c",
-3
+"#3e342f",
+14
 ],
 [
 "#3d441e",
-7
+6
 ],
 [
 "#862633",
-3
-],
-[
-"#9a3324",
 1
 ],
 [
-"#546223",
+"#4b5e23",
 1
 ],
 [
-"#63666a",
-5
-],
-[
-"#c63527",
-1
-],
-[
-"#5e7461",
-1
-],
-[
-"#9c6169",
+"#af231c",
 2
 ],
 [
-"#e35205",
+"#984856",
 1
 ],
 [
-"#768692",
-7
+"#5b7954",
+1
+],
+[
+"#98627a",
+2
+],
+[
+"#d75a1b",
+1
+],
+[
+"#7b859b",
+10
 ],
 [
 "#d38235",
@@ -2862,6 +2948,10 @@
 ],
 [
 "#c58b68",
+1
+],
+[
+"#d69a2d",
 1
 ],
 [
@@ -2874,20 +2964,20 @@
 ]
 ],
 "pms": [
-"PANTONE 412 C",
-"PANTONE 490 C",
+"PANTONE 4102 C",
+"PANTONE 2479 C",
 "PANTONE 5747 C",
 "PANTONE 202 C",
-"PANTONE 484 C",
-"PANTONE 371 C",
-"PANTONE Cool Gray 10 C",
-"PANTONE 7626 C",
-"PANTONE 5615 C",
-"PANTONE 4995 C",
-"PANTONE 166 C",
-"PANTONE 7544 C",
+"PANTONE 4217 C",
+"PANTONE 2350 C",
+"PANTONE 696 C",
+"PANTONE 4214 C",
+"PANTONE 6070 C",
+"PANTONE 6021 C",
+"PANTONE 4135 C",
 "PANTONE 7412 C",
 "PANTONE 7515 C",
+"PANTONE 7563 C",
 "PANTONE 537 C",
 "PANTONE 5315 C"
 ]
@@ -2905,59 +2995,59 @@
 "palette": [
 [
 "#25282a",
-38
-],
-[
-"#373a36",
-4
+39
 ],
 [
 "#333f48",
-5
+6
 ],
 [
-"#505759",
+"#58534b",
+4
+],
+[
+"#4f5e67",
+4
+],
+[
+"#7e694f",
 5
 ],
 [
 "#776e64",
-8
-],
-[
-"#94795d",
 4
 ],
 [
-"#768692",
-6
+"#83909b",
+11
+],
+[
+"#af8c62",
+3
 ],
 [
 "#b9975b",
-2
+1
 ],
 [
 "#98a4ae",
-16
-],
-[
-"#cda077",
-1
+9
 ],
 [
 "#c6aa76",
 1
 ],
 [
-"#b7b09c",
-3
+"#c3ad8b",
+2
 ],
 [
 "#e1b87f",
 1
 ],
 [
-"#bec6c4",
-6
+"#b9c9cc",
+8
 ],
 [
 "#efd19f",
@@ -2970,19 +3060,19 @@
 ],
 "pms": [
 "PANTONE 426 C",
-"PANTONE 447 C",
 "PANTONE 432 C",
-"PANTONE 445 C",
+"PANTONE 4230 C",
+"PANTONE 6223 C",
+"PANTONE 4244 C",
 "PANTONE 404 C",
-"PANTONE 7504 C",
-"PANTONE 7544 C",
+"PANTONE 6219 C",
+"PANTONE 6009 C",
 "PANTONE 465 C",
 "PANTONE 7543 C",
-"PANTONE 728 C",
 "PANTONE 466 C",
-"PANTONE 7535 C",
+"PANTONE 4249 C",
 "PANTONE 7508 C",
-"PANTONE 441 C",
+"PANTONE 4155 C",
 "PANTONE 155 C",
 "PANTONE 7401 C"
 ]
@@ -3007,47 +3097,57 @@
 3
 ],
 [
-"#3f4444",
+"#454142",
+1
+],
+[
+"#4e4b48",
 3
 ],
 [
 "#54585a",
-13
-],
-[
-"#63666a",
 7
 ],
 [
-"#75787b",
-5
+"#646566",
+11
+],
+[
+"#707372",
+3
+],
+[
+"#7e7e82",
+3
 ],
 [
 "#888b8d",
 8
 ],
 [
-"#97999b",
+"#999998",
 29
 ],
 [
 "#a7a8aa",
-14
+17
 ],
 [
 "#bbbcbc",
-5
+1
 ]
 ],
 "pms": [
 "PANTONE Neutral Black C",
 "PANTONE Black 7 C",
-"PANTONE 446 C",
+"PANTONE 4287 C",
+"PANTONE 2336 C",
 "PANTONE 425 C",
-"PANTONE Cool Gray 10 C",
-"PANTONE Cool Gray 9 C",
+"PANTONE 4195 C",
+"PANTONE 424 C",
+"PANTONE 4278 C",
 "PANTONE Cool Gray 8 C",
-"PANTONE Cool Gray 7 C",
+"PANTONE 4289 C",
 "PANTONE Cool Gray 6 C",
 "PANTONE Cool Gray 4 C"
 ]
@@ -3065,85 +3165,85 @@
 "palette": [
 [
 "#3f2021",
-9
+7
 ],
 [
-"#5d2a2c",
-4
+"#551c25",
+5
+],
+[
+"#454142",
+2
 ],
 [
 "#8a2a2b",
 4
 ],
 [
-"#4b4f54",
-3
-],
-[
 "#9a3324",
-5
+7
 ],
 [
-"#874b52",
+"#834553",
 1
 ],
 [
-"#b33d26",
+"#a9431e",
 3
 ],
 [
 "#b94700",
-3
+2
 ],
 [
-"#cf4520",
-3
+"#ca3604",
+4
+],
+[
+"#676f7f",
+7
 ],
 [
 "#d45d00",
 2
 ],
 [
-"#7c878e",
-14
+"#83909b",
+13
 ],
 [
 "#d57800",
 2
 ],
 [
-"#98a4ae",
-7
-],
-[
-"#d6a461",
+"#d7a048",
 1
 ],
 [
-"#cda788",
+"#d7a179",
 1
 ],
 [
 "#e5e1e6",
-39
+41
 ]
 ],
 "pms": [
 "PANTONE 4975 C",
-"PANTONE 490 C",
+"PANTONE 4102 C",
+"PANTONE 4287 C",
 "PANTONE 7623 C",
-"PANTONE 7540 C",
 "PANTONE 484 C",
-"PANTONE 4985 C",
-"PANTONE 7599 C",
+"PANTONE 4077 C",
+"PANTONE 1675 C",
 "PANTONE 1525 C",
-"PANTONE 173 C",
+"PANTONE 2349 C",
+"PANTONE 4129 C",
 "PANTONE 717 C",
-"PANTONE 430 C",
+"PANTONE 6219 C",
 "PANTONE 1385 C",
-"PANTONE 7543 C",
-"PANTONE 7509 C",
-"PANTONE 4665 C",
+"PANTONE 4025 C",
+"PANTONE 2430 C",
 "PANTONE 663 C"
 ]
 },
@@ -3167,78 +3267,78 @@
 22
 ],
 [
-"#4b3d2a",
-7
-],
-[
 "#5c462b",
 1
 ],
 [
+"#4e4b48",
+4
+],
+[
 "#594a25",
-2
+4
 ],
 [
 "#555025",
 1
 ],
 [
-"#53565a",
+"#6c5d34",
+1
+],
+[
+"#786748",
+1
+],
+[
+"#716e6a",
 2
 ],
 [
-"#716135",
-3
+"#8b7c5e",
+2
 ],
 [
-"#7a7256",
-1
-],
-[
-"#75787b",
-1
-],
-[
-"#6e7ca0",
+"#73829f",
 31
 ],
 [
-"#978c87",
-2
-],
-[
-"#a89968",
+"#928b8a",
 1
 ],
 [
-"#8e9fbc",
-13
+"#8394b8",
+10
 ],
 [
-"#b3b0c4",
-4
+"#aa9071",
+1
+],
+[
+"#a0a2b0",
+5
 ],
 [
 "#bbbcbc",
-5
+6
 ]
 ],
 "pms": [
 "PANTONE Black 4 C",
 "PANTONE Black 2 C",
-"PANTONE 7554 C",
 "PANTONE 462 C",
+"PANTONE 2336 C",
 "PANTONE 450 C",
 "PANTONE 5815 C",
-"PANTONE Cool Gray 11 C",
-"PANTONE 7769 C",
-"PANTONE 7497 C",
-"PANTONE Cool Gray 9 C",
-"PANTONE 7667 C",
-"PANTONE 408 C",
-"PANTONE 7503 C",
-"PANTONE 535 C",
-"PANTONE 5295 C",
+"PANTONE 7561 C",
+"PANTONE 2328 C",
+"PANTONE 2333 C",
+"PANTONE 2326 C",
+"PANTONE 2373 C",
+"PANTONE 4290 C",
+"PANTONE 2136 C",
+"PANTONE 4256 C",
+"PANTONE 4134 C",
 "PANTONE Cool Gray 4 C"
 ]
 },
@@ -3262,27 +3362,31 @@
 8
 ],
 [
-"#3f4444",
-11
+"#454142",
+7
 ],
 [
-"#54585a",
-17
+"#505250",
+22
 ],
 [
-"#63666a",
+"#646566",
 9
 ],
 [
-"#75787b",
-9
+"#707372",
+4
+],
+[
+"#7e7e82",
+5
 ],
 [
 "#888b8d",
 3
 ],
 [
-"#97999b",
+"#999998",
 4
 ],
 [
@@ -3301,12 +3405,13 @@
 "pms": [
 "PANTONE Neutral Black C",
 "PANTONE Black 7 C",
-"PANTONE 446 C",
-"PANTONE 425 C",
-"PANTONE Cool Gray 10 C",
-"PANTONE Cool Gray 9 C",
+"PANTONE 4287 C",
+"PANTONE 6216 C",
+"PANTONE 4195 C",
+"PANTONE 424 C",
+"PANTONE 4278 C",
 "PANTONE Cool Gray 8 C",
-"PANTONE Cool Gray 7 C",
+"PANTONE 4289 C",
 "PANTONE Cool Gray 6 C",
 "PANTONE Cool Gray 4 C",
 "PANTONE Cool Gray 2 C"

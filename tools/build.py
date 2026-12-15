@@ -124,9 +124,39 @@ def tail():
 <script src="/site.js?v={VER}" defer></script></body></html>
 '''
 
+def chroma(h):
+    """rough CIELAB chroma of a hex color, to spot vivid accents"""
+    def lin(v):
+        v /= 255; return v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+    r, g, b = (lin(int(h[i:i + 2], 16)) for i in (1, 3, 5))
+    X, Y, Z = (.4124564 * r + .3575761 * g + .1804375 * b) / .95047, .2126729 * r + .7151522 * g + .072175 * b, (.0193339 * r + .119192 * g + .9503041 * b) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > 216 / 24389 else (24389 / 27 * t + 16) / 116
+    return ((500 * (f(X) - f(Y))) ** 2 + (200 * (f(Y) - f(Z))) ** 2) ** .5
+
 def swatches(pal, big=False):
-    cls = 'sw big' if big else 'sw'
-    return f'<span class="{cls}" aria-hidden="true">' + ''.join(f'<i style="background:{c};flex:{max(p,4)}"></i>' for c, p in pal) + '</span>'
+    if big:  # the photo page: every color, sized by how much of the frame it covers
+        return '<span class="sw big" aria-hidden="true">' + ''.join(f'<i style="background:{c};flex:{max(p, 2)}"></i>' for c, p in pal) + '</span>'
+    # small previews (index, pager, related): just the main colors, kept quiet
+    top = set(sorted(range(len(pal)), key=lambda k: -pal[k][1])[:7])
+    return '<span class="sw" aria-hidden="true">' + ''.join(f'<i style="background:{c};flex:{max(p, 3)}"></i>' for k, (c, p) in enumerate(pal) if k in top) + '</span>'
+
+def chips(r, show=5):
+    """main colors as chips (biggest first, plus the strongest accent); the rest behind 'more'"""
+    items = sorted(zip(r['palette'], r['pms']), key=lambda t: -t[0][1])
+    lead = items[:show]
+    acc = [t for t in items[show:] if chroma(t[0][0]) > 30]
+    if acc and not any(chroma(t[0][0]) > 30 for t in lead):
+        best = max(acc, key=lambda t: chroma(t[0][0])); lead.append(best)
+    rest = [t for t in items if t not in lead]
+    def chip(t):
+        (c, p), nm = t
+        return (f'<button class="chipc" data-hex="{e(nm)}" aria-label="Copy {e(nm)}, {c.upper()}, about {p}% of the photo">'
+                f'<i style="background:{c}"></i><span>{e(nm[8:])}<small>{c.upper()}</small></span></button>')
+    out = '<div class="pd-chips">' + ''.join(chip(t) for t in lead) + '</div>'
+    if rest:
+        out += (f'<details class="pd-more"><summary><span class="dots" aria-hidden="true">' + ''.join(f'<i style="background:{t[0][0]}"></i>' for t in rest[:6]) +
+                f'</span>{len(rest)} more color{"s" if len(rest) > 1 else ""}</summary><div class="pd-chips">' + ''.join(chip(t) for t in rest) + '</div></details>')
+    return out
 
 def write(rel, s):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -160,7 +190,7 @@ for i, r in enumerate(order):
     expl = ''
     if notes:
         expl = '<section class="pd-why rv"><p class="eyebrow">The settings, in plain English</p><ul>' + ''.join(f'<li>{e(t)}</li>' for t in notes) + '</ul></section>'
-    pal = ''.join(f'<button class="chipc" data-hex="{e(nm)}" aria-label="Copy {e(nm)}, {c.upper()}"><i style="background:{c}"></i><span>{e(nm[8:])}<small>{c.upper()}</small></span></button>' for (c, _), nm in zip(r['palette'], r['pms']))
+    pal = chips(r)
     related = [q for q in order if q is not r and q['collection'] == r['collection']][:4]
     rel = ''.join(f'<li><a href="{q["url"]}">{swatches(q["palette"])}<b>{e(q["title"])}</b></a></li>' for q in related)
     buy = ''
@@ -188,7 +218,7 @@ for i, r in enumerate(order):
   <p class="pd-story pd-in" style="--k:3">{e(r['story'])}</p>
   {buy}
   {expl}
-  <section class="pd-pal rv"><p class="eyebrow">Palette · Pantone</p>{swatches(r['palette'], True)}<div class="pd-chips">{pal}</div><p class="pd-hint" aria-live="polite">Tap a color to copy its Pantone number.</p><p class="pd-lib">Every color in the photo, matched to the closest chip in the Pantone Solid Coated guide. Screens vary, so check a physical guide before printing.</p></section>
+  <section class="pd-pal rv"><div class="pd-pal-h"><p class="eyebrow">Palette</p><p class="pd-lib">Pantone Solid Coated</p></div>{swatches(r['palette'], True)}{pal}<p class="pd-hint" aria-live="polite">Tap a color to copy its Pantone number.</p><p class="pd-note">Each color is matched to the closest chip in the Pantone Solid Coated guide. Screens show color differently, so check a physical Pantone guide before printing.</p></section>
  </div>
  <aside class="pd-spec glass rv" aria-label="Photo details"><p class="eyebrow">{'The shot' if x else 'Details'}</p><dl>{spec}</dl></aside>
 </div>
