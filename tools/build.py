@@ -313,7 +313,7 @@ secs = []
 for f in order_f:
     if f not in fams: continue
     lst = sorted(fams[f], key=lambda t: (round(t[2] * 36) if f != 'Grays, blacks & whites' else 0, -t[3]))
-    dots = ''.join(f'<li style="--i:{min(k, 40)}"><button class="cdot" id="{pms_id(nm)}" data-hex="{e(nm)}" data-c="{v["hex"]}" style="--c:{v["hex"]}" data-k="{len(v["ph"])}" aria-haspopup="dialog" aria-label="{e(nm)}, in {len(v["ph"])} photo{"s" if len(v["ph"]) > 1 else ""}">'
+    dots = ''.join(f'<li style="--i:{min(k, 40)}"><button class="cdot{' lt' if l > .62 else ''}" id="{pms_id(nm)}" data-hex="{e(nm)}" data-c="{v["hex"]}" style="--c:{v["hex"]}" data-k="{len(v["ph"])}" aria-haspopup="dialog" aria-label="{e(nm)}, in {len(v["ph"])} photo{"s" if len(v["ph"]) > 1 else ""}">'
                    f'{"<b>" + str(len(v["ph"])) + "</b>" if len(v["ph"]) > 1 else ""}</button></li>' for k, (nm, v, h, l) in enumerate(lst))
     secs.append(f'<section class="cf rv"><div class="cf-h"><h2>{e(f)}</h2><p>{len(lst)}</p></div><ul class="cdots">{dots}</ul></section>')
 shared = sum(1 for v in thread.values() if len(v['ph']) > 1)

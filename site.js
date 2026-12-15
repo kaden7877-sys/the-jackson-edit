@@ -332,7 +332,9 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
  d.addEventListener('keydown',function(e){if(sh.hidden)return;if(e.key==='Escape')close();else if(e.key==='Tab'){var f=[].slice.call(sh.querySelectorAll('a:not([hidden]),button')),k=f.indexOf(d.activeElement);if(e.shiftKey&&k<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&k===f.length-1){e.preventDefault();f[0].focus()}}});
  q('.cs-copy').addEventListener('click',function(){var b=this,x=cur;function ok(){b.textContent='Copied ✓'}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(ok,function(){b.textContent=x});else b.textContent=x});
  d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.chipc,.cdot');if(b){e.preventDefault();open(b.dataset.hex,b)}});
- if(onColors&&location.hash){var b=d.getElementById(location.hash.slice(1));if(b&&b.dataset.hex){setTimeout(function(){b.scrollIntoView({block:'center'});b.classList.add('hi');open(b.dataset.hex,b)},350)}}
+ function fromHash(delay){if(!onColors||!location.hash)return;var b=null;try{b=d.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(_){}if(b&&b.dataset&&b.dataset.hex&&b.classList.contains('cdot')){setTimeout(function(){d.querySelectorAll('.cdot.hi').forEach(function(x){x.classList.remove('hi')});var c=b.closest('.cf');if(c)c.classList.add('in');b.scrollIntoView({block:'center'});b.classList.add('hi');if(cur!==b.dataset.hex||sh.hidden)open(b.dataset.hex,b)},delay)}}
+ fromHash(350);W.addEventListener('hashchange',function(){fromHash(0)});
+ W.addEventListener('pageshow',function(e){if(e.persisted)close()});
 })();
 
 /* r33 live sky: the color wash follows the real light in Atlantic Beach right now */
@@ -350,14 +352,14 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
   dusk:[[204,142,172,.42],[246,172,132,.44],[132,142,200,.4],[212,192,212,.44],[242,239,240]]};
  function mix(a,b,t){return a.map(function(c,i){return c.map(function(v,j){return v+(b[i][j]-v)*t})})}
  function path(a,pts){if(a<=pts[0][0])return K[pts[0][1]];for(var i=1;i<pts.length;i++)if(a<=pts[i][0]){var t=(a-pts[i-1][0])/(pts[i][0]-pts[i-1][0]);return mix(K[pts[i-1][1]],K[pts[i][1]],t)}return K[pts[pts.length-1][1]]}
- function label(a,rising,h){if(a<-6)return rising&&h<12?'still dark out':'after dark';if(a<0)return rising?'first light':'dusk';if(a<6)return rising?'sunrise':'sunset';if(!rising&&a<15)return 'golden hour';return h<11?'morning':h<14?'midday':'afternoon'}
+ function label(a,rising,h){if(a<-6)return rising&&h<12?'still dark out':'after dark';if(a<-.8)return rising?'first light':'dusk';if(rising&&a<4)return 'sunrise';if(!rising&&a<1.5)return 'sunset';if(!rising&&a<15)return 'golden hour';return h<11?'morning':h<14?'midday':'afternoon'}
  function run(){var now=Date.now(),a=alt(now),rising=alt(now+6e5)>a;
   var c=rising?path(a,[[-10,'night'],[-3,'dawn'],[5,'dawn'],[14,'day']]):path(-a,[[-20,'day'],[-10,'gold'],[-2,'gold'],[3,'dusk'],[10,'night']]);
   if(!d.body.classList.contains('pd-page')){for(var i=0;i<4;i++){var rgb=c[i].slice(0,3).map(Math.round).join(',');root.style.setProperty('--k'+(i+1),'rgba('+rgb+','+c[i][3].toFixed(2)+')');root.style.setProperty('--k'+(i+1)+'z','rgba('+rgb+',0)')}
    root.style.setProperty('--skybg','rgb('+c[4].map(Math.round).join(',')+')');root.classList.add('skyon')}
   if(el){var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(now);
    var t=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}).format(now).toLowerCase().replace(' ',' ');
-   el.querySelector('span').textContent='It’s '+t+' in Atlantic Beach, '+label(a,rising,h)+'. The colors on this site follow the light there.';
+   el.querySelector('span').textContent='It’s '+t+' in Atlantic Beach, '+label(a,rising,h)+'.'+(d.body.classList.contains('pd-page')?'':' The colors on this site follow the light there.');
    el.querySelector('i').style.background='rgb('+c[1].slice(0,3).map(Math.round).join(',')+')';el.hidden=false}}
  try{run();setInterval(run,6e4)}catch(_){}
 })();
