@@ -276,6 +276,7 @@ for r in order:
                        lambda m: f'{m.group(1)} data-p="{r["url"]}"><a href="{r["url"]}" aria-label="{e(r["title"])}: story and details">', s, count=1)
         assert k == 1, r['title']
         s = s.replace(f'alt="{e(r["orig_alt"], quote=True)}"', f'alt="{e(r["alt"], quote=True)}"', 1)
+        s = re.sub(r'(data-p="' + re.escape(r['url']) + r'"><a [^>]*>\s*<span class="ph[^"]*"[^>]*><img [^>]*?alt=")[^"]*(")', lambda m: m.group(1) + e(r['alt'], quote=True) + m.group(2), s, count=1)
         s = re.sub(r'(data-p="' + re.escape(r['url']) + r'">.*?<span class="cap"><span><b>)[^<]*(</b>)', lambda m: m.group(1) + e(r['title'], quote=False) + m.group(2), s, count=1, flags=re.S)
 s = s.replace('<p id="rt" class="title"', '<p id="rt" class="title"')
 s = re.sub(r'<p class="title" id="rt" aria-live="polite">(?:<a[^>]*>)?([^<]*)(?:</a>)?</p>', lambda m: f'<p class="title" id="rt" aria-live="polite"><a id="rtl" href="{order[0]["url"]}">{m.group(1)}</a></p>', s, count=1)

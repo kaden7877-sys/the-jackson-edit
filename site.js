@@ -17,6 +17,23 @@
   rv.forEach(function(el){io.observe(el)});
  } else rv.forEach(function(el){el.classList.add('in')});
 
+ /* gallery columns, built directly instead of CSS columns (Safari can drop photos at column breaks) */
+ var gridEl=d.getElementById('grid'),allCards=gridEl?[].slice.call(gridEl.querySelectorAll('.card')):[],ncol=0;
+ function colsWanted(){var w=window.innerWidth;return w<=380?1:w<=1000?2:3}
+ function layout(force){
+  if(!gridEl)return;var k=colsWanted();if(k===ncol&&!force)return;ncol=k;
+  var hs=[],uls=[];gridEl.innerHTML='';gridEl.classList.add('mc');
+  for(var q=0;q<k;q++){var li=d.createElement('li');li.className='mcol';li.setAttribute('role','none');var ul=d.createElement('ul');ul.setAttribute('role','list');li.appendChild(ul);gridEl.appendChild(li);uls.push(ul);hs.push(0)}
+  allCards.forEach(function(c){
+   if(c.hidden){uls[0].appendChild(c);return}
+   var m=(c.querySelector('.ph').getAttribute('style')||'').match(/aspect-ratio:(\d+)\/(\d+)/),r=m?(+m[2]/+m[1]):1;
+   var t=0;for(var q=1;q<k;q++)if(hs[q]<hs[t]-.05)t=q;
+   uls[t].appendChild(c);hs[t]+=r+.2;
+  });
+ }
+ window.__jeLayout=layout;layout(true);
+ window.addEventListener('resize',function(){layout()});
+
  /* print filter */
  var chips=d.querySelectorAll('.chip'),cards=d.querySelectorAll('.card');
  function filter(f,scroll){
@@ -27,6 +44,7 @@
    if(show&&c.hidden){c.hidden=false;if(!rm){c.classList.add('fade');requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.remove('fade')})})}}
    else if(!show)c.hidden=true;
   });
+  layout(true);
   if(scroll){var p=d.getElementById('prints');if(p)p.scrollIntoView({behavior:rm?'auto':'smooth'})}
  }
  chips.forEach(function(c){c.addEventListener('click',function(){filter(c.dataset.f);c.scrollIntoView({block:'nearest',inline:'center',behavior:rm?'auto':'smooth'})})});
