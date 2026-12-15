@@ -700,3 +700,25 @@ html.vt .pd-in{animation-delay:calc(var(--k,0)*110ms + 250ms)}
 .grid.mc.one .cap{padding:12px 6px 4px}
 .grid.mc.one .cap b{font-size:16px}
 .grid.mc.one .cap i{font-size:13px}
+
+/* r20 segmented reel bar + glass title preview */
+.prog.segd{top:-16px;height:32px}
+.prog.segd .trk{display:flex;gap:4px;height:4px;background:none;overflow:visible;border-radius:0;transition:height .3s var(--ease)}
+.prog.segd .knob{display:none}
+.seg{position:relative;flex:1 1 0;min-width:0;height:100%;border-radius:99px;background:rgba(21,21,21,.12);overflow:hidden;transition:flex-grow .8s var(--ease),background .3s}
+.seg.cur{flex-grow:3.4;background:rgba(21,21,21,.15)}
+.seg i{position:absolute;inset:0;border-radius:inherit;background:var(--acc);transform-origin:left;transform:scaleX(0);will-change:transform}
+.seg.done i{opacity:.38}
+.prog.segd:hover .trk,.prog.segd.drag .trk,.prog.segd:focus-visible .trk{height:7px}
+.prog.segd:hover .seg:hover{background:rgba(21,21,21,.24)}
+.peek{position:absolute;bottom:calc(100% - 2px);left:0;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 11px;border-radius:99px;white-space:nowrap;font-size:13px;font-weight:500;line-height:1;color:var(--ink);background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 28px rgba(16,42,52,.16),0 0 0 .5px rgba(16,42,52,.08);opacity:0;pointer-events:none;transform:translate(-50%,6px) scale(.94);transition:opacity .2s,transform .3s var(--ease),left .25s var(--ease)}
+.peek b{font-size:11px;font-weight:600;letter-spacing:.04em;color:#fff;background:var(--acc);border-radius:99px;padding:4px 7px;font-variant-numeric:tabular-nums}
+.prog.peeking .peek{opacity:1;transform:translate(-50%,0) scale(1)}
+#rn{font-variant-numeric:tabular-nums}
+.ctl #rpause{background:var(--ink);box-shadow:0 4px 14px rgba(16,42,52,.22)}
+.ctl #rpause svg{stroke:#fff}.ctl #rpause .i-play{fill:#fff}
+.ctl #rpause:hover{background:var(--acc)}
+@media (hover:none){.prog.segd .trk{height:5px}.prog.segd.drag .trk{height:8px}}
+@media (max-width:760px){.prog.segd .trk{gap:3px}}
+@media (prefers-reduced-motion:reduce){.seg,.peek{transition:none}}
+@media (hover:none){.ctl button:hover{background:transparent}.ctl #rpause:hover{background:var(--ink)}.ctl button:active{background:rgba(255,255,255,.6)}.ctl #rpause:active{background:var(--acc)}}

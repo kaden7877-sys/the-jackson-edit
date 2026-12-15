@@ -65,7 +65,17 @@
   if(sc){sc.setAttribute('aria-valuenow',i+1);sc.setAttribute('aria-valuetext',sl[i].dataset.t+', '+(i+1)+' of '+n)}
  }
  var sc=d.getElementById('scrub'),kn=d.getElementById('knob'),drag=false;
- function setBar(p){var f=(i+Math.max(0,Math.min(1,p)))/n;rp.style.transform='scaleX('+f+')';if(kn)kn.style.left=(f*100)+'%'}
+ /* r20 segmented bar: one pill per photo, the current one widens and fills */
+ var sg=[],pk=null,hov=-1;
+ if(sc){var tk=sc.querySelector('.trk');tk.innerHTML='';for(var q=0;q<n;q++){var g=d.createElement('span');g.className='seg';g.appendChild(d.createElement('i'));tk.appendChild(g);sg.push(g)}
+  pk=d.createElement('span');pk.className='peek';pk.setAttribute('aria-hidden','true');sc.appendChild(pk);sc.classList.add('segd')}
+ function setBar(p){p=Math.max(0,Math.min(1,p));
+  if(!sg.length){var f=(i+p)/n;rp.style.transform='scaleX('+f+')';if(kn)kn.style.left=(f*100)+'%';return}
+  for(var q=0;q<n;q++){var g=sg[q],f=q<i?1:q===i?p:0,c=q===i?2:q<i?1:0;if(g._f!==f){g.firstChild.style.transform='scaleX('+f+')';g._f=f}if(g._c!==c){g.classList.toggle('cur',c===2);g.classList.toggle('done',c===1);g._c=c}}
+  if(hov>=0)peek(hov)}
+ function peek(k){if(!pk)return;hov=k;var t=(k<9?'0':'')+(k+1);if(pk._k!==k){pk.innerHTML='';var b=d.createElement('b');b.textContent=t;pk.appendChild(b);pk.appendChild(d.createTextNode(sl[k].dataset.t));pk._k=k}
+  var r=sc.getBoundingClientRect(),gr=sg[k].getBoundingClientRect(),w=pk.offsetWidth,x=(gr.left+gr.right)/2-r.left;x=Math.max(w/2,Math.min(r.width-w/2,x));pk.style.left=x+'px';sc.classList.add('peeking')}
+ function unpeek(){hov=-1;if(sc)sc.classList.remove('peeking')}
  function tick(now){
   if(!paused&&vis){var p=1-(left-(now-t0))/T;if(p>=1){var nx=sl[(i+1)%n].querySelector('img');if(nx.complete&&nx.naturalWidth){show(i+1);p=0}else{load(i+1);p=1}}setBar(p)}
   raf=requestAnimationFrame(tick);
@@ -78,12 +88,13 @@
  /* the bar is a slider: drag or tap it to move through the reel */
  if(sc){
   var was=false;
-  function at(x){var r=sc.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.floor((x-r.left)/r.width*n)))}
+  function at(x){var b=0,bd=1e9;for(var q=0;q<n;q++){var r=sg[q].getBoundingClientRect();if(x>=r.left-2&&x<=r.right+2)return q;var dd=Math.abs(x-(r.left+r.right)/2);if(dd<bd){bd=dd;b=q}}return b}
   var all=false,coarse=window.matchMedia('(pointer: coarse)').matches;function loadAll(){if(all)return;if(coarse){for(var q=-2;q<=2;q++)load(i+q);return}all=true;for(var q=0;q<n;q++)load(q)}
   sc.addEventListener('pointerenter',loadAll);sc.addEventListener('focus',loadAll);
-  sc.addEventListener('pointerdown',function(e){loadAll();st.classList.add('quick');drag=true;was=paused;setPause(true);sc.classList.add('drag');try{sc.setPointerCapture(e.pointerId)}catch(_){}var k=at(e.clientX);if(k!==i)show(k);e.preventDefault()});
-  sc.addEventListener('pointermove',function(e){if(!drag)return;var k=at(e.clientX);if(k!==i){show(k);if(coarse){load(k+1);load(k-1)}}});
-  function up(){if(!drag)return;drag=false;sc.classList.remove('drag');setTimeout(function(){st.classList.remove('quick')},400);setPause(was)}
+  sc.addEventListener('pointerdown',function(e){loadAll();st.classList.add('quick');drag=true;was=paused;setPause(true);sc.classList.add('drag');try{sc.setPointerCapture(e.pointerId)}catch(_){}var k=at(e.clientX);if(k!==i)show(k);peek(k);e.preventDefault()});
+  sc.addEventListener('pointerleave',function(){if(!drag)unpeek()});
+  sc.addEventListener('pointermove',function(e){if(!drag){if(e.pointerType==='mouse')peek(at(e.clientX));return}peek(at(e.clientX));var k=at(e.clientX);if(k!==i){show(k);if(coarse){load(k+1);load(k-1)}}});
+  function up(e){if(!drag)return;drag=false;sc.classList.remove('drag');if(!e||e.pointerType!=='mouse'||!sc.matches(':hover'))unpeek();setTimeout(function(){st.classList.remove('quick')},400);setPause(was)}
   sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
   sc.addEventListener('keydown',function(e){var k=null;if(e.key==='ArrowRight'||e.key==='ArrowUp')k=i+1;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')k=i-1;else if(e.key==='Home')k=0;else if(e.key==='End')k=n-1;if(k!==null){e.preventDefault();e.stopPropagation();show(Math.max(0,Math.min(n-1,k)))}});
  }
