@@ -64,7 +64,7 @@ def when(x):
     if not x or not x.get('date'): return None
     d = datetime.datetime.strptime(x['date'], '%Y:%m:%d %H:%M:%S')
     clock = d.strftime('%I:%M %p').lstrip('0').lower()
-    return dict(label=tod(d.hour, d.minute), clock=clock, day=d.strftime('%B %-d, %Y'), month=d.strftime('%B %Y'), iso=d.strftime('%Y-%m-%d'), d=d)
+    return dict(label=tod(d.hour, d.minute), clock=clock, day=d.strftime('%B %-d, %Y'), month=d.strftime('%B'), iso=d.strftime('%Y-%m-%d'), d=d)
 
 def explain(x):
     """Plain-English notes on what the settings did."""
@@ -150,12 +150,12 @@ for i, r in enumerate(order):
         if x.get('iso'): rows.append(('ISO', str(x['iso'])))
     if w:
         rows.append(('Time of day', w['label']))
-        rows.append(('Date', f'<time datetime="{w["iso"]}">{w["day"]}</time>'))
+        rows.append(('Month', w['month']))
     if r.get('place'): rows.append(('Place', e(r['place'])))
     rows.append(('Collection', e(r['collection'])))
     orient = 'Square' if abs(r['w'] - r['h']) < 20 else ('Vertical' if r['h'] > r['w'] else 'Horizontal')
     rows.append(('Format', orient))
-    spec = ''.join(f'<div><dt>{k}</dt><dd>{v if k in ("Focal length","Date","Place","Collection") else e(str(v)) if v else "—"}</dd></div>' for k, v in rows)
+    spec = ''.join(f'<div><dt>{k}</dt><dd>{v if k in ("Focal length","Month","Place","Collection") else e(str(v)) if v else "—"}</dd></div>' for k, v in rows)
     notes = []
     expl = ''
     if notes:
@@ -170,7 +170,6 @@ for i, r in enumerate(order):
           "url": SITE + r['url'], "image": SITE + r['src'], "creator": {"@type": "Person", "name": "Kaden Jackson", "url": SITE + "/"},
           "copyrightHolder": {"@type": "Person", "name": "Kaden Jackson"}, "creditText": "Kaden Jackson / The Jackson Edit",
           "license": SITE + "/licensing", "acquireLicensePage": SITE + "/licensing", "genre": r['collection']}
-    if w: ld["dateCreated"] = w['iso']
     if r.get('place'): ld["contentLocation"] = {"@type": "Place", "name": r['place']}
     if x and x.get('camera'):
         ld["exifData"] = [{"@type": "PropertyValue", "name": k, "value": v} for k, v in
