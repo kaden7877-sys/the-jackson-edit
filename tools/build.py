@@ -95,7 +95,8 @@ NAV = '''<header class="nav" id="nav"><div class="nav-in glass">
 FOOT = f'''<footer class="foot"><div class="wrap foot-in">
  <a class="mark" href="/">The Jackson Edit</a>
  <p>Fine art photography by Kaden Jackson · Atlantic Beach, Florida</p>
- <p class="foot-links"><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a><a class="quiet" href="{FAA}" target="_blank" rel="noopener">Prints ↗</a></p>
+ <p class="foot-links"><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/colors">Colors</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a><a class="quiet" href="{FAA}" target="_blank" rel="noopener">Prints ↗</a></p>
+ <p class="sky" id="sky" hidden><i aria-hidden="true"></i><span></span></p>
  <p class="small">© Kaden Jackson. All photographs are protected by copyright. <a class="u" href="/licensing">Using a photo</a> · <a class="u" href="/faq">FAQ</a> · <a class="u" href="/press">Press</a></p>
 </div></footer>'''
 
@@ -159,13 +160,41 @@ def chips(r, show=5):
     rest = [t for t in items if t not in lead]
     def chip(t):
         (c, p), nm = t
-        return (f'<button class="chipc" data-hex="{e(nm)}" aria-label="Copy {e(nm)}, {c.upper()}, about {p}% of the photo">'
+        return (f'<button class="chipc" data-hex="{e(nm)}" data-c="{c}" aria-haspopup="dialog" aria-label="{e(nm)}, {c.upper()}, about {p}% of the photo. See where else it shows up">'
                 f'<i style="background:{c}"></i><span>{e(nm[8:])}<small>{c.upper()}</small></span></button>')
     out = '<div class="pd-chips">' + ''.join(chip(t) for t in lead) + '</div>'
     if rest:
         out += (f'<details class="pd-more"><summary><span class="dots" aria-hidden="true">' + ''.join(f'<i style="background:{t[0][0]}"></i>' for t in rest[:6]) +
                 f'</span>{len(rest)} more color{"s" if len(rest) > 1 else ""}</summary><div class="pd-chips">' + ''.join(chip(t) for t in rest) + '</div><button class="pd-less" type="button">Show fewer</button></details>')
     return out
+
+def pms_ok(nm): return bool(nm) and str(nm).startswith('PANTONE ')
+def pms_id(nm): return re.sub(r'[^a-z0-9]+', '-', nm[8:].lower()).strip('-')
+
+def top_hex(pal, k=7):
+    top = set(sorted(range(len(pal)), key=lambda j: -pal[j][1])[:k])
+    return [c for j, (c, p) in enumerate(pal) if j in top]
+
+def fov_svg(x, w, h):
+    """how wide the lens saw, next to an iPhone's main camera for scale"""
+    import math
+    fl35 = x.get('fl35') or x.get('fl')
+    if not fl35: return ''
+    side = 36 if w >= h else 24
+    ang = lambda f: 2 * math.degrees(math.atan(side / (2 * f)))
+    a, ref = ang(fl35), ang(26)
+    cx, cy, R = 120, 112, 100
+    def wedge(deg, cls):
+        t = math.radians(deg / 2)
+        x1, y1 = cx - R * math.sin(t), cy - R * math.cos(t)
+        x2, y2 = cx + R * math.sin(t), cy - R * math.cos(t)
+        return f'<path class="{cls}" d="M{cx} {cy}L{x1:.1f} {y1:.1f}A{R} {R} 0 0 1 {x2:.1f} {y2:.1f}Z"/>'
+    same = abs(a - ref) < 3
+    word = 'wide' if fl35 <= 30 else 'normal' if fl35 <= 70 else 'zoomed in'
+    cmp = 'about the same as' if same else ('wider than' if a > ref else f'{ref / a:.1f}× tighter than' if ref / a >= 1.5 else 'a little tighter than')
+    return (f'<figure class="fov"><svg viewBox="0 0 240 122" role="img" aria-label="The lens saw {a:.0f} degrees across, {cmp} an iPhone main camera">'
+            f'{wedge(ref, "fov-ref")}{wedge(a, "fov-lens")}<circle cx="{cx}" cy="{cy}" r="3.5"/></svg>'
+            f'<figcaption><b>{a:.0f}°</b> across the frame, {word}<span><i class="k-lens"></i>This lens <i class="k-ref"></i>iPhone main camera, {ref:.0f}°</span></figcaption></figure>')
 
 def write(rel, s):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -174,6 +203,16 @@ def write(rel, s):
 # ---------- photo pages ----------
 order = photos  # portfolio first, then work, as on the home page
 n = len(order)
+# color thread: every Pantone chip -> the photos it shows up in
+thread = {}
+for r in order:
+    for (c, p), nm in zip(r['palette'], r['pms']):
+        if not pms_ok(nm): continue
+        lst = thread.setdefault(nm, {'hex': c, 'ph': []})
+        if any(q[0] == r['url'] for q in lst['ph']): lst['ph'][[q[0] for q in lst['ph']].index(r['url'])][2] += p; continue
+        lst['ph'].append([r['url'], r['title'], p, top_hex(r['palette'])])
+for v in thread.values(): v['ph'].sort(key=lambda q: -q[2])
+def jattr(o): return json.dumps(o, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
 for i, r in enumerate(order):
     prv, nxt = order[i - 1], order[(i + 1) % n]
     x = r['x']; w = when(x) if x else None
@@ -227,9 +266,9 @@ for i, r in enumerate(order):
   <p class="pd-story pd-in" style="--k:3">{e(r['story'])}</p>
   {buy}
   {expl}
-  <section class="pd-pal rv"><div class="pd-pal-h"><p class="eyebrow">Palette</p><p class="pd-lib"><b class="pd-count">{pms_label(r)}</b> · Solid Coated</p></div>{swatches(r['palette'], True)}{pal}<p class="pd-hint" aria-live="polite">Tap a color to copy its Pantone number.</p><p class="pd-note">Each color is matched to the closest chip in the Pantone Solid Coated guide. Screens show color differently, so check a physical Pantone guide before printing.</p></section>
+  <section class="pd-pal rv"><div class="pd-pal-h"><p class="eyebrow">Palette</p><p class="pd-lib"><b class="pd-count">{pms_label(r)}</b> · Solid Coated</p></div>{swatches(r['palette'], True)}{pal}<p class="pd-hint" aria-live="polite">Tap a color to see where else it shows up, or to copy its number. <a class="u" href="/colors">Every color on the site</a></p><script type="application/json" id="cthread">{jattr({nm: {'hex': thread[nm]['hex'], 'ph': thread[nm]['ph']} for nm in set(r['pms']) if pms_ok(nm)})}</script><p class="pd-note">Each color is matched to the closest chip in the Pantone Solid Coated guide. Screens show color differently, so check a physical Pantone guide before printing.</p></section>
  </div>
- <aside class="pd-spec glass rv" aria-label="Photo details"><p class="eyebrow">{'The shot' if x else 'Details'}</p><dl>{spec}</dl></aside>
+ <aside class="pd-spec glass rv" aria-label="Photo details"><p class="eyebrow">{'The shot' if x else 'Details'}</p><dl>{spec}</dl>{fov_svg(x, r['w'], r['h']) if x else ''}</aside>
 </div>
 <nav class="wrap pd-pager" aria-label="More photographs">
  <a class="pg prev" href="{prv['url']}" rel="prev"><span class="eyebrow">Previous</span>{swatches(prv['palette'])}<b>{e(prv['title'])}</b></a>
@@ -252,11 +291,43 @@ dated = [when(r['x']) for r in order if r['x'] and r['x'].get('date')]
 early = sum(1 for w in dated if w['d'].hour < 10)
 idx = head('Index of photographs', f'Every photo on The Jackson Edit, with where it was taken and what it was shot on.', '/photos') + f'''<main id="main" class="wrap lst">
 <header class="lst-head"><p class="eyebrow">Index</p><h1>All the <em>photos</em>.</h1>
-<p>Every photo on the site in one list. Tap one for the story and the camera details.</p></header>
+<p>Every photo on the site in one list. Tap one for the story and the camera details. Or look through them <a class="u" href="/colors">by color</a>.</p></header>
 <ol class="ix">{''.join(items)}</ol>
 </main>
 ''' + tail()
 write('photos.html', idx)
+
+# ---------- every color ----------
+import colorsys
+def hls(hx): return colorsys.rgb_to_hls(*(int(hx[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+FAM = [('Reds', 0, 18), ('Oranges & browns', 18, 45), ('Yellows', 45, 70), ('Greens', 70, 170), ('Blues', 170, 255), ('Purples & pinks', 255, 345), ('Reds', 345, 361)]
+fams = {}
+for nm, v in thread.items():
+    h, l, s = hls(v['hex'])
+    if chroma(v['hex']) < 7 or l < .08 or l > .95: fam = 'Grays, blacks & whites'
+    else:
+        hd = h * 360; fam = next(f for f, a, b in FAM if a <= hd < b)
+    fams.setdefault(fam, []).append((nm, v, h, l))
+order_f = ['Reds', 'Oranges & browns', 'Yellows', 'Greens', 'Blues', 'Purples & pinks', 'Grays, blacks & whites']
+secs = []
+for f in order_f:
+    if f not in fams: continue
+    lst = sorted(fams[f], key=lambda t: (round(t[2] * 36) if f != 'Grays, blacks & whites' else 0, -t[3]))
+    dots = ''.join(f'<li style="--i:{min(k, 40)}"><button class="cdot" id="{pms_id(nm)}" data-hex="{e(nm)}" data-c="{v["hex"]}" style="--c:{v["hex"]}" data-k="{len(v["ph"])}" aria-haspopup="dialog" aria-label="{e(nm)}, in {len(v["ph"])} photo{"s" if len(v["ph"]) > 1 else ""}">'
+                   f'{"<b>" + str(len(v["ph"])) + "</b>" if len(v["ph"]) > 1 else ""}</button></li>' for k, (nm, v, h, l) in enumerate(lst))
+    secs.append(f'<section class="cf rv"><div class="cf-h"><h2>{e(f)}</h2><p>{len(lst)}</p></div><ul class="cdots">{dots}</ul></section>')
+shared = sum(1 for v in thread.values() if len(v['ph']) > 1)
+top = max(thread.items(), key=lambda t: len(t[1]['ph']))
+cpage = head('Every color', f'All {len(thread)} Pantone colors matched across the photos on The Jackson Edit, and which photos each one shows up in.', '/colors') + f'''<main id="main" class="wrap lst">
+<header class="lst-head"><p class="eyebrow">Colors</p><h1>Every <em>color</em>.</h1>
+<p>Each photo's colors get matched to the closest Pantone chip. Put them all together and you get {len(thread)} colors. Tap one to see which photos it's in.</p>
+<ul class="facts"><li><b>{len(thread)}</b><span>Pantone colors</span></li><li><b>{shared}</b><span>show up in more than one photo</span></li><li><b>{len(top[1]['ph'])}</b><span>photos with {e(top[0][8:])}, the most common one</span></li></ul></header>
+{''.join(secs)}
+<p class="pd-note cf-note">Bigger dots are in more photos. Screens show color differently, so check a physical Pantone guide before printing.</p>
+<script type="application/json" id="cthread">{jattr(thread)}</script>
+</main>
+''' + tail()
+write('colors.html', cpage)
 
 # ---------- notes ----------
 facts = dict(n=n, early=early, dated=len(dated), photos={r['slug']: r for r in order})
@@ -291,7 +362,7 @@ for pg in C.pages(facts, order, cams):
     write(pg['file'], head(pg['title'], pg['desc'], pg['path'], ld=pg.get('ld')) + f'<main id="main" class="wrap st">\n{pg["body"]}\n</main>\n' + tail())
 
 # ---------- sitemap ----------
-urls = [('/', '1.0', 'monthly'), ('/photos', '0.8', 'monthly'), ('/notes/', '0.7', 'monthly'), ('/about', '0.7', 'yearly'),
+urls = [('/', '1.0', 'monthly'), ('/photos', '0.8', 'monthly'), ('/colors', '0.6', 'monthly'),('/notes/', '0.7', 'monthly'), ('/about', '0.7', 'yearly'),
         ('/faq', '0.5', 'yearly'), ('/licensing', '0.4', 'yearly'), ('/press', '0.4', 'yearly'), ('/contact', '0.5', 'yearly')]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
 for u, pr, cf in urls: sm.append(f'  <url><loc>{SITE}{u}</loc><changefreq>{cf}</changefreq><priority>{pr}</priority></url>')

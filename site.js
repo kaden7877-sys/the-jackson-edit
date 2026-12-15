@@ -52,7 +52,7 @@
 
  /* headline reel */
  var st=d.getElementById('stage');if(!st)return;
- var sl=[].slice.call(st.querySelectorAll('.slide')),n=sl.length,i=0,T=8500,paused=rm,vis=true,t0=0,left=T,raf,
+ var sl=[].slice.call(st.querySelectorAll('.slide')),n=sl.length,i=Math.max(0,sl.indexOf(st.querySelector('.slide.on'))),tdy=d.getElementById('today'),T=8500,paused=rm,vis=true,t0=0,left=T,raf,
   rn=d.getElementById('rn'),rt=d.getElementById('rt'),rp=d.getElementById('rp'),bp=d.getElementById('rpause');
  function load(k){var im=sl[(k+n)%n].querySelector('img');if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src')}}
  function show(k){
@@ -60,6 +60,7 @@
   i=(k+n)%n;load(i);load(i+1);load(i+2);
   if(window.matchMedia('(pointer: coarse)').matches){sl.forEach(function(s,q){var dd=Math.min(Math.abs(q-i),n-Math.abs(q-i));var im=s.querySelector('img');if(dd>2&&im.getAttribute('src')){im.dataset.src=im.getAttribute('src');im.removeAttribute('src')}})}
   sl[i].classList.add('on');sl[i].setAttribute('aria-hidden','false');
+  if(tdy)tdy.hidden=String(i)!==st.dataset.today;
   rn.textContent=(i<9?'0':'')+(i+1);var rl=d.getElementById('rtl');if(rl){rl.textContent=sl[i].dataset.t;if(sl[i].dataset.p)rl.href=sl[i].dataset.p}else rt.textContent=sl[i].dataset.t;
   left=T;t0=performance.now();setBar(0);
   if(sc){sc.setAttribute('aria-valuenow',i+1);sc.setAttribute('aria-valuetext',sl[i].dataset.t+', '+(i+1)+' of '+n)}
@@ -111,7 +112,9 @@
  d.addEventListener('visibilitychange',function(){setVis(!d.hidden)});
  if('IntersectionObserver' in window)new IntersectionObserver(function(es){setVis(es[0].isIntersecting&&!d.hidden)},{threshold:.25}).observe(st);
  if(rm)bp.setAttribute('aria-pressed','true');
- load(1);t0=performance.now();raf=requestAnimationFrame(tick);
+ if(i){rn.textContent=(i<9?'0':'')+(i+1);var rl0=d.getElementById('rtl');if(rl0){rl0.textContent=sl[i].dataset.t;if(sl[i].dataset.p)rl0.href=sl[i].dataset.p}if(sc){sc.setAttribute('aria-valuenow',i+1);sc.setAttribute('aria-valuetext',sl[i].dataset.t+', '+(i+1)+' of '+n)}}
+ if(tdy)tdy.hidden=String(i)!==st.dataset.today;
+ load(i+1);t0=performance.now();raf=requestAnimationFrame(tick);
 })();
 
 /* r15 scroll motion */
@@ -249,16 +252,6 @@
  });
 })();
 
-/* r27 photo pages: copy a palette color */
-(function(){
- var d=document,h=d.querySelector('.pd-hint');
- d.querySelectorAll('.chipc').forEach(function(b){b.addEventListener('click',function(){
-  var x=b.dataset.hex;
-  function ok(){d.querySelectorAll('.chipc.ok').forEach(function(q){q.classList.remove('ok')});b.classList.add('ok');if(h)h.textContent='Copied '+x+'.'}
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(ok,function(){if(h)h.textContent=x});else if(h)h.textContent=x;
- })});
-})();
-
 /* r27b cinematic: hero drifts back as the story comes forward; glass catches the light */
 (function(){
  var d=document,W=window,h=d.getElementById('pdh');
@@ -311,3 +304,60 @@
 
 // palette: "Show fewer" folds the extra colors back up
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.pd-less');if(!b)return;var d=b.closest('details');if(!d)return;d.open=false;var s=d.querySelector('summary');if(s){var r=s.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight)s.scrollIntoView({block:'center',behavior:'smooth'});s.focus({preventScroll:true});}});
+
+/* r33 color thread: tap a color, see every photo it shows up in */
+(function(){
+ var d=document,W=window,src=d.getElementById('cthread');if(!src)return;
+ var T;try{T=JSON.parse(src.textContent)}catch(_){return}
+ var here=location.pathname.replace(/\.html$/,''),back=null,cur=null;
+ var sh=d.createElement('div');sh.className='cs';sh.hidden=true;
+ sh.innerHTML='<div class="cs-bg" data-x></div><div class="cs-in glass" role="dialog" aria-modal="true" aria-labelledby="csn"><button class="cs-x" data-x aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="cs-top"><i class="cs-dot"></i><div><p class="cs-n" id="csn"></p><p class="cs-hex"></p></div></div><button class="cs-copy btn btn-glass sm" type="button">Copy number</button><p class="eyebrow cs-k"></p><ul class="cs-l"></ul><a class="cs-all u" href="/colors">Every color on the site</a></div>';
+ d.body.appendChild(sh);
+ var q=function(s){return sh.querySelector(s)},onColors=here==='/colors';
+ if(onColors)q('.cs-all').hidden=true;
+ function esc(t){var x=d.createElement('span');x.textContent=t;return x.innerHTML}
+ function idOf(nm){return nm.slice(8).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+ function open(nm,btn){var v=T[nm];if(!v)return;cur=nm;back=btn||d.activeElement;
+  q('.cs-dot').style.background=v.hex;q('.cs-n').textContent=nm.replace('PANTONE ','Pantone ');q('.cs-hex').textContent=v.hex.toUpperCase();
+  q('.cs-copy').textContent='Copy number';
+  var ph=v.ph.filter(function(p){return onColors||p[0]!==here}),self=!onColors&&ph.length<v.ph.length;
+  q('.cs-k').textContent=onColors?('In '+ph.length+' photo'+(ph.length>1?'s':'')):(ph.length?('Also in '+ph.length+' other photo'+(ph.length>1?'s':'')):'Only in this photo');
+  q('.cs-l').innerHTML=ph.map(function(p){return '<li><a href="'+p[0]+'"><span class="sw" aria-hidden="true">'+p[3].map(function(c){return '<i style="background:'+c+(c===v.hex?';box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1.5px var(--ink)':'')+'"></i>'}).join('')+'</span><b>'+esc(p[1])+'</b><small>'+p[2]+'% of the frame</small></a></li>'}).join('');
+  if(!onColors)q('.cs-all').href='/colors#'+idOf(nm);
+  sh.hidden=false;d.documentElement.classList.add('cs-open');requestAnimationFrame(function(){sh.classList.add('on')});q('.cs-x').focus({preventScroll:true});
+  if(onColors&&history.replaceState)history.replaceState(null,'','#'+idOf(nm));
+ }
+ function close(){if(sh.hidden)return;sh.classList.remove('on');d.documentElement.classList.remove('cs-open');setTimeout(function(){sh.hidden=true},260);if(back&&back.focus)back.focus({preventScroll:true});if(onColors&&history.replaceState)history.replaceState(null,'',location.pathname)}
+ sh.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close()});
+ d.addEventListener('keydown',function(e){if(sh.hidden)return;if(e.key==='Escape')close();else if(e.key==='Tab'){var f=[].slice.call(sh.querySelectorAll('a:not([hidden]),button')),k=f.indexOf(d.activeElement);if(e.shiftKey&&k<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&k===f.length-1){e.preventDefault();f[0].focus()}}});
+ q('.cs-copy').addEventListener('click',function(){var b=this,x=cur;function ok(){b.textContent='Copied ✓'}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(ok,function(){b.textContent=x});else b.textContent=x});
+ d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.chipc,.cdot');if(b){e.preventDefault();open(b.dataset.hex,b)}});
+ if(onColors&&location.hash){var b=d.getElementById(location.hash.slice(1));if(b&&b.dataset.hex){setTimeout(function(){b.scrollIntoView({block:'center'});b.classList.add('hi');open(b.dataset.hex,b)},350)}}
+})();
+
+/* r33 live sky: the color wash follows the real light in Atlantic Beach right now */
+(function(){
+ var d=document,root=d.documentElement,el=d.getElementById('sky');
+ var LAT=30.334,LON=-81.399,R=Math.PI/180;
+ function alt(t){var n=t/864e5-10957.5,g=(357.529+.98560028*n)*R,q=280.459+.98564736*n,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,ep=(23.439-3.6e-7*n)*R;
+  var ra=Math.atan2(Math.cos(ep)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(ep)*Math.sin(L)),gm=(18.697374558+24.06570982441908*n)%24,H=(gm*15+LON)*R-ra;
+  return Math.asin(Math.sin(LAT*R)*Math.sin(dec)+Math.cos(LAT*R)*Math.cos(dec)*Math.cos(H))/R}
+ /* washes: [blob1, blob2, blob3, blob4, page] */
+ var K={night:[[96,122,170,.36],[150,142,190,.26],[98,132,172,.34],[176,186,208,.4],[239,239,241]],
+  dawn:[[240,172,152,.46],[250,202,152,.5],[172,172,214,.38],[240,214,192,.5],[246,242,237]],
+  day:[[110,175,192,.55],[242,196,150,.5],[140,186,214,.45],[226,214,188,.55],[243,241,236]],
+  gold:[[246,190,112,.5],[240,160,110,.44],[150,182,206,.4],[236,206,160,.55],[246,242,234]],
+  dusk:[[204,142,172,.42],[246,172,132,.44],[132,142,200,.4],[212,192,212,.44],[242,239,240]]};
+ function mix(a,b,t){return a.map(function(c,i){return c.map(function(v,j){return v+(b[i][j]-v)*t})})}
+ function path(a,pts){if(a<=pts[0][0])return K[pts[0][1]];for(var i=1;i<pts.length;i++)if(a<=pts[i][0]){var t=(a-pts[i-1][0])/(pts[i][0]-pts[i-1][0]);return mix(K[pts[i-1][1]],K[pts[i][1]],t)}return K[pts[pts.length-1][1]]}
+ function label(a,rising,h){if(a<-6)return rising&&h<12?'still dark out':'after dark';if(a<0)return rising?'first light':'dusk';if(a<6)return rising?'sunrise':'sunset';if(!rising&&a<15)return 'golden hour';return h<11?'morning':h<14?'midday':'afternoon'}
+ function run(){var now=Date.now(),a=alt(now),rising=alt(now+6e5)>a;
+  var c=rising?path(a,[[-10,'night'],[-3,'dawn'],[5,'dawn'],[14,'day']]):path(-a,[[-20,'day'],[-10,'gold'],[-2,'gold'],[3,'dusk'],[10,'night']]);
+  if(!d.body.classList.contains('pd-page')){for(var i=0;i<4;i++){var rgb=c[i].slice(0,3).map(Math.round).join(',');root.style.setProperty('--k'+(i+1),'rgba('+rgb+','+c[i][3].toFixed(2)+')');root.style.setProperty('--k'+(i+1)+'z','rgba('+rgb+',0)')}
+   root.style.setProperty('--skybg','rgb('+c[4].map(Math.round).join(',')+')');root.classList.add('skyon')}
+  if(el){var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(now);
+   var t=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}).format(now).toLowerCase().replace(' ',' ');
+   el.querySelector('span').textContent='It’s '+t+' in Atlantic Beach, '+label(a,rising,h)+'. The colors on this site follow the light there.';
+   el.querySelector('i').style.background='rgb('+c[1].slice(0,3).map(Math.round).join(',')+')';el.hidden=false}}
+ try{run();setInterval(run,6e4)}catch(_){}
+})();

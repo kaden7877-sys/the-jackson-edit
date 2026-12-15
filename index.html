@@ -8,9 +8,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Jackson Edit">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/img/pf/shore-3072.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://thejacksonedit.co/#kaden","name":"Kaden Jackson","jobTitle":"Photographer","url":"https://thejacksonedit.co/","address":{"@type":"PostalAddress","addressLocality":"Atlantic Beach","addressRegion":"FL","addressCountry":"US"},"sameAs":["https://fineartamerica.com/profiles/kaden-jackson"]},{"@type":"WebSite","@id":"https://thejacksonedit.co/#site","name":"The Jackson Edit","url":"https://thejacksonedit.co/","author":{"@id":"https://thejacksonedit.co/#kaden"}},{"@type":"ImageGallery","name":"Selected work","url":"https://thejacksonedit.co/#prints","author":{"@id":"https://thejacksonedit.co/#kaden"},"about":"Fine art photography of birds, boats, pets and horizons on the Florida coast."}]}</script>
-<link rel="stylesheet" href="/style.css?v=44"></head><body>
+<link rel="stylesheet" href="/style.css?v=45"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header class="nav" id="nav"><div class="nav-in glass">
@@ -22,7 +21,7 @@
 <main id="main">
 <section class="hero" id="portfolio" aria-roledescription="carousel" aria-label="Portfolio">
  <div class="stage" id="stage">
-  <figure class="slide on" data-t="Shoreline walk" data-p="/photo/shoreline-walk" data-s="Early walk, good company, and the sun just breaking through the clouds." aria-hidden="false"><img src="/img/pf/shore-3072.webp" width="3072" height="2048" alt="A couple walking a white dog along the beach as the sun breaks through low clouds over the ocean" decoding="async" fetchpriority="high"></figure>
+  <figure class="slide on" data-t="Shoreline walk" data-p="/photo/shoreline-walk" data-s="Early walk, good company, and the sun just breaking through the clouds." aria-hidden="false"><img data-src="/img/pf/shore-3072.webp" width="3072" height="2048" alt="A couple walking a white dog along the beach as the sun breaks through low clouds over the ocean" decoding="async"></figure>
   <figure class="slide" data-t="Beachfront tower" data-p="/photo/beachfront-tower" data-s="A big old building and one person strolling by underneath it." aria-hidden="true"><img data-src="/img/pf/tower-full.jpg" width="3042" height="4056" alt="Black and white photo of a tall beachfront condo tower with one person walking on the sand below" decoding="async" loading="lazy"></figure>
   <figure class="slide" data-t="Yellow mums" data-p="/photo/yellow-mums" data-s="Mums soaking up a warm fall afternoon in Manitou Springs." aria-hidden="true"><img data-src="/img/pf/mums-full.jpg" width="1993" height="2990" alt="Close-up of yellow chrysanthemums in warm sunlight against dark green leaves" decoding="async" loading="lazy"></figure>
   <figure class="slide" data-t="Wings open" data-p="/photo/wings-open" data-s="A gull coming in for a landing on a post, wings all the way out." aria-hidden="true"><img data-src="/img/pf/gull-full.jpg" width="4268" height="2845" alt="A laughing gull with its wings spread wide, landing on a white post above calm water" decoding="async" loading="lazy"></figure>
@@ -42,8 +41,14 @@
   <figure class="slide" data-t="Golden hour plate" data-p="/photo/golden-hour-plate" data-s="Deviled eggs in the evening sun." aria-hidden="true"><img data-src="/img/pf/plate-full.jpg" width="2063" height="2750" alt="Deviled eggs topped with bacon and scallion on a white plate in warm evening sun" decoding="async" loading="lazy"></figure>
   <figure class="slide" data-t="Daybreak" data-p="/photo/daybreak" data-s="The sun coming up behind the clouds over the ocean." aria-hidden="true"><img data-src="/img/pf/dusk-full.jpg" width="3456" height="5184" alt="The sun glowing behind broken clouds over a dark ocean at sunrise" decoding="async" loading="lazy"></figure>
  </div>
+<script>/* photo of the day: same pick for everyone, changes at midnight in Atlantic Beach */
+(function(){var st=document.getElementById('stage'),sl=st.querySelectorAll('.slide'),n=sl.length,k=0;
+try{var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});k=Math.floor(Date.UTC(+o.year,+o.month-1,+o.day)/864e5)%n}catch(_){k=0}
+var f=sl[k],im=f.querySelector('img');im.src=im.dataset.src;im.removeAttribute('data-src');im.removeAttribute('loading');im.setAttribute('fetchpriority','high');
+if(k){sl[0].classList.remove('on');sl[0].setAttribute('aria-hidden','true');f.classList.add('on');f.setAttribute('aria-hidden','false')}
+st.dataset.today=k;window.__jeToday=k})();</script>
  <div class="bar wrap">
-  <div class="meta"><p class="eyebrow">Portfolio · <span id="rn">01</span> / 19</p><p class="title" id="rt" aria-live="polite"><a id="rtl" href="/photo/shoreline-walk">Shoreline walk</a></p></div>
+  <div class="meta"><p class="eyebrow">Portfolio · <span id="rn">01</span> / 19<span class="today" id="today" hidden> · Today's pick</span></p><p class="title" id="rt" aria-live="polite"><a id="rtl" href="/photo/shoreline-walk">Shoreline walk</a></p></div>
   <div class="ctl glass">
    <button id="rprev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
    <button id="rpause" aria-label="Pause slideshow" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button>
@@ -156,8 +161,9 @@
 <footer class="foot"><div class="wrap foot-in">
  <a class="mark" href="/">The Jackson Edit</a>
  <p>Fine art photography by Kaden Jackson · Atlantic Beach, Florida</p>
- <p class="foot-links"><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a><a class="quiet" href="https://fineartamerica.com/profiles/kaden-jackson" target="_blank" rel="noopener">Prints ↗</a></p>
+ <p class="foot-links"><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/colors">Colors</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a><a class="quiet" href="https://fineartamerica.com/profiles/kaden-jackson" target="_blank" rel="noopener">Prints ↗</a></p>
+ <p class="sky" id="sky" hidden><i aria-hidden="true"></i><span></span></p>
  <p class="small">© Kaden Jackson. All photographs are protected by copyright. <a class="u" href="/licensing">Using a photo</a> · <a class="u" href="/faq">FAQ</a> · <a class="u" href="/press">Press</a></p>
 </div></footer>
 <a class="totop glass" id="totop" href="#main" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
-<script src="/site.js?v=44" defer></script></body></html>
+<script src="/site.js?v=45" defer></script></body></html>
