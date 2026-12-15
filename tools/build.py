@@ -140,6 +140,14 @@ def swatches(pal, big=False):
     top = set(sorted(range(len(pal)), key=lambda k: -pal[k][1])[:7])
     return '<span class="sw" aria-hidden="true">' + ''.join(f'<i style="background:{c};flex:{max(p, 3)}"></i>' for k, (c, p) in enumerate(pal) if k in top) + '</span>'
 
+def pms_count(r):
+    """number of distinct Pantone chips matched in a photo (only real, listed Pantone colors)"""
+    return len({n for n in r.get('pms', []) if n and str(n).startswith('PANTONE ')})
+
+def pms_label(r):
+    k = pms_count(r)
+    return f'{k} Pantone color{"s" if k != 1 else ""}'
+
 def chips(r, show=5):
     """main colors as chips (biggest first, plus the strongest accent); the rest behind 'more'"""
     items = sorted(zip(r['palette'], r['pms']), key=lambda t: -t[0][1])
@@ -218,7 +226,7 @@ for i, r in enumerate(order):
   <p class="pd-story pd-in" style="--k:3">{e(r['story'])}</p>
   {buy}
   {expl}
-  <section class="pd-pal rv"><div class="pd-pal-h"><p class="eyebrow">Palette</p><p class="pd-lib">Pantone Solid Coated</p></div>{swatches(r['palette'], True)}{pal}<p class="pd-hint" aria-live="polite">Tap a color to copy its Pantone number.</p><p class="pd-note">Each color is matched to the closest chip in the Pantone Solid Coated guide. Screens show color differently, so check a physical Pantone guide before printing.</p></section>
+  <section class="pd-pal rv"><div class="pd-pal-h"><p class="eyebrow">Palette</p><p class="pd-lib"><b class="pd-count">{pms_label(r)}</b> · Solid Coated</p></div>{swatches(r['palette'], True)}{pal}<p class="pd-hint" aria-live="polite">Tap a color to copy its Pantone number.</p><p class="pd-note">Each color is matched to the closest chip in the Pantone Solid Coated guide. Screens show color differently, so check a physical Pantone guide before printing.</p></section>
  </div>
  <aside class="pd-spec glass rv" aria-label="Photo details"><p class="eyebrow">{'The shot' if x else 'Details'}</p><dl>{spec}</dl></aside>
 </div>
@@ -236,7 +244,7 @@ cols = Counter(r['collection'] for r in order)
 items = []
 for i, r in enumerate(order):
     x = r['x']; w = when(x) if x else None
-    meta = ' · '.join(filter(None, [r['collection'], r.get('place'), (x or {}).get('camera'), w['month'] if w else None]))
+    meta = ' · '.join(filter(None, [r['collection'], r.get('place'), (x or {}).get('camera'), w['month'] if w else None, pms_label(r)]))
     items.append(f'<li class="rv"><a href="{r["url"]}"><span class="ix-n">{i+1:02d}</span><span class="ix-t"><b>{e(r["title"])}</b><i>{e(meta)}</i></span>{swatches(r["palette"])}</a></li>')
 cams = Counter((r['x'] or {}).get('camera') for r in order if r['x'])
 dated = [when(r['x']) for r in order if r['x'] and r['x'].get('date')]
