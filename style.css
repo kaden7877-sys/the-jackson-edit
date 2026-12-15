@@ -821,23 +821,27 @@ html.cs-open{overflow:hidden}
 
 @media (prefers-reduced-motion:reduce){.fq,.fold,.fold-ab{transition:none}}
 
-/* r34 where it was shot */
+/* r36 where it was shot: real map, site colors */
 .pd-map{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
 .wm{margin:14px 0 0;display:grid;gap:12px}
-.wm svg{display:block;width:100%;max-width:560px;height:auto;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1px var(--line)}
-.wm-sea{fill:#dfe9ec}
-.wm-h{stroke:#9bbcc6;stroke-width:.7;opacity:.55}
-.wm-land{fill:#f1eadb;stroke:#3a3a36;stroke-width:1;stroke-linejoin:round}
-.wm-land.solo{fill:#efe6d2}
-.wm-t{font:italic 400 14px var(--serif);fill:#5f8591;letter-spacing:.02em}
-.wm-t:not([text-anchor]){text-anchor:middle}
-.wm-dot{fill:var(--acc);stroke:#fff;stroke-width:2}
-.wm-ring{fill:none;stroke:var(--acc);stroke-width:1.2;opacity:.5;transform-box:fill-box;transform-origin:center;animation:wmPing 2.8s var(--ease) infinite}
+.wm-f{position:relative;max-width:640px;border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(16,42,52,.12),0 0 0 1px rgba(255,255,255,.7),inset 0 0 0 1px rgba(21,21,21,.05);background:#efe9dd}
+.wm-f img{display:block;width:100%;height:auto}
+.wm-f::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 60px rgba(239,233,221,.55)}
+.wm-o{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wm-c{fill:#2f2e2a;stroke:#fff;stroke-width:1.5}
+.wm-l{font:500 17px var(--sans);fill:#2f2e2a;paint-order:stroke;stroke:rgba(244,240,232,.92);stroke-width:4px;stroke-linejoin:round;letter-spacing:.01em}
+.wm-water,.wm-sea{font:italic 400 20px var(--serif);fill:#4d7784;stroke:rgba(199,215,220,.9);letter-spacing:.03em}
+.wm-sea{font-size:24px;letter-spacing:.12em}
+.wm-isle{font:italic 400 24px var(--serif);fill:#3d3b35;letter-spacing:.06em}
+.wm-pk{fill:#5d5a50;stroke:#fff;stroke-width:1.2}
+.wm-dot{fill:var(--acc);stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 2px 4px rgba(16,42,52,.35))}
+.wm-ring{fill:rgba(29,85,102,.12);stroke:var(--acc);stroke-width:1.2;opacity:.6;transform-box:fill-box;transform-origin:center;animation:wmPing 2.8s var(--ease) infinite}
 @keyframes wmPing{0%{transform:scale(.6);opacity:.7}80%,100%{transform:scale(2.2);opacity:0}}
 .wm figcaption{display:grid;gap:2px}
 .wm figcaption b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1}
 .wm figcaption span{font-size:13px;color:var(--mute);letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .wm figcaption small{font-size:11px;color:var(--mute);margin-top:4px}
+@media (max-width:760px){.wm-l{font-size:27px;stroke-width:5px}.wm-sea{font-size:32px}.wm-isle{font-size:32px}.wm-water{font-size:28px}.wm-c{transform-box:fill-box;transform-origin:center;transform:scale(1.5)}}
 @media (prefers-reduced-motion:reduce){.wm-ring{animation:none;opacity:0}}
 
 /* r34 live weather, kept faint */
@@ -867,3 +871,6 @@ body:has(.wx-cloud) .aura i,body:has(.wx-fog) .aura i{opacity:.55}
 .wm-w{font:italic 400 11.5px var(--serif);fill:#4f7987;stroke:#dfe9ec}
 .wm-pk{fill:#6d6a60}
 .wm-land{stroke-width:.8}
+.wm-f.tilt::before{content:"";position:absolute;inset:0 0 auto;height:34%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(246,242,235,.95),rgba(246,242,235,.55) 35%,rgba(246,242,235,0))}
+.wm-o{z-index:2}
+.wm-f::after{z-index:3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -40px 60px -40px rgba(16,42,52,.08)}

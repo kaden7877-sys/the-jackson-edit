@@ -382,12 +382,22 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
   if(W.__jeSky)try{W.__jeSky()}catch(_){}}
  var q=(location.search.match(/[?&]wx=(rain|fog|cloud|clear)/)||[])[1];if(q){paint(q,q==='clear'?'clear skies':q==='cloud'?'cloudy':q);return}
  var KEY='je-wx',c=null;try{c=JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(_){}
- if(c&&Date.now()-c.t<15*6e4){paint(c.k,c.s);return}
+ if(c&&Date.now()-c.t<10*6e4){paint(c.k,c.s);return}
  if(!W.fetch)return;
- function get(st){return fetch('https://api.weather.gov/stations/'+st+'/observations/latest',{headers:{Accept:'application/geo+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var p=j.properties||{};
-  if(!p.timestamp||Date.now()-Date.parse(p.timestamp)>3*36e5)throw 0;return p})}
- get('KNRB').catch(function(){return get('KCRG')}).then(function(p){var t=(p.textDescription||'').trim(),k=kind(t,p.presentWeather),say=t?t.toLowerCase():'';
-  try{sessionStorage.setItem(KEY,JSON.stringify({t:Date.now(),k:k,s:say}))}catch(_){}paint(k,say)}).catch(function(){});
+ /* look at the last hour from three stations around Atlantic Beach; drizzle comes and goes between reports,
+    so the newest one alone often just says "Cloudy" while it's still raining */
+ var RANK={clear:0,cloud:1,fog:2,rain:3};
+ function obs(st){return fetch('https://api.weather.gov/stations/'+st+'/observations?limit=6',{headers:{Accept:'application/geo+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return (j.features||[]).map(function(f){return f.properties||{}})}).catch(function(){return []})}
+ Promise.all(['KNRB','KJAX','KNIP'].map(obs)).then(function(all){
+  var now=Date.now(),best=null,newest=null;
+  all.forEach(function(list){list.forEach(function(p){if(!p.timestamp)return;var age=now-Date.parse(p.timestamp);if(age>75*6e4||age<-6e5)return;
+   var t=(p.textDescription||'').trim(),k=kind(t,p.presentWeather);if(!t&&k==='clear')return;
+   var pr=p.precipitationLastHour&&p.precipitationLastHour.value;if(pr>0&&k!=='rain')k='rain';
+   if(!best||RANK[k]>RANK[best.k])best={k:k,s:t?t.toLowerCase():k==='rain'?'light rain':''};
+   if(t&&(!newest||Date.parse(p.timestamp)>newest.t))newest={t:Date.parse(p.timestamp),s:t.toLowerCase()}})});
+  if(!best)return;
+  var say=best.k==='rain'?(/rain|drizzle|shower|thunder/.test(best.s)?best.s.replace(/ and fog\/mist/,''):'light rain'):best.s;
+  try{sessionStorage.setItem(KEY,JSON.stringify({t:Date.now(),k:best.k,s:say}))}catch(_){}paint(best.k,say)});
 })();
 
 /* r34 home screen app: works offline for pages and photos you've already seen */

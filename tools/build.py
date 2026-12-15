@@ -204,54 +204,45 @@ def fov_svg(x, w, h):
             f'{wedge(ref, "fov-ref")}{wedge(a, "fov-lens")}<circle cx="{cx}" cy="{cy}" r="3.5"/></svg>'
             f'<figcaption><b>{a:.0f}°</b> across the frame, {word}<span><i class="k-lens"></i>This lens <i class="k-ref"></i>iPhone 18 Pro {rz}</span><em class="fov-cmp">{e(cmp)}</em></figcaption></figure>')
 
-MAPS = json.load(open(f'{T}/maps.json'))
-SPOT = {'Atlantic Beach, FL': ('nefl', (-81.3987, 30.3344)), 'Mayport, FL': ('nefl', (-81.432, 30.3936)),
-        'Jacksonville, FL': ('nefl', (-81.6557, 30.3322)), 'Northeast Florida': ('nefl', None),
-        'U.S. Virgin Islands': ('usvi', None), 'St. John, U.S. Virgin Islands': ('usvi', (-64.73, 18.335)),
-        'Manitou Springs, CO': ('co', (-104.917, 38.857))}
-CTX = {  # nearby places for context: (label, lon, lat, kind) kind: town | water | peak
- 'nefl': [('Atlantic Beach', -81.3987, 30.3344, 'town'), ('Mayport', -81.432, 30.3936, 'town'), ('Jacksonville', -81.6557, 30.3322, 'town'),
-          ('Jacksonville Beach', -81.3931, 30.2858, 'town'), ('St. Johns River', -81.585, 30.392, 'water')],
- 'usvi': [('St. Thomas', -64.95, 18.392, 'isle'), ('St. John', -64.735, 18.375, 'isle'), ('Charlotte Amalie', -64.931, 18.3419, 'town'), ('Cruz Bay', -64.7945, 18.3307, 'town')],
- 'co':   [('Denver', -104.9903, 39.7392, 'town'), ('Pikes Peak', -105.0442, 38.8409, 'peak'), ('Grand Junction', -108.5506, 39.0639, 'town'),
-          ('Durango', -107.8801, 37.2753, 'town'), ('Fort Collins', -105.0844, 40.5853, 'town')],
-}
-SEA = {'nefl': ('Atlantic Ocean', .965, .9), 'usvi': ('Caribbean Sea', .5, .9)}
+MAPV = json.load(open(f'{T}/mapviews.json'))
+VIEW = {'Atlantic Beach, FL': ('atlantic-beach', (-81.3987, 30.3344)), 'Mayport, FL': ('mayport', (-81.432, 30.3936)),
+        'Jacksonville, FL': ('jacksonville', (-81.6557, 30.3322)), 'Northeast Florida': ('nefl', None),
+        'U.S. Virgin Islands': ('usvi', None), 'St. John, U.S. Virgin Islands': ('st-john', (-64.73, 18.335)),
+        'Manitou Springs, CO': ('manitou', (-104.917, 38.857))}
+
+def merc(v, lon, lat):
+    """lon/lat -> pixel on a rendered view (web mercator, 512px tiles, as MapLibre draws it)"""
+    import math
+    ws = 512 * 2 ** v['zoom']
+    X = lambda lo: (lo + 180) / 360 * ws
+    Y = lambda la: (1 - math.log(math.tan(math.radians(la)) + 1 / math.cos(math.radians(la))) / math.pi) / 2 * ws
+    return X(lon) - X(v['center'][0]) + v['w'] / 2, Y(lat) - Y(v['center'][1]) + v['h'] / 2
 
 def where_map(place):
-    """a small drawn map: real coastline, one dot (or none, when the place is a whole area)"""
-    import math
-    if place not in SPOT: return ''
-    reg, pt = SPOT[place]; m = MAPS[reg]
-    x0, y0, x1, y1 = m['bb']; k = math.cos(math.radians((y0 + y1) / 2)); s = m['w'] / ((x1 - x0) * k)
-    f = lambda x, y: ((x - x0) * k * s, (y1 - y) * s)
-    w, h = m['w'], m['h']; sea = reg in SEA
-    g = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Map of {e(m["name"])}{", marking " + e(place) if pt else ""}">',
-         '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 3.5H7" class="wm-h"/></pattern></defs>']
-    if sea: g.append(f'<rect width="{w}" height="{h}" class="wm-sea"/><rect width="{w}" height="{h}" fill="url(#hatch)"/>')
-    g.append(f'<path class="wm-land{" solo" if not sea else ""}" d="{m["land"]}"/>')
-    if sea:
-        t, fx, fy = SEA[reg]; g.append(f'<text x="{w*fx:.0f}" y="{h*fy:.0f}" class="wm-t"{" text-anchor=\"end\"" if fx > .7 else ""}>{t}</text>')
-    for nm, lo, la, kind in CTX.get(reg, []):
-        if place.startswith(nm): continue
-        px, py = f(lo, la)
-        if pt:
-            sx, sy = f(*pt)
-            if kind != 'peak' and abs(px - sx) < 18 and abs(py - sy) < 12: continue
-        right = px < w * .62 and not (kind == 'peak' and pt)
-        tx = px + (7 if right else -7); anc = '' if right else ' text-anchor="end"'
-        if kind == 'town': g.append(f'<circle class="wm-c" cx="{px:.1f}" cy="{py:.1f}" r="2.4"/><text class="wm-l" x="{tx:.1f}" y="{py + 4:.1f}"{anc}>{e(nm)}</text>')
-        elif kind == 'peak': g.append(f'<path class="wm-pk" d="M{px:.1f} {py - 5:.1f}l5 8h-10z"/><text class="wm-l" x="{tx:.1f}" y="{py + 4:.1f}"{anc}>{e(nm)}</text>')
-        elif kind == 'isle': g.append(f'<text class="wm-l wm-isle" x="{px:.1f}" y="{py:.1f}" text-anchor="middle">{e(nm)}</text>')
-        else: g.append(f'<text class="wm-l wm-w" x="{px:.1f}" y="{py:.1f}" text-anchor="middle">{e(nm)}</text>')
-    if pt:
-        cx, cy = f(*pt); g.append(f'<circle class="wm-ring" cx="{cx:.1f}" cy="{cy:.1f}" r="9"/><circle class="wm-dot" cx="{cx:.1f}" cy="{cy:.1f}" r="4.5"/>')
+    """a still map from real OpenStreetMap data in the site's colors, one dot (none when the place is a whole area)"""
+    if place not in VIEW: return ''
+    key, pt = VIEW[place]; v = MAPV[key]; w, h = v['w'], v['h']
+    g = [f'<svg class="wm-o" viewBox="0 0 {w} {h}" aria-hidden="true">']
+    sx = sy = None
+    if pt: sx, sy = v['spot'] if v.get('spot') else merc(v, *pt)
+    SKIP = {'nefl': {'Neptune Beach', 'Intracoastal Waterway', 'Jacksonville Beach'}, 'usvi': {'Coral Bay'}}
+    for nm, x, y, kind, lo, la in v['labels']:
+        if place.startswith(nm) or nm in SKIP.get(key, ()): continue
+        if sx is not None and abs(x - sx) < 26 and abs(y - sy) < 16: continue
+        right = x < w * .66
+        tx, anc = (x + 9, '') if right else (x - 9, ' text-anchor="end"')
+        if kind in ('town', 'park'):
+            g.append(f'<circle class="wm-c" cx="{x}" cy="{y}" r="3"/><text class="wm-l" x="{tx:.1f}" y="{y + 4.5:.1f}"{anc}>{e(nm)}</text>')
+        elif kind == 'peak':
+            g.append(f'<path class="wm-pk" d="M{x} {y - 6}l6 10h-12z"/><text class="wm-l" x="{tx:.1f}" y="{y + 4.5:.1f}"{anc}>{e(nm)}</text>')
+        else:
+            g.append(f'<text class="wm-l wm-{kind}" x="{x}" y="{y}" text-anchor="middle">{e(nm)}</text>')
+    if pt: g.append(f'<circle class="wm-ring" cx="{sx:.1f}" cy="{sy:.1f}" r="11"/><circle class="wm-dot" cx="{sx:.1f}" cy="{sy:.1f}" r="6"/>')
     g.append('</svg>')
-    lat, lon = pt[1] if pt else None, pt[0] if pt else None
-    coord = f'{abs(lat):.2f}° {"N" if lat >= 0 else "S"}, {abs(lon):.2f}° {"W" if lon < 0 else "E"}' if pt else 'Somewhere in here'
-    credit = '<small>Map data © OpenStreetMap contributors</small>' if m['osm'] else ''
-    return (f'<section class="pd-map rv"><p class="eyebrow">Where it was shot</p><figure class="wm">{"".join(g)}'
-            f'<figcaption><b>{e(place)}</b><span>{coord}</span>{credit}</figcaption></figure></section>')
+    coord = f'{abs(pt[1]):.2f}° {"N" if pt[1] >= 0 else "S"}, {abs(pt[0]):.2f}° W' if pt else 'Somewhere in this area'
+    return (f'<section class="pd-map rv"><p class="eyebrow">Where it was shot</p><figure class="wm"><div class="wm-f{" tilt" if v.get("pitch") else ""}">'
+            f'<img src="/img/maps/{key}.webp?v=2" width="{w}" height="{h}" alt="Map of {e(place)}{" with a dot where the photo was taken" if pt else ""}" loading="lazy" decoding="async">{"".join(g)}</div>'
+            f'<figcaption><b>{e(place)}</b><span>{coord}</span><small>Map data © OpenStreetMap contributors, OpenMapTiles</small></figcaption></figure></section>')
 
 def write(rel, s):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
