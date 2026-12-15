@@ -67,7 +67,7 @@ def pages(F, order, cams):
 <p>Atlantic Beach faces east, so if the sun is in the shot, it's coming up, not going down. There's more on that in <a class="u" href="/notes/why-the-sun-rises-here">the notes</a>.</p>
 <p>For birds I stay back and use a long lens so they don't take off. For everything else it's one camera, a lens or two, and waiting.</p></div></section>
 <section class="st-sec rv"><h2>Editing</h2><div class="st-txt">
-<p>I keep it light: brightness, contrast, a little color, a crop, and sometimes black and white. The photos are shown at full quality, not shrunk down.</p></div></section>
+<p>I keep it light: brightness, contrast, a little color, a crop, and sometimes black and white.</p></div></section>
 <section class="st-sec rv" id="kit"><h2>The kit</h2><div class="st-txt">
 <p>Nothing fancy. Here's what took the photos on this site.</p>
 <div class="st-cols"><div><p class="eyebrow">Cameras</p><ul class="tally">{cam_rows}</ul></div><div><p class="eyebrow">Lenses</p><ul class="tally">{lens_rows}</ul></div></div></div></section>
@@ -86,7 +86,7 @@ def pages(F, order, cams):
         ('Can I share a photo on social media?', 'Sure, for personal posts. Just credit <b>Kaden Jackson / The Jackson Edit</b>, link back to this site, and don\'t crop, filter or alter the photo. See <a class="u" href="/licensing">Using a photo</a> for details.'),
         ('Can I use a photo for my business, website or publication?', 'Yes, with a license. Send a note through the <a class="u" href="/contact">contact page</a> with the photo, where it will be used and for how long, and I\'ll reply with terms.'),
         ('Do you take commissions?', 'Yep, if it fits what I shoot: beach, wildlife, boats and pets. <a class="u" href="/contact">Get in touch</a> with what you have in mind.'),
-        ('Can I copy a color from a photo?', 'Yep. Each photo page has its main colors at the bottom. Tap one to copy the code.'),
+        ('Can I copy a color from a photo?', 'Yep. Each photo page shows its main colors. Tap one to copy the code.'),
     ]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": __import__('re').sub('<[^>]+>', '', a)}} for q, a in faq_items]}
@@ -110,7 +110,7 @@ def pages(F, order, cams):
 <section class="st-sec rv"><h2>How to ask</h2><div class="st-txt">
 <p>Send a note through the <a class="u" href="/contact">contact page</a> with:</p>
 <ol class="steps"><li>Which photo (a link to its page works)</li><li>Where and how it will be used</li><li>How long, and in which countries</li><li>The size, if it's going in print</li></ol>
-<p>I'll get back to you with a price. You get the full-size file once we're set.</p></div></section>'''
+<p>I'll get back to you with a price and the details.</p></div></section>'''
 
     picks = [r for r in order if r['set'] == 'portfolio'][:6]
     imgs = ''.join(f'<li><a href="{r["url"]}"><span class="ph" style="aspect-ratio:{r["w"]}/{r["h"]}"><img src="{r["src"]}" alt="{e(r["alt"])}" loading="lazy" decoding="async"></span><b>{e(r["title"])}</b><i>{r["w"]:,} × {r["h"]:,} px</i></a></li>' for r in picks)
