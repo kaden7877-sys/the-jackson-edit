@@ -241,8 +241,9 @@
  var sp=d.querySelector('.pd-spec');
  if(sp&&!rm&&W.matchMedia('(hover:hover)').matches)sp.addEventListener('pointermove',function(e){var r=sp.getBoundingClientRect();sp.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(2));sp.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(2))});
  /* the photo you tap carries into its page */
- d.addEventListener('click',function(e){var a=e.target.closest('#grid .card a');if(a){var im=a.querySelector('img');if(im)im.style.viewTransitionName='hero'}},true);
- var st=d.getElementById('stage');if(st)st.addEventListener('click',function(e){if(e.target.tagName==='IMG')e.target.style.viewTransitionName='hero'},true);
+ var vtOK=!W.matchMedia('(hover: none) and (pointer: coarse)').matches;
+ d.addEventListener('click',function(e){if(!vtOK)return;var a=e.target.closest('#grid .card a');if(a){var im=a.querySelector('img');if(im)im.style.viewTransitionName='hero'}},true);
+ var st=d.getElementById('stage');if(st&&vtOK)st.addEventListener('click',function(e){if(e.target.tagName==='IMG')e.target.style.viewTransitionName='hero'},true);
  W.addEventListener('pageshow',function(){d.querySelectorAll('[style*="view-transition-name"]').forEach(function(x){x.style.viewTransitionName=''})});
 })();
 
