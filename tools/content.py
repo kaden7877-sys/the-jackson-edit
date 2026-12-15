@@ -15,7 +15,7 @@ def notes(F):
              title_html='Why it\'s always a <em>sunrise</em>',
              dek='Atlantic Beach faces east, so the sun comes up over the water and goes down behind you.',
              body=f'''<p>If you scroll through the beach photos on here, you won't find a sunset over the ocean. Atlantic Beach faces east. The sun comes up over the water and goes down behind the houses, so if I want the sun in the shot, I have to be out there early.</p>
-<p>{L('rays-over-the-surf','Rays over the surf',F)}, {L('low-tide','Low tide',F)} and {L('dusk','Daybreak',F)} were all taken before 7:30 in the morning.</p>
+<p>{L('rays-over-the-surf','Rays over the surf',F)}, {L('low-tide','Low tide',F)} and {L('daybreak','Daybreak',F)} were all taken around 7:30 in the morning.</p>
 <p>Early light is low and comes in from the side, so it catches the edges of things: clouds, wings, wet sand. It also doesn't last. Give it fifteen minutes and it's just regular daylight.</p>
 <p>Evenings still work, just facing the other way. {L('wings-open','Wings open',F)} was 5:55 pm with the sun behind the gull.</p>'''),
         dict(slug='one-long-lens', date='2026-12-14', mins=2, photo='wings-open',
@@ -63,11 +63,11 @@ def pages(F, order, cams):
     about = f'''<header class="lst-head"><p class="eyebrow">About</p><h1>Hey, I'm <em>Kaden</em>.</h1>
 <p>I'm a photographer in Atlantic Beach, Florida. Most of what I shoot is near the water: birds on the beach, boats in the harbor, and whatever the sky is doing that morning.</p></header>
 <section class="st-sec rv"><h2>How I work</h2><div class="st-txt">
-<p>I take my time. I go back to the same few spots on the beach over and over, because they never look the same twice.</p>
+<p>I don't rush it. Most mornings it's the same stretch of beach, and it's a little different every time.</p>
 <p>Atlantic Beach faces east, so if the sun is in the shot, it's coming up, not going down. There's more on that in <a class="u" href="/notes/why-the-sun-rises-here">the notes</a>.</p>
 <p>For birds I stay back and use a long lens so they don't take off. For everything else it's one camera, a lens or two, and waiting.</p></div></section>
 <section class="st-sec rv"><h2>Editing</h2><div class="st-txt">
-<p>I keep it light: brightness, contrast, a little color, a crop, and sometimes black and white. Every photo on the site is the full-size original file, not shrunk down.</p></div></section>
+<p>I keep it light: brightness, contrast, a little color, a crop, and sometimes black and white. The photos are shown at full quality, not shrunk down.</p></div></section>
 <section class="st-sec rv" id="kit"><h2>The kit</h2><div class="st-txt">
 <p>Nothing fancy. Here's what took the photos on this site.</p>
 <div class="st-cols"><div><p class="eyebrow">Cameras</p><ul class="tally">{cam_rows}</ul></div><div><p class="eyebrow">Lenses</p><ul class="tally">{lens_rows}</ul></div></div></div></section>
@@ -86,7 +86,7 @@ def pages(F, order, cams):
         ('Can I share a photo on social media?', 'Sure, for personal posts. Just credit <b>Kaden Jackson / The Jackson Edit</b>, link back to this site, and don\'t crop, filter or alter the photo. See <a class="u" href="/licensing">Using a photo</a> for details.'),
         ('Can I use a photo for my business, website or publication?', 'Yes, with a license. Send a note through the <a class="u" href="/contact">contact page</a> with the photo, where it will be used and for how long, and I\'ll reply with terms.'),
         ('Do you take commissions?', 'Yep, if it fits what I shoot: beach, wildlife, boats and pets. <a class="u" href="/contact">Get in touch</a> with what you have in mind.'),
-        ('Why do the photos take a moment to load?', "They're the full-size original files, so they stay sharp on big screens. On a slow connection that can take a second."),
+        ('Why do the photos take a moment to load?', "They're big, full-quality files so they stay sharp on large screens. On a slow connection that can take a second."),
         ('Can I copy a color from a photo?', 'Yep. Each photo page has its main colors at the bottom. Tap one to copy the code.'),
     ]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -110,7 +110,7 @@ def pages(F, order, cams):
 <li>Using any photo to train, prompt or fine-tune an AI model.</li></ul></div></section>
 <section class="st-sec rv"><h2>How to ask</h2><div class="st-txt">
 <p>Send a note through the <a class="u" href="/contact">contact page</a> with:</p>
-<ol class="steps"><li>The photograph (a link to its page is perfect)</li><li>Where and how it will be used</li><li>How long, and in which countries</li><li>The size, if it's going in print</li></ol>
+<ol class="steps"><li>Which photo (a link to its page works)</li><li>Where and how it will be used</li><li>How long, and in which countries</li><li>The size, if it's going in print</li></ol>
 <p>I'll get back to you with a price. You get the full-size file once we're set.</p></div></section>'''
 
     picks = [r for r in order if r['set'] == 'portfolio'][:6]
@@ -124,9 +124,9 @@ def pages(F, order, cams):
 <section class="st-sec rv"><h2>Approved images</h2><div class="st-txt"><p>Fine to use with coverage of the work, with the credit line above.</p><ul class="press-g">{imgs}</ul></div></section>'''
 
     return [
-        dict(file='about.html', path='/about', title='About', desc='Kaden Jackson is a fine art photographer in Atlantic Beach, Florida. How he works, how he edits, and the cameras behind the photographs.', body=about,
+        dict(file='about.html', path='/about', title='About', desc='About Kaden Jackson, a photographer in Atlantic Beach, Florida, and the cameras behind the photos.', body=about,
              ld={"@context": "https://schema.org", "@type": "AboutPage", "mainEntity": {"@id": "https://thejacksonedit.co/#kaden"}}),
-        dict(file='faq.html', path='/faq', title='Questions', desc='Answers about prints, sharing, licensing, commissions and the cameras behind The Jackson Edit.', body=faq, ld=faq_ld),
+        dict(file='faq.html', path='/faq', title='Questions', desc='Prints, sharing, licensing, commissions and cameras.', body=faq, ld=faq_ld),
         dict(file='licensing.html', path='/licensing', title='Using a photo', desc='How to share, credit and license photographs by Kaden Jackson.', body=lic),
         dict(file='press.html', path='/press', title='Press kit', desc='Bios, credit line and approved images for press coverage of The Jackson Edit.', body=press),
     ]

@@ -33,6 +33,8 @@ for p in base:
     over = places.get(r['slug'], {})
     r['orig_title'] = r['title']
     r['title'] = over.get('title', r['title'])
+    r['orig_alt'] = r['alt']
+    r['alt'] = over.get('alt', r['alt'])
     r['place'] = over.get('place')
     x = exif.get(s.get('orig') or '', None)
     if x: x = dict(x)
@@ -148,7 +150,7 @@ for i, r in enumerate(order):
         rows.append(('Date', f'<time datetime="{w["iso"]}">{w["day"]}</time>'))
     if r.get('place'): rows.append(('Place', e(r['place'])))
     rows.append(('Collection', e(r['collection'])))
-    rows.append(('Original file', f"{r['w']:,} × {r['h']:,} px · {mp(r['w'], r['h'])} MP"))
+    rows.append(('Image size', f"{r['w']:,} × {r['h']:,} px · {mp(r['w'], r['h'])} MP"))
     orient = 'Square' if abs(r['w'] - r['h']) < 20 else ('Vertical' if r['h'] > r['w'] else 'Horizontal')
     rows.append(('Format', orient))
     spec = ''.join(f'<div><dt>{k}</dt><dd>{v if k in ("Focal length","Date","Place","Collection") else e(str(v)) if v else "—"}</dd></div>' for k, v in rows)
@@ -172,7 +174,7 @@ for i, r in enumerate(order):
         ld["exifData"] = [{"@type": "PropertyValue", "name": k, "value": v} for k, v in
                           [("Camera", x.get('camera')), ("Lens", x.get('lens')), ("Aperture", f"f/{x['f']:g}" if x.get('f') else None),
                            ("Exposure", x.get('shutter')), ("ISO", x.get('iso')), ("Focal length", f"{x['fl']}mm" if x.get('fl') else None)] if v]
-    desc = r['story'].split('. ')[0].rstrip('.') + '. A photograph by Kaden Jackson.'
+    desc = r['story'] + ' Photo by Kaden Jackson.'
     pv = ';'.join(f'--p{j+1}:{c}' for j, (c, _) in enumerate(sorted(r['palette'], key=lambda t: -t[1])[:3]))
     tags = ' · '.join(e(t) for t in filter(None, [r.get('place'), w['month'] if w else None, (x or {}).get('camera')]))
     page = head(r['title'], desc, r['url'], r['src'], ld, f'<link rel="preload" as="image" href="{r["src"]}" fetchpriority="high">\n').replace('<body>', f'<body class="pd-page" style="{pv}">') + f'''<main id="main" class="pd">
@@ -208,7 +210,7 @@ for i, r in enumerate(order):
 cams = Counter((r['x'] or {}).get('camera') for r in order if r['x'])
 dated = [when(r['x']) for r in order if r['x'] and r['x'].get('date')]
 early = sum(1 for w in dated if w['d'].hour < 10)
-idx = head('Index of photographs', f'Every photograph on The Jackson Edit in one list: {n} photographs with their stories, camera settings and color palettes.', '/photos') + f'''<main id="main" class="wrap lst">
+idx = head('Index of photographs', f'Every photo on The Jackson Edit, with where it was taken and what it was shot on.', '/photos') + f'''<main id="main" class="wrap lst">
 <header class="lst-head"><p class="eyebrow">Index</p><h1>All the <em>photos</em>.</h1>
 <p>Every photo on the site in one list. Tap one for the story and the camera details.</p></header>
 <ol class="ix">{''.join(items)}</ol>
@@ -228,18 +230,18 @@ for p in posts:
           "datePublished": p['date'], "url": f"{SITE}/notes/{p['slug']}"}
     body = head(p['title'], p['dek'], f"/notes/{p['slug']}", feat['src'], ld) + f'''<main id="main" class="wrap nt">
 <article>
-<header class="nt-head"><p class="eyebrow"><a href="/notes/">Field notes</a> · <time datetime="{p['date']}">{datetime.date.fromisoformat(p['date']).strftime('%B %-d, %Y')}</time> · {p['mins']} min read</p>
+<header class="nt-head"><p class="eyebrow"><a href="/notes/">Notes</a> · <time datetime="{p['date']}">{datetime.date.fromisoformat(p['date']).strftime('%B %-d, %Y')}</time> · {p['mins']} min read</p>
 <h1>{p['title_html']}</h1><p class="nt-dek">{e(p['dek'])}</p></header>
 {fig}
 <div class="nt-txt">{p['body']}</div>
 </article>
-<nav class="nt-more" aria-label="More field notes"><p class="eyebrow">More field notes</p><ul>{''.join(f'<li><a href="/notes/{q["slug"]}"><b>{e(q["title"])}</b><i>{e(q["dek"])}</i></a></li>' for q in posts if q is not p)}</ul></nav>
+<nav class="nt-more" aria-label="More notes"><p class="eyebrow">More notes</p><ul>{''.join(f'<li><a href="/notes/{q["slug"]}"><b>{e(q["title"])}</b><i>{e(q["dek"])}</i></a></li>' for q in posts if q is not p)}</ul></nav>
 </main>
 ''' + tail()
     write(f"notes/{p['slug']}.html", body)
     cards.append(f'<li class="rv"><a href="/notes/{p["slug"]}"><span class="ph" style="aspect-ratio:4/3"><img src="{feat["src"]}" alt="" loading="lazy" decoding="async"></span><span class="nl-t"><i>{datetime.date.fromisoformat(p["date"]).strftime("%b %-d, %Y")} · {p["mins"]} min</i><b>{e(p["title"])}</b><span>{e(p["dek"])}</span></span></a></li>')
-write('notes/index.html', head('Field notes', 'Short notes from behind the camera: light, timing, gear and the stories behind the photographs.', '/notes/') + f'''<main id="main" class="wrap lst">
-<header class="lst-head"><p class="eyebrow">Field notes</p><h1><em>Notes</em></h1>
+write('notes/index.html', head('Notes', 'A few short write-ups about how some of these photos happened.', '/notes/') + f'''<main id="main" class="wrap lst">
+<header class="lst-head"><p class="eyebrow">Notes</p><h1><em>Notes</em></h1>
 <p>A few short write-ups about how some of these photos happened.</p></header>
 <ul class="nl">{''.join(cards)}</ul>
 </main>
@@ -266,10 +268,12 @@ for r in order:
     if r['set'] == 'portfolio':
         s, k = re.subn(r'(<figure class="slide[^"]*"(?: data-mstart)? data-t=")(?:' + re.escape(e(r['orig_title'], quote=True)) + '|' + re.escape(e(r['title'], quote=True)) + r')("[^>]*?)(?: data-p="[^"]*")?( aria-hidden)', lambda m: m.group(1) + e(r['title'], quote=True) + m.group(2) + f' data-p="{r["url"]}"' + m.group(3), s, count=1)
         assert k == 1, r['title']
+        s = s.replace(f'alt="{e(r["orig_alt"], quote=True)}"', f'alt="{e(r["alt"], quote=True)}"', 1)
     else:
         s, k = re.subn(r'(<li class="card" data-tags="[^"]+")(?: data-p="[^"]*")?><a href="(?:' + re.escape(e(r['faa'], quote=True)) + '|' + re.escape(r['url']) + r')"[^>]*>',
                        lambda m: f'{m.group(1)} data-p="{r["url"]}"><a href="{r["url"]}" aria-label="{e(r["title"])}: story and details">', s, count=1)
         assert k == 1, r['title']
+        s = s.replace(f'alt="{e(r["orig_alt"], quote=True)}"', f'alt="{e(r["alt"], quote=True)}"', 1)
         if r['title'] != r['orig_title']:
             s = s.replace(f'<b>{e(r["orig_title"], quote=False)}</b><i>', f'<b>{e(r["title"], quote=False)}</b><i>', 1)
 s = s.replace('<p id="rt" class="title"', '<p id="rt" class="title"')

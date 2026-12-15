@@ -17,48 +17,50 @@
  "colorful-buildings-by-the-sea": {
   "place": "U.S. Virgin Islands",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
-  "title": "Harbor hillside"
+  "lens": "EF 17–40mm f/4L USM",
+  "title": "Harbor hillside",
+  "alt": "Colorful buildings stacked on a hillside above a harbor with small boats"
  },
  "iguana-by-the-rocky-shoreline": {
   "place": "U.S. Virgin Islands",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
-  "title": "Iguana"
+  "lens": "EF 17–40mm f/4L USM",
+  "title": "Iguana",
+  "alt": "An iguana lying on sunlit rocks with turquoise water behind it"
  },
  "wild-donkeys-on-a-mountain-trail": {
   "place": "St. John, U.S. Virgin Islands",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
-  "title": "Donkeys on St. John"
+  "lens": "EF 17–40mm f/4L USM",
+  "title": "Donkeys on St. John",
+  "alt": "Black and white photo of two donkeys on a rocky trail, one looking at the camera"
  },
  "tall-cacti-under-a-clear-sky": {
   "place": "U.S. Virgin Islands",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
-  "title": "Cactus"
+  "lens": "EF 17–40mm f/4L USM",
+  "title": "Cactus",
+  "alt": "Tall columns of cactus against a blue sky with a small cloud"
  },
  "seaside-pool-and-distant-islands": {
   "place": "U.S. Virgin Islands",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
-  "title": "Pool deck"
+  "lens": "EF 17–40mm f/4L USM",
+  "title": "Pool deck",
+  "alt": "Black and white photo of an empty pool deck with folded umbrellas, looking out over the water to distant islands"
  },
  "vibrant-rooster": {
   "place": "U.S. Virgin Islands",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm",
-  "title": "Rooster"
+  "lens": "EF 70–200mm",
+  "title": "Rooster",
+  "alt": "Close-up of a rooster with a red comb and copper and gold feathers against dark green leaves"
  },
  "shoreline-walk": {
   "place": "Atlantic Beach, FL"
  },
  "rays-over-the-surf": {
   "place": "Atlantic Beach, FL"
- },
- "dusk": {
-  "place": "Atlantic Beach, FL",
-  "title": "Daybreak"
  },
  "glints": {
   "place": "Atlantic Beach, FL"
@@ -75,50 +77,58 @@
  "sunset-over-tranquil-ocean": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
-  "title": "Mirror sand"
+  "lens": "EF 17–40mm f/4L USM",
+  "title": "Mirror sand",
+  "alt": "The sun over a calm ocean, reflected in a sheet of wet sand"
  },
  "sunset-over-ocean-waves": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
-  "title": "Cloud bank"
+  "lens": "EF 17–40mm f/4L USM",
+  "title": "Cloud bank",
+  "alt": "A long bank of clouds over the ocean with the sun breaking through underneath"
  },
  "seagull-strolling-on-sandy-beach": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm",
-  "title": "Gull on the move"
+  "lens": "EF 70–200mm",
+  "title": "Gull on the move",
+  "alt": "A gull walking along the edge of a wave in warm light"
  },
  "sanderling-bathing-in-the-tide": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm",
-  "title": "Sanderling"
+  "lens": "EF 70–200mm",
+  "title": "Sanderling",
+  "alt": "A sanderling splashing as it bathes in shallow water"
  },
  "bird-in-shimmering-water": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm",
-  "title": "Shorebird"
+  "lens": "EF 70–200mm",
+  "title": "Shorebird",
+  "alt": "A small shorebird resting in rippling blue-gray water"
  },
  "refreshing-ocean-waves": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm",
-  "title": "Foam"
+  "lens": "EF 70–200mm",
+  "title": "Foam",
+  "alt": "Close-up of white foam swirling on the water after a wave"
  },
  "two-pelicans-soaring": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm",
-  "title": "Pelicans"
+  "lens": "EF 70–200mm",
+  "title": "Pelicans",
+  "alt": "Two brown pelicans flying side by side across a deep blue sky"
  },
  "beach-house-in-the-dunes": {
   "place": "Atlantic Beach, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
-  "title": "Dune house"
+  "lens": "EF 17–40mm f/4L USM",
+  "title": "Dune house",
+  "alt": "Black and white photo of a raised beach house behind curving sand dunes and palm trees"
  },
  "golden-hour-plate": {
   "place": "Atlantic Beach, FL"
@@ -126,19 +136,21 @@
  "cargo-ship-on-open-water": {
   "place": "Mayport, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm",
-  "title": "Cargo ship"
+  "lens": "EF 70–200mm",
+  "title": "Cargo ship",
+  "alt": "Black and white photo of a loaded cargo ship moving through flat water"
  },
  "storm-over-the-marsh": {
   "place": "Jacksonville, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM"
+  "lens": "EF 17–40mm f/4L USM"
  },
  "field-with-wildflowers": {
   "place": "Jacksonville, FL",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
-  "title": "Marsh wildflowers"
+  "lens": "EF 17–40mm f/4L USM",
+  "title": "Marsh wildflowers",
+  "alt": "Black and white photo of wildflowers in front of a wide marsh"
  },
  "egret-in-the-pines": {
   "place": "Northeast Florida"
@@ -146,14 +158,16 @@
  "egret-with-catch": {
   "place": "Northeast Florida",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm",
-  "title": "Egret with breakfast"
+  "lens": "EF 70–200mm",
+  "title": "Egret with breakfast",
+  "alt": "Black and white photo of a great egret standing in shallow water with a fish in its bill"
  },
  "duck-standing-in-clear-water": {
   "place": "Northeast Florida",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 70\u2013200mm",
-  "title": "Duck"
+  "lens": "EF 70–200mm",
+  "title": "Duck",
+  "alt": "A speckled duck standing in clear, shallow water over mossy stones, with its reflection below"
  },
  "wings-open": {
   "place": "Northeast Florida"
@@ -161,26 +175,30 @@
  "dewy-orange-flower": {
   "place": "Northeast Florida",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
-  "title": "Orange canna"
+  "lens": "EF 17–40mm f/4L USM",
+  "title": "Orange canna",
+  "alt": "An orange canna flower covered in raindrops against a gray sky"
  },
  "vibrant-red-seed-pods": {
   "place": "Northeast Florida",
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
-  "title": "Red seed pods"
+  "lens": "EF 17–40mm f/4L USM",
+  "title": "Red seed pods",
+  "alt": "Bright red seed pods on a stalk against a pale gray sky"
  },
  "tabby-cat-in-sunlight": {
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
+  "lens": "EF 17–40mm f/4L USM",
   "place": "Atlantic Beach, FL",
-  "title": "Tabby"
+  "title": "Tabby",
+  "alt": "A tabby cat with green eyes looking up, with striped shadows behind it"
  },
  "black-and-white-cat-profile": {
   "camera": "Canon EOS Rebel T3i",
-  "lens": "EF 17\u201340mm f/4L USM",
+  "lens": "EF 17–40mm f/4L USM",
   "place": "Atlantic Beach, FL",
-  "title": "Tuxedo cat"
+  "title": "Tuxedo cat",
+  "alt": "Black and white photo of a tuxedo cat looking up, lit from the side"
  },
  "vacancy": {
   "place": "Manitou Springs, CO"
@@ -190,5 +208,10 @@
  },
  "chick-in-the-sun": {
   "place": "U.S. Virgin Islands"
+ },
+ "daybreak": {
+  "place": "Atlantic Beach, FL",
+  "title": "Daybreak",
+  "alt": "The sun glowing behind broken clouds over a dark ocean at sunrise"
  }
 }
