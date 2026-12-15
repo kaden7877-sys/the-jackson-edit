@@ -967,39 +967,6 @@
 },
 {
 "set": "work",
-"title": "Refreshing ocean waves",
-"src": "/img/refreshing-ocean-waves.jpg",
-"w": 1342,
-"h": 895,
-"alt": "Refreshing ocean waves",
-"tags": "horizons",
-"collection": "Horizons",
-"faa": "https://fineartamerica.com/featured/refreshing-ocean-waves-kaden-jackson.html",
-"palette": [
-[
-"#494d53",
-15
-],
-[
-"#676a6d",
-25
-],
-[
-"#818282",
-27
-],
-[
-"#9c9b9a",
-22
-],
-[
-"#c0bdba",
-11
-]
-]
-},
-{
-"set": "work",
 "title": "Duck standing in clear water",
 "src": "/img/duck-standing-in-clear-water.jpg",
 "w": 937,
