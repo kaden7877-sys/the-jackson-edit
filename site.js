@@ -345,11 +345,11 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
   var ra=Math.atan2(Math.cos(ep)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(ep)*Math.sin(L)),gm=(18.697374558+24.06570982441908*n)%24,H=(gm*15+LON)*R-ra;
   return Math.asin(Math.sin(LAT*R)*Math.sin(dec)+Math.cos(LAT*R)*Math.cos(dec)*Math.cos(H))/R}
  /* washes: [blob1, blob2, blob3, blob4, page] */
- var K={night:[[96,122,170,.36],[150,142,190,.26],[98,132,172,.34],[176,186,208,.4],[239,239,241]],
-  dawn:[[240,172,152,.46],[250,202,152,.5],[172,172,214,.38],[240,214,192,.5],[246,242,237]],
-  day:[[110,175,192,.55],[242,196,150,.5],[140,186,214,.45],[226,214,188,.55],[243,241,236]],
-  gold:[[246,190,112,.5],[240,160,110,.44],[150,182,206,.4],[236,206,160,.55],[246,242,234]],
-  dusk:[[204,142,172,.42],[246,172,132,.44],[132,142,200,.4],[212,192,212,.44],[242,239,240]]};
+ var K={night:[[70,96,150,.42],[118,112,170,.32],[72,108,152,.40],[150,160,190,.38],[214,218,228],[.11]],
+  dawn:[[240,172,152,.46],[250,202,152,.5],[172,172,214,.38],[240,214,192,.5],[244,239,235],[.02]],
+  day:[[110,175,192,.55],[242,196,150,.5],[140,186,214,.45],[226,214,188,.55],[243,241,236],[0]],
+  gold:[[246,190,112,.5],[240,160,110,.44],[150,182,206,.4],[236,206,160,.55],[246,241,232],[0]],
+  dusk:[[196,132,168,.44],[240,160,128,.44],[122,132,196,.42],[204,184,210,.44],[232,228,233],[.05]]};
  function mix(a,b,t){return a.map(function(c,i){return c.map(function(v,j){return v+(b[i][j]-v)*t})})}
  function path(a,pts){if(a<=pts[0][0])return K[pts[0][1]];for(var i=1;i<pts.length;i++)if(a<=pts[i][0]){var t=(a-pts[i-1][0])/(pts[i][0]-pts[i-1][0]);return mix(K[pts[i-1][1]],K[pts[i][1]],t)}return K[pts[pts.length-1][1]]}
  function label(a,rising,h){if(a<-6)return rising&&h<12?'still dark out':'after dark';if(a<-4)return rising?'first light':'dusk';if(a<1.5&&a>-1.5)return rising?'sunrise':'sunset';if(a<6)return 'golden hour';return h<11?'morning':h<14?'midday':'afternoon'}
@@ -361,6 +361,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
  var WX=window.__jeWX||(window.__jeWX={});
  function run(){var now=Date.now(),a=alt(now),rising=alt(now+6e5)>a;
   var c=rising?path(a,[[-10,'night'],[-3,'dawn'],[5,'dawn'],[14,'day']]):path(-a,[[-20,'day'],[-10,'gold'],[-2,'gold'],[3,'dusk'],[10,'night']]);
+  root.style.setProperty('--dim',c[5][0].toFixed(3));if(!d.querySelector('.skydim')){var sd=d.createElement('div');sd.className='skydim';sd.setAttribute('aria-hidden','true');var au=d.querySelector('.aura');if(au)au.parentNode.insertBefore(sd,au.nextSibling)}root.classList.add('skydimon');
   if(!d.body.classList.contains('pd-page')){for(var i=0;i<4;i++){var rgb=c[i].slice(0,3).map(Math.round).join(',');root.style.setProperty('--k'+(i+1),'rgba('+rgb+','+c[i][3].toFixed(2)+')');root.style.setProperty('--k'+(i+1)+'z','rgba('+rgb+',0)')}
    root.style.setProperty('--skybg','rgb('+c[4].map(Math.round).join(',')+')');root.classList.add('skyon')}
   if(el){var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(now);
@@ -377,7 +378,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
   if(/thunder|rain|drizzle|shower/.test(p))return 'rain';if(/fog|mist|haze|smoke/.test(p))return 'fog';if(/overcast|mostly cloudy|cloudy|broken/.test(p))return 'cloud';return 'clear'}
  function paint(k,say){WX.kind=k;WX.say=say||'';
   var old=d.querySelector('.wx');if(old)old.remove();
-  if(k&&k!=='clear'){var x=d.createElement('div');x.className='wx wx-'+k;x.setAttribute('aria-hidden','true');x.appendChild(d.createElement('i'));x.appendChild(d.createElement('i'));d.body.insertBefore(x,d.body.firstChild)}
+  if(k&&k!=='clear'){var x=d.createElement('div');x.className='wx wx-'+k;x.setAttribute('aria-hidden','true');x.appendChild(d.createElement('i'));x.appendChild(d.createElement('i'));var ref=d.querySelector('.skydim')||d.querySelector('.aura');if(ref)ref.parentNode.insertBefore(x,ref.nextSibling);else d.body.insertBefore(x,d.body.firstChild)}
   if(W.__jeSky)try{W.__jeSky()}catch(_){}}
  var q=(location.search.match(/[?&]wx=(rain|fog|cloud|clear)/)||[])[1];if(q){paint(q,q==='clear'?'clear skies':q==='cloud'?'cloudy':q);return}
  var KEY='je-wx',c=null;try{c=JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(_){}

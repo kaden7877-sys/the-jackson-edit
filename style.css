@@ -843,7 +843,7 @@ html.cs-open{overflow:hidden}
 /* r34 live weather, kept faint */
 .wx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .wx i{position:absolute;inset:-20%;will-change:transform}
-.wx-rain i{background:repeating-linear-gradient(104deg,transparent 0 46px,rgba(70,96,110,.10) 46px 47px,transparent 47px 92px);background-size:100% 140px;animation:wxRain .9s linear infinite;opacity:.9}
+.wx-rain i{background:repeating-linear-gradient(104deg,transparent 0 38px,rgba(60,86,104,.20) 38px 39.2px,transparent 39.2px 76px);background-size:100% 120px;animation:wxRain .75s linear infinite;opacity:1}
 .wx-rain i+i{background-size:100% 220px;animation-duration:1.4s;opacity:.55;transform:translateX(23px)}
 @keyframes wxRain{from{transform:translate3d(0,-140px,0)}to{transform:translate3d(-34px,0,0)}}
 .wx-fog i{background:radial-gradient(ellipse 60% 40% at 30% 40%,rgba(255,255,255,.55),transparent 70%),radial-gradient(ellipse 50% 35% at 75% 65%,rgba(255,255,255,.45),transparent 70%);animation:wxDrift 70s ease-in-out infinite alternate}
@@ -854,3 +854,16 @@ html.cs-open{overflow:hidden}
 body:has(.wx-cloud) .aura i,body:has(.wx-fog) .aura i{opacity:.55}
 @media (hover:none) and (pointer:coarse){.wx-rain i+i{display:none}.wx-rain i{animation-duration:1.2s}}
 @media (prefers-reduced-motion:reduce){.wx i{animation:none}}
+
+/* r35 darker after sundown, so you can tell it's night */
+.skydim{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(16,24,44,calc(var(--dim,0)*.6)),rgba(16,24,44,var(--dim,0)) 70%)}
+.wx-rain{background:linear-gradient(rgba(70,86,100,.05),rgba(70,86,100,.08))}
+
+.fov figcaption small{font-size:12px;color:var(--mute)}
+.fov-cmp{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:6px;line-height:1.4}
+.wm-c{fill:#3a3a36}
+.wm-l{font:500 10.5px var(--sans);fill:#3a3a36;paint-order:stroke;stroke:#f1eadb;stroke-width:3px;stroke-linejoin:round;letter-spacing:.01em}
+.wm-isle{font:italic 400 13px var(--serif);letter-spacing:.04em;fill:#4f7987;stroke:#dfe9ec}
+.wm-w{font:italic 400 11.5px var(--serif);fill:#4f7987;stroke:#dfe9ec}
+.wm-pk{fill:#6d6a60}
+.wm-land{stroke-width:.8}

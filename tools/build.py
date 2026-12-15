@@ -175,32 +175,47 @@ def top_hex(pal, k=7):
     top = set(sorted(range(len(pal)), key=lambda j: -pal[j][1])[:k])
     return [c for j, (c, p) in enumerate(pal) if j in top]
 
+IPHONE = [(13, '0.5x'), (24, '1x'), (48, '2x'), (100, '4x'), (200, '8x')]  # iPhone 18 Pro rear lenses, 35mm-equivalent (apple.com specs)
+
 def fov_svg(x, w, h):
-    """how wide the lens saw, next to an iPhone's main camera for scale"""
+    """how wide the lens saw, next to the closest iPhone 18 Pro lens for scale"""
     import math
     fl35 = x.get('fl35') or x.get('fl')
     if not fl35: return ''
-    side = 36 if w >= h else 24
-    ang = lambda f: 2 * math.degrees(math.atan(side / (2 * f)))
-    a, ref = ang(fl35), ang(26)
+    # angle across the frame's width; 35mm-equivalent focal lengths share the 43.27mm full-frame diagonal,
+    # so a 3:2 camera spans 36x24mm and a 4:3 iPhone spans 34.62x25.96mm
+    horiz = w >= h
+    def ang(f, four_three):
+        L, S = (34.62, 25.96) if four_three else (36.0, 24.0)
+        return 2 * math.degrees(math.atan((L if horiz else S) / (2 * f)))
+    rf, rz = min(IPHONE, key=lambda t: abs(math.log(fl35 / t[0])))
+    a, ref = ang(fl35, 'iPhone' in (x.get('camera') or '')), ang(rf, True)
     cx, cy, R = 120, 112, 100
     def wedge(deg, cls):
         t = math.radians(deg / 2)
         x1, y1 = cx - R * math.sin(t), cy - R * math.cos(t)
         x2, y2 = cx + R * math.sin(t), cy - R * math.cos(t)
         return f'<path class="{cls}" d="M{cx} {cy}L{x1:.1f} {y1:.1f}A{R} {R} 0 0 1 {x2:.1f} {y2:.1f}Z"/>'
-    same = abs(a - ref) < 3
     word = 'wide' if fl35 <= 30 else 'normal' if fl35 <= 70 else 'zoomed in'
-    cmp = 'about the same as' if same else ('wider than' if a > ref else f'{ref / a:.1f}× tighter than' if ref / a >= 1.5 else 'a little tighter than')
-    return (f'<figure class="fov"><svg viewBox="0 0 240 122" role="img" aria-label="The lens saw {a:.0f} degrees across, {cmp} an iPhone main camera">'
+    if fl35 > 200 * 1.12: cmp = f'Tighter than any iPhone 18 Pro lens. Its longest, the {rz} ({rf}mm), sees {ref:.0f}°.'
+    elif abs(a - ref) < 1.5: cmp = f'About the same as the iPhone 18 Pro {rz} lens ({rf}mm, {ref:.0f}°).'
+    else: cmp = f'Closest iPhone 18 Pro lens: {rz} ({rf}mm), {ref:.0f}°.'
+    return (f'<figure class="fov"><svg viewBox="0 0 240 122" role="img" aria-label="The lens saw {a:.0f} degrees across. {e(cmp)}">'
             f'{wedge(ref, "fov-ref")}{wedge(a, "fov-lens")}<circle cx="{cx}" cy="{cy}" r="3.5"/></svg>'
-            f'<figcaption><b>{a:.0f}°</b> across the frame, {word}<span><i class="k-lens"></i>This lens <i class="k-ref"></i>iPhone main camera, {ref:.0f}°</span></figcaption></figure>')
+            f'<figcaption><b>{a:.0f}°</b> across the frame, {word}<span><i class="k-lens"></i>This lens <i class="k-ref"></i>iPhone 18 Pro {rz}</span><em class="fov-cmp">{e(cmp)}</em></figcaption></figure>')
 
 MAPS = json.load(open(f'{T}/maps.json'))
 SPOT = {'Atlantic Beach, FL': ('nefl', (-81.3987, 30.3344)), 'Mayport, FL': ('nefl', (-81.432, 30.3936)),
         'Jacksonville, FL': ('nefl', (-81.6557, 30.3322)), 'Northeast Florida': ('nefl', None),
         'U.S. Virgin Islands': ('usvi', None), 'St. John, U.S. Virgin Islands': ('usvi', (-64.73, 18.335)),
         'Manitou Springs, CO': ('co', (-104.917, 38.857))}
+CTX = {  # nearby places for context: (label, lon, lat, kind) kind: town | water | peak
+ 'nefl': [('Atlantic Beach', -81.3987, 30.3344, 'town'), ('Mayport', -81.432, 30.3936, 'town'), ('Jacksonville', -81.6557, 30.3322, 'town'),
+          ('Jacksonville Beach', -81.3931, 30.2858, 'town'), ('St. Johns River', -81.585, 30.392, 'water')],
+ 'usvi': [('St. Thomas', -64.95, 18.392, 'isle'), ('St. John', -64.735, 18.375, 'isle'), ('Charlotte Amalie', -64.931, 18.3419, 'town'), ('Cruz Bay', -64.7945, 18.3307, 'town')],
+ 'co':   [('Denver', -104.9903, 39.7392, 'town'), ('Pikes Peak', -105.0442, 38.8409, 'peak'), ('Grand Junction', -108.5506, 39.0639, 'town'),
+          ('Durango', -107.8801, 37.2753, 'town'), ('Fort Collins', -105.0844, 40.5853, 'town')],
+}
 SEA = {'nefl': ('Atlantic Ocean', .965, .9), 'usvi': ('Caribbean Sea', .5, .9)}
 
 def where_map(place):
@@ -217,6 +232,18 @@ def where_map(place):
     g.append(f'<path class="wm-land{" solo" if not sea else ""}" d="{m["land"]}"/>')
     if sea:
         t, fx, fy = SEA[reg]; g.append(f'<text x="{w*fx:.0f}" y="{h*fy:.0f}" class="wm-t"{" text-anchor=\"end\"" if fx > .7 else ""}>{t}</text>')
+    for nm, lo, la, kind in CTX.get(reg, []):
+        if place.startswith(nm): continue
+        px, py = f(lo, la)
+        if pt:
+            sx, sy = f(*pt)
+            if kind != 'peak' and abs(px - sx) < 18 and abs(py - sy) < 12: continue
+        right = px < w * .62 and not (kind == 'peak' and pt)
+        tx = px + (7 if right else -7); anc = '' if right else ' text-anchor="end"'
+        if kind == 'town': g.append(f'<circle class="wm-c" cx="{px:.1f}" cy="{py:.1f}" r="2.4"/><text class="wm-l" x="{tx:.1f}" y="{py + 4:.1f}"{anc}>{e(nm)}</text>')
+        elif kind == 'peak': g.append(f'<path class="wm-pk" d="M{px:.1f} {py - 5:.1f}l5 8h-10z"/><text class="wm-l" x="{tx:.1f}" y="{py + 4:.1f}"{anc}>{e(nm)}</text>')
+        elif kind == 'isle': g.append(f'<text class="wm-l wm-isle" x="{px:.1f}" y="{py:.1f}" text-anchor="middle">{e(nm)}</text>')
+        else: g.append(f'<text class="wm-l wm-w" x="{px:.1f}" y="{py:.1f}" text-anchor="middle">{e(nm)}</text>')
     if pt:
         cx, cy = f(*pt); g.append(f'<circle class="wm-ring" cx="{cx:.1f}" cy="{cy:.1f}" r="9"/><circle class="wm-dot" cx="{cx:.1f}" cy="{cy:.1f}" r="4.5"/>')
     g.append('</svg>')

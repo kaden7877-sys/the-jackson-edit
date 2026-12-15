@@ -31,17 +31,17 @@ def osm(path):
 
 # ---------- build tools/maps.json ----------
 # Data: Natural Earth land (world-atlas, public domain), OpenStreetMap coastlines
-# (@geo-maps/earth-coastlines-1km, ODbL: credit OpenStreetMap contributors),
+# (@geo-maps/earth-coastlines-100m, ODbL: credit OpenStreetMap contributors),
 # U.S. Census state outlines (us-atlas, public domain).
 # Run once:  npm pack world-atlas@2.0.2 us-atlas@3.0.1 @geo-maps/earth-coastlines-1km
-#            (unpack into $GEO), pip install shapely, then  GEO=... python3 tools/maps.py
+#            @geo-maps/earth-coastlines-100m (unpack into $GEO), pip install shapely, then  GEO=... python3 tools/maps.py
 import os
 from shapely.validation import make_valid
 G = os.environ.get('GEO', G)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'maps.json')
 REG = {
- 'nefl': dict(bb=(-81.78, 30.18, -81.30, 30.50), name='Northeast Florida', src='osm', smooth=.004),
- 'usvi': dict(bb=(-65.08, 18.24, -64.62, 18.44), name='U.S. Virgin Islands', src='osm', smooth=.0015),
+ 'nefl': dict(bb=(-81.78, 30.18, -81.30, 30.50), name='Northeast Florida', src='osm', smooth=.0012),
+ 'usvi': dict(bb=(-65.08, 18.24, -64.62, 18.44), name='U.S. Virgin Islands', src='osm', smooth=.0006),
  'co':   dict(bb=(-109.3, 36.8, -101.8, 41.2), name='Colorado', src='census'),
 }
 W = 400
@@ -76,7 +76,7 @@ if __name__ == '__main__':
         for p in (g.geoms if hasattr(g, 'geoms') else [g]):
             if p.bounds[0] < -60 and p.bounds[2] > -110 and p.bounds[1] < 45 and p.bounds[3] > 15: L.append(make_valid(p))
     land10 = unary_union(L)
-    coast = osm(G + 'geo-maps-earth-coastlines-1km-0.6.0/package/map.geo.json')
+    coast = osm(G + os.environ.get('COAST', 'c100/package/map.geo.json'))
     states = topo(G + 'ua/package/states-10m.json', 'states')
     res = {}
     for name, r in REG.items():
@@ -87,7 +87,7 @@ if __name__ == '__main__':
             pad = box(r['bb'][0] - .3, r['bb'][1] - .3, r['bb'][2] + .3, r['bb'][3] + .3)
             cl = [(c.boundary if c.geom_type in ('Polygon', 'MultiPolygon') else c).intersection(pad) for c in coast if c.intersects(pad)]
             polys = [p for p in polygonize(unary_union(cl + [pad.boundary])) if land10.buffer(.005).contains(p.representative_point()) or land10.intersection(p).area > p.area * .5]
-            d = r['smooth']; land = unary_union(polys).buffer(d).buffer(-2 * d).buffer(d).intersection(bb).simplify(.0008); sm = True
+            d = r['smooth']; land = unary_union(polys).buffer(d).buffer(-2 * d).buffer(d).intersection(bb).simplify(.00025); sm = True
         res[name] = dict(bb=r['bb'], w=W, h=H, land=d_of(land, f, sm), name=r['name'], osm=r['src'] == 'osm')
     json.dump(res, open(OUT, 'w'), separators=(',', ':'))
     print({k: len(v['land']) for k, v in res.items()})
