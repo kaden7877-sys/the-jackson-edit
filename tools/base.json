@@ -8,25 +8,87 @@
 "alt": "A couple walking a white dog along the beach as the sun breaks through low clouds over the ocean",
 "palette": [
 [
-"#434a4c",
-40
+"#3f4444",
+27
 ],
 [
-"#6b747b",
-20
+"#4b4f54",
+16
 ],
 [
-"#a6b0ba",
-28
+"#707372",
+12
 ],
 [
-"#d0d5d5",
-11
+"#7c878e",
+3
 ],
 [
-"#fecd8e",
+"#a39382",
+4
+],
+[
+"#bf9474",
+1
+],
+[
+"#8e9fbc",
+4
+],
+[
+"#98a4ae",
+12
+],
+[
+"#cda077",
+1
+],
+[
+"#b2b4b2",
 2
+],
+[
+"#e7b78a",
+1
+],
+[
+"#bbc7d6",
+8
+],
+[
+"#efbe7d",
+1
+],
+[
+"#d0d3d4",
+10
+],
+[
+"#fdd086",
+1
+],
+[
+"#f8e08e",
+1
 ]
+],
+"pms": [
+"PANTONE 446 C",
+"PANTONE 7540 C",
+"PANTONE 424 C",
+"PANTONE 430 C",
+"PANTONE 7530 C",
+"PANTONE 4655 C",
+"PANTONE 535 C",
+"PANTONE 7543 C",
+"PANTONE 728 C",
+"PANTONE 421 C",
+"PANTONE 720 C",
+"PANTONE 537 C",
+"PANTONE 156 C",
+"PANTONE 427 C",
+"PANTONE 1345 C",
+"PANTONE 1205 C"
 ]
 },
 {
@@ -38,25 +100,57 @@
 "alt": "Black and white photo of a tall beachfront condo tower with one person walking on the sand below",
 "palette": [
 [
-"#0d0d0d",
-18
+"#222223",
+21
 ],
 [
-"#4a4a4a",
-46
+"#3d3935",
+2
 ],
 [
-"#6d6d6d",
-10
+"#3f4444",
+20
 ],
 [
-"#818181",
-15
+"#4b4f54",
+22
 ],
 [
-"#a2a2a2",
+"#63666a",
+4
+],
+[
+"#707372",
 11
+],
+[
+"#888b8d",
+9
+],
+[
+"#97999b",
+7
+],
+[
+"#a7a8aa",
+4
+],
+[
+"#bbbcbc",
+1
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE Black 7 C",
+"PANTONE 446 C",
+"PANTONE 7540 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE 424 C",
+"PANTONE Cool Gray 8 C",
+"PANTONE Cool Gray 7 C",
+"PANTONE Cool Gray 6 C",
+"PANTONE Cool Gray 4 C"
 ]
 },
 {
@@ -68,25 +162,87 @@
 "alt": "Close-up of yellow chrysanthemums in warm sunlight against dark green leaves",
 "palette": [
 [
-"#0c0d02",
-26
-],
-[
-"#593402",
-24
-],
-[
-"#b27608",
+"#212721",
 19
 ],
 [
-"#d49f0b",
-14
+"#3f2021",
+3
 ],
 [
-"#f1cd26",
-17
+"#4f2c1d",
+5
+],
+[
+"#623412",
+8
+],
+[
+"#3d441e",
+9
+],
+[
+"#74531c",
+5
+],
+[
+"#a1561c",
+5
+],
+[
+"#897322",
+2
+],
+[
+"#a76d11",
+4
+],
+[
+"#cf7f00",
+6
+],
+[
+"#c69214",
+3
+],
+[
+"#eaaa00",
+7
+],
+[
+"#f6be00",
+10
+],
+[
+"#efbe7d",
+4
+],
+[
+"#fbd872",
+2
+],
+[
+"#ffd900",
+9
 ]
+],
+"pms": [
+"PANTONE Black 3 C",
+"PANTONE 4975 C",
+"PANTONE 4625 C",
+"PANTONE 732 C",
+"PANTONE 5747 C",
+"PANTONE 140 C",
+"PANTONE 160 C",
+"PANTONE 119 C",
+"PANTONE 146 C",
+"PANTONE 145 C",
+"PANTONE 1245 C",
+"PANTONE 124 C",
+"PANTONE 7408 C",
+"PANTONE 156 C",
+"PANTONE 1215 C",
+"PANTONE Medium Yellow C"
 ]
 },
 {
@@ -98,25 +254,77 @@
 "alt": "A laughing gull with its wings spread wide, landing on a white post above calm water",
 "palette": [
 [
-"#181310",
+"#222223",
+1
+],
+[
+"#31261d",
+1
+],
+[
+"#2d2926",
+1
+],
+[
+"#3d3935",
+3
+],
+[
+"#473729",
+1
+],
+[
+"#603d20",
+1
+],
+[
+"#5e4b3c",
 2
 ],
 [
-"#39383c",
-6
+"#53565a",
+68
 ],
 [
-"#55493a",
+"#696158",
+5
+],
+[
+"#63666a",
+11
+],
+[
+"#816040",
+1
+],
+[
+"#746661",
 4
 ],
 [
-"#535356",
-86
+"#c09c83",
+1
 ],
 [
-"#fcf5e5",
-2
+"#c6aa76",
+1
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE Black 4 C",
+"PANTONE Black C",
+"PANTONE Black 7 C",
+"PANTONE 7533 C",
+"PANTONE 161 C",
+"PANTONE 7519 C",
+"PANTONE Cool Gray 11 C",
+"PANTONE 405 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE 7505 C",
+"PANTONE 410 C",
+"PANTONE 7521 C",
+"PANTONE 466 C"
 ]
 },
 {
@@ -128,25 +336,87 @@
 "alt": "A small red and cream ferry boat crossing choppy water below a green island hillside",
 "palette": [
 [
-"#393f20",
-14
-],
-[
-"#1d4248",
-9
-],
-[
-"#536669",
-33
-],
-[
-"#c8625a",
+"#3f2021",
 1
 ],
 [
-"#b7b2b9",
-44
+"#332f21",
+5
+],
+[
+"#3d441e",
+7
+],
+[
+"#0d5257",
+8
+],
+[
+"#555025",
+2
+],
+[
+"#3e5d58",
+14
+],
+[
+"#635939",
+2
+],
+[
+"#625d20",
+1
+],
+[
+"#5b6770",
+7
+],
+[
+"#7d622e",
+1
+],
+[
+"#717c7d",
+12
+],
+[
+"#ad7c59",
+1
+],
+[
+"#c58b68",
+1
+],
+[
+"#b3b0c4",
+5
+],
+[
+"#c1b2b6",
+20
+],
+[
+"#d0c4c5",
+17
 ]
+],
+"pms": [
+"PANTONE 4975 C",
+"PANTONE Black 2 C",
+"PANTONE 5747 C",
+"PANTONE 7476 C",
+"PANTONE 5815 C",
+"PANTONE 5477 C",
+"PANTONE 7770 C",
+"PANTONE 581 C",
+"PANTONE 431 C",
+"PANTONE 7560 C",
+"PANTONE 444 C",
+"PANTONE 4645 C",
+"PANTONE 7515 C",
+"PANTONE 5295 C",
+"PANTONE 435 C",
+"PANTONE 434 C"
 ]
 },
 {
@@ -158,25 +428,87 @@
 "alt": "Sunbeams breaking through dark clouds over the ocean, reflected on wet sand",
 "palette": [
 [
-"#0d141f",
-53
+"#101820",
+28
 ],
 [
-"#282627",
-22
+"#041c2c",
+23
 ],
 [
-"#3f372c",
-11
+"#222223",
+23
 ],
 [
-"#6b5738",
-11
+"#473729",
+12
 ],
 [
-"#d4b76c",
+"#425563",
+2
+],
+[
+"#744f28",
 3
+],
+[
+"#7d622e",
+3
+],
+[
+"#816040",
+1
+],
+[
+"#736635",
+1
+],
+[
+"#8f6a2a",
+2
+],
+[
+"#7a7256",
+1
+],
+[
+"#9f7d23",
+1
+],
+[
+"#b9975b",
+1
+],
+[
+"#cab64b",
+1
+],
+[
+"#f2c75c",
+1
+],
+[
+"#f5e1a4",
+1
 ]
+],
+"pms": [
+"PANTONE Black 6 C",
+"PANTONE 296 C",
+"PANTONE Neutral Black C",
+"PANTONE 7533 C",
+"PANTONE 7545 C",
+"PANTONE 463 C",
+"PANTONE 7560 C",
+"PANTONE 7505 C",
+"PANTONE 7756 C",
+"PANTONE 7559 C",
+"PANTONE 7497 C",
+"PANTONE 7557 C",
+"PANTONE 465 C",
+"PANTONE 7751 C",
+"PANTONE 141 C",
+"PANTONE 7401 C"
 ]
 },
 {
@@ -188,25 +520,87 @@
 "alt": "A great egret in flight between tall pine trunks against a blue sky",
 "palette": [
 [
-"#131213",
-19
+"#222223",
+17
 ],
 [
-"#495660",
-9
+"#572932",
+1
 ],
 [
-"#667483",
+"#003e51",
+2
+],
+[
+"#3d441e",
+2
+],
+[
+"#653819",
+1
+],
+[
+"#594a25",
+1
+],
+[
+"#5e514d",
 4
 ],
 [
-"#758da4",
-37
+"#59621d",
+1
 ],
 [
-"#a7a9ae",
-31
+"#34657f",
+1
+],
+[
+"#326295",
+1
+],
+[
+"#63666a",
+3
+],
+[
+"#8c8279",
+2
+],
+[
+"#5f8fb4",
+27
+],
+[
+"#7a99ac",
+10
+],
+[
+"#98a4ae",
+19
+],
+[
+"#a7a8aa",
+12
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 504 C",
+"PANTONE 3035 C",
+"PANTONE 5747 C",
+"PANTONE 1545 C",
+"PANTONE 450 C",
+"PANTONE 411 C",
+"PANTONE 378 C",
+"PANTONE 7699 C",
+"PANTONE 653 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE Warm Gray 8 C",
+"PANTONE 7454 C",
+"PANTONE 5425 C",
+"PANTONE 7543 C",
+"PANTONE Cool Gray 6 C"
 ]
 },
 {
@@ -218,25 +612,72 @@
 "alt": "Black and white photo of a vintage neon motel sign with a marquee board in front of small cabins",
 "palette": [
 [
-"#020202",
+"#101820",
+14
+],
+[
+"#222223",
 34
 ],
 [
-"#292929",
+"#3d3935",
+7
+],
+[
+"#3f4444",
+3
+],
+[
+"#54585a",
 16
 ],
 [
-"#3f3f3f",
+"#63666a",
+5
+],
+[
+"#707372",
+6
+],
+[
+"#888b8d",
+1
+],
+[
+"#97999b",
+1
+],
+[
+"#a7a8aa",
+1
+],
+[
+"#bbbcbc",
+2
+],
+[
+"#d9d9d6",
 10
 ],
 [
-"#5c5c5c",
-26
-],
-[
-"#dcdcdc",
-14
+"#e5e1e6",
+1
 ]
+],
+"pms": [
+"PANTONE Black 6 C",
+"PANTONE Neutral Black C",
+"PANTONE Black 7 C",
+"PANTONE 446 C",
+"PANTONE 425 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE 424 C",
+"PANTONE Cool Gray 8 C",
+"PANTONE Cool Gray 7 C",
+"PANTONE Cool Gray 6 C",
+"PANTONE Cool Gray 4 C",
+"PANTONE Cool Gray 1 C",
+"PANTONE 663 C"
 ]
 },
 {
@@ -248,25 +689,87 @@
 "alt": "A fluffy black and white chick standing in bright sunlight on a gray surface",
 "palette": [
 [
-"#4d4540",
-25
+"#3d3935",
+22
 ],
 [
-"#a15632",
+"#893b67",
 1
 ],
 [
-"#727278",
-55
-],
-[
-"#ef9e1e",
+"#9d432c",
 1
 ],
 [
-"#f7f6f5",
-19
+"#696158",
+8
+],
+[
+"#9e6a38",
+1
+],
+[
+"#75787b",
+23
+],
+[
+"#d86018",
+1
+],
+[
+"#7c878e",
+26
+],
+[
+"#b07c83",
+1
+],
+[
+"#b9975b",
+1
+],
+[
+"#c996b6",
+1
+],
+[
+"#e7b78a",
+1
+],
+[
+"#ffb500",
+1
+],
+[
+"#91d6ac",
+1
+],
+[
+"#d9d9d6",
+18
+],
+[
+"#f1e6b2",
+1
 ]
+],
+"pms": [
+"PANTONE Black 7 C",
+"PANTONE 689 C",
+"PANTONE 7593 C",
+"PANTONE 405 C",
+"PANTONE 7574 C",
+"PANTONE Cool Gray 9 C",
+"PANTONE 1595 C",
+"PANTONE 430 C",
+"PANTONE 5005 C",
+"PANTONE 465 C",
+"PANTONE 680 C",
+"PANTONE 720 C",
+"PANTONE 7549 C",
+"PANTONE 345 C",
+"PANTONE Cool Gray 1 C",
+"PANTONE 7499 C"
 ]
 },
 {
@@ -278,25 +781,87 @@
 "alt": "A white mooring ball marked Private floating in clear turquoise water",
 "palette": [
 [
-"#377476",
-15
-],
-[
-"#c53a52",
+"#8a1538",
 1
 ],
 [
-"#6b8594",
-60
+"#285c4d",
+2
 ],
 [
-"#76afb1",
-24
+"#006272",
+2
 ],
 [
-"#f3899a",
+"#006f62",
 1
+],
+[
+"#007d8a",
+3
+],
+[
+"#00857d",
+2
+],
+[
+"#5b7f95",
+11
+],
+[
+"#4f868e",
+32
+],
+[
+"#768692",
+13
+],
+[
+"#279989",
+6
+],
+[
+"#6399ae",
+11
+],
+[
+"#00a3ad",
+6
+],
+[
+"#fb637e",
+1
+],
+[
+"#5cb8b2",
+8
+],
+[
+"#ffb1bb",
+1
+],
+[
+"#e5e1e6",
+3
 ]
+],
+"pms": [
+"PANTONE 1955 C",
+"PANTONE 626 C",
+"PANTONE 3155 C",
+"PANTONE 562 C",
+"PANTONE 7713 C",
+"PANTONE 7717 C",
+"PANTONE 5415 C",
+"PANTONE 5483 C",
+"PANTONE 7544 C",
+"PANTONE 7473 C",
+"PANTONE 7696 C",
+"PANTONE 7467 C",
+"PANTONE 1777 C",
+"PANTONE 7472 C",
+"PANTONE 176 C",
+"PANTONE 663 C"
 ]
 },
 {
@@ -308,25 +873,87 @@
 "alt": "Dark storm clouds and a glowing sunset over a quiet marsh with a small dock",
 "palette": [
 [
-"#070805",
-44
+"#222223",
+40
 ],
 [
-"#464c59",
-24
+"#1d252d",
+4
 ],
 [
-"#7a7676",
+"#253746",
+5
+],
+[
+"#4b4f54",
 14
 ],
 [
-"#b4b5ba",
-13
+"#63666a",
+10
 ],
 [
-"#fef8d0",
-6
+"#796e65",
+2
+],
+[
+"#75787b",
+2
+],
+[
+"#888b8d",
+3
+],
+[
+"#968c83",
+2
+],
+[
+"#a7a8aa",
+4
+],
+[
+"#b6ada5",
+2
+],
+[
+"#d9b48f",
+1
+],
+[
+"#bbbcbc",
+3
+],
+[
+"#d7d2cb",
+5
+],
+[
+"#efd19f",
+1
+],
+[
+"#f1e6b2",
+1
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 433 C",
+"PANTONE 7546 C",
+"PANTONE 7540 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE Warm Gray 10 C",
+"PANTONE Cool Gray 9 C",
+"PANTONE Cool Gray 8 C",
+"PANTONE Warm Gray 7 C",
+"PANTONE Cool Gray 6 C",
+"PANTONE Warm Gray 4 C",
+"PANTONE 727 C",
+"PANTONE Cool Gray 4 C",
+"PANTONE Warm Gray 1 C",
+"PANTONE 155 C",
+"PANTONE 7499 C"
 ]
 },
 {
@@ -338,25 +965,87 @@
 "alt": "Golden starbursts of sunlight sparkling on dark rippling water",
 "palette": [
 [
-"#0a090b",
-45
+"#101820",
+35
 ],
 [
-"#332927",
-30
+"#222223",
+15
 ],
 [
-"#4d4743",
-16
+"#31261d",
+17
 ],
 [
-"#c19e52",
-6
+"#4f2c1d",
+4
 ],
 [
-"#e7b83c",
-2
+"#3f4444",
+14
+],
+[
+"#603d20",
+1
+],
+[
+"#7d622e",
+1
+],
+[
+"#816040",
+4
+],
+[
+"#996017",
+1
+],
+[
+"#967126",
+1
+],
+[
+"#998542",
+1
+],
+[
+"#cc8a00",
+1
+],
+[
+"#b9975b",
+1
+],
+[
+"#daaa00",
+1
+],
+[
+"#fbdb65",
+1
+],
+[
+"#f1e6b2",
+1
 ]
+],
+"pms": [
+"PANTONE Black 6 C",
+"PANTONE Neutral Black C",
+"PANTONE Black 4 C",
+"PANTONE 4625 C",
+"PANTONE 446 C",
+"PANTONE 161 C",
+"PANTONE 7560 C",
+"PANTONE 7505 C",
+"PANTONE 1395 C",
+"PANTONE 7558 C",
+"PANTONE 4505 C",
+"PANTONE 131 C",
+"PANTONE 465 C",
+"PANTONE 110 C",
+"PANTONE 120 C",
+"PANTONE 7499 C"
 ]
 },
 {
@@ -368,25 +1057,47 @@
 "alt": "Black and white photo of a man in a sun hat walking away along a wet, reflective beach",
 "palette": [
 [
-"#151515",
+"#222223",
 2
 ],
 [
-"#4c4c4c",
-5
+"#3d3935",
+1
 ],
 [
-"#737373",
-13
+"#3f4444",
+1
 ],
 [
-"#858585",
-45
+"#54585a",
+3
 ],
 [
-"#9c9c9c",
+"#63666a",
+1
+],
+[
+"#75787b",
+21
+],
+[
+"#888b8d",
+36
+],
+[
+"#97999b",
 35
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE Black 7 C",
+"PANTONE 446 C",
+"PANTONE 425 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE Cool Gray 9 C",
+"PANTONE Cool Gray 8 C",
+"PANTONE Cool Gray 7 C"
 ]
 },
 {
@@ -398,25 +1109,87 @@
 "alt": "Sunlight streaming through storm clouds over the sea and distant islands",
 "palette": [
 [
-"#090b07",
-9
+"#212322",
+10
 ],
 [
-"#222f3e",
-22
+"#1d252d",
+5
 ],
 [
-"#3b4145",
-43
+"#253746",
+17
 ],
 [
-"#6d6b60",
-18
+"#333f48",
+20
 ],
 [
-"#cfcbb9",
-8
+"#3f4444",
+14
+],
+[
+"#4b4f54",
+7
+],
+[
+"#65665c",
+4
+],
+[
+"#63666a",
+3
+],
+[
+"#776e64",
+4
+],
+[
+"#7a7256",
+3
+],
+[
+"#919388",
+3
+],
+[
+"#9b945f",
+3
+],
+[
+"#a69f88",
+3
+],
+[
+"#b0aa7e",
+1
+],
+[
+"#c5b783",
+1
+],
+[
+"#d6d2c4",
+2
 ]
+],
+"pms": [
+"PANTONE 419 C",
+"PANTONE 433 C",
+"PANTONE 7546 C",
+"PANTONE 432 C",
+"PANTONE 446 C",
+"PANTONE 7540 C",
+"PANTONE 417 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE 404 C",
+"PANTONE 7497 C",
+"PANTONE 415 C",
+"PANTONE 451 C",
+"PANTONE 7536 C",
+"PANTONE 452 C",
+"PANTONE 4525 C",
+"PANTONE 7527 C"
 ]
 },
 {
@@ -428,25 +1201,87 @@
 "alt": "A black and white pigeon with wings spread in flight over a beach under a deep blue sky",
 "palette": [
 [
-"#181618",
-9
+"#222223",
+7
 ],
 [
-"#5a563e",
-13
+"#1f2a44",
+1
 ],
 [
-"#4a669e",
-46
+"#3d3935",
+3
 ],
 [
-"#898989",
-28
+"#555025",
+2
 ],
 [
-"#c4c5c4",
+"#535435",
+1
+],
+[
+"#53565a",
 4
+],
+[
+"#385e9d",
+11
+],
+[
+"#65665c",
+4
+],
+[
+"#426da9",
+27
+],
+[
+"#7a7256",
+5
+],
+[
+"#407ec9",
+2
+],
+[
+"#5e8ab4",
+8
+],
+[
+"#888b8d",
+14
+],
+[
+"#9d968d",
+6
+],
+[
+"#a7a8aa",
+3
+],
+[
+"#c8c9c7",
+2
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 533 C",
+"PANTONE Black 7 C",
+"PANTONE 5815 C",
+"PANTONE 7764 C",
+"PANTONE Cool Gray 11 C",
+"PANTONE 7684 C",
+"PANTONE 417 C",
+"PANTONE 7683 C",
+"PANTONE 7497 C",
+"PANTONE 660 C",
+"PANTONE 646 C",
+"PANTONE Cool Gray 8 C",
+"PANTONE 402 C",
+"PANTONE Cool Gray 6 C",
+"PANTONE Cool Gray 3 C"
 ]
 },
 {
@@ -458,25 +1293,87 @@
 "alt": "A navy blue boat named Lady Venture docked in a harbor below green hills dotted with houses",
 "palette": [
 [
-"#2e4054",
-18
+"#253746",
+10
 ],
 [
-"#708197",
-32
+"#4e5b31",
+3
 ],
 [
-"#8b8341",
-15
-],
-[
-"#e2533f",
+"#744f28",
 1
 ],
 [
-"#a8c1ed",
-34
+"#635939",
+7
+],
+[
+"#9d432c",
+1
+],
+[
+"#326295",
+10
+],
+[
+"#5b6770",
+9
+],
+[
+"#89813d",
+6
+],
+[
+"#768692",
+13
+],
+[
+"#6787b7",
+3
+],
+[
+"#c66e4e",
+1
+],
+[
+"#f9423a",
+1
+],
+[
+"#b9975b",
+3
+],
+[
+"#a7c6ed",
+25
+],
+[
+"#f2c75c",
+1
+],
+[
+"#d8d7df",
+11
 ]
+],
+"pms": [
+"PANTONE 7546 C",
+"PANTONE 574 C",
+"PANTONE 463 C",
+"PANTONE 7770 C",
+"PANTONE 7593 C",
+"PANTONE 653 C",
+"PANTONE 431 C",
+"PANTONE 5825 C",
+"PANTONE 7544 C",
+"PANTONE 7682 C",
+"PANTONE 7618 C",
+"PANTONE Warm Red C",
+"PANTONE 465 C",
+"PANTONE 2717 C",
+"PANTONE 141 C",
+"PANTONE 5315 C"
 ]
 },
 {
@@ -488,25 +1385,87 @@
 "alt": "A red channel marker buoy numbered 2 in deep blue water with green islands behind",
 "palette": [
 [
-"#244c68",
-17
+"#00263e",
+5
 ],
 [
-"#39698a",
-21
+"#003b5c",
+6
 ],
 [
-"#b85755",
+"#6d3332",
 1
 ],
 [
-"#a3c8de",
-51
+"#00587c",
+6
 ],
 [
-"#d9e4e6",
-11
+"#9a3324",
+1
+],
+[
+"#44693d",
+1
+],
+[
+"#006a8e",
+4
+],
+[
+"#41748d",
+7
+],
+[
+"#737b4c",
+1
+],
+[
+"#4e87a0",
+8
+],
+[
+"#c26e60",
+1
+],
+[
+"#6399ae",
+7
+],
+[
+"#ff585d",
+1
+],
+[
+"#62b5e5",
+10
+],
+[
+"#8dc8e8",
+18
+],
+[
+"#a3c7d2",
+26
 ]
+],
+"pms": [
+"PANTONE 2965 C",
+"PANTONE 302 C",
+"PANTONE 7629 C",
+"PANTONE 308 C",
+"PANTONE 484 C",
+"PANTONE 7743 C",
+"PANTONE 7706 C",
+"PANTONE 7698 C",
+"PANTONE 5763 C",
+"PANTONE 7697 C",
+"PANTONE 7607 C",
+"PANTONE 7696 C",
+"PANTONE 178 C",
+"PANTONE 2915 C",
+"PANTONE 2905 C",
+"PANTONE 551 C"
 ]
 },
 {
@@ -518,25 +1477,87 @@
 "alt": "Deviled eggs topped with bacon and scallion on a white plate in warm evening sun",
 "palette": [
 [
-"#20221b",
-26
+"#212721",
+12
 ],
 [
-"#925828",
+"#4f2c1d",
+2
+],
+[
+"#3e4827",
+5
+],
+[
+"#774212",
+2
+],
+[
+"#505759",
+13
+],
+[
+"#816040",
+10
+],
+[
+"#b94700",
+1
+],
+[
+"#6d712e",
+1
+],
+[
+"#9e6a38",
 6
 ],
 [
-"#866647",
-36
+"#5e8ab4",
+4
 ],
 [
-"#d7cbab",
-31
+"#b58150",
+7
 ],
 [
-"#d2d561",
+"#978c87",
+12
+],
+[
+"#cda077",
+4
+],
+[
+"#ddcba4",
+16
+],
+[
+"#c5cfda",
+5
+],
+[
+"#d2d755",
 2
 ]
+],
+"pms": [
+"PANTONE Black 3 C",
+"PANTONE 4625 C",
+"PANTONE 5743 C",
+"PANTONE 731 C",
+"PANTONE 445 C",
+"PANTONE 7505 C",
+"PANTONE 1525 C",
+"PANTONE 5757 C",
+"PANTONE 7574 C",
+"PANTONE 646 C",
+"PANTONE 729 C",
+"PANTONE 408 C",
+"PANTONE 728 C",
+"PANTONE 468 C",
+"PANTONE 538 C",
+"PANTONE 584 C"
 ]
 },
 {
@@ -548,25 +1569,87 @@
 "alt": "Sun glowing behind broken clouds over a dark ocean at dusk",
 "palette": [
 [
-"#0c0b0f",
-25
+"#101820",
+23
 ],
 [
-"#232126",
+"#222223",
 17
 ],
 [
-"#413834",
-28
+"#382e2c",
+8
 ],
 [
-"#3d414a",
-25
+"#333f48",
+10
 ],
 [
-"#f2cc82",
-5
+"#5c3d31",
+6
+],
+[
+"#4b4f54",
+17
+],
+[
+"#5e514d",
+4
+],
+[
+"#7b4d35",
+4
+],
+[
+"#946037",
+4
+],
+[
+"#9e6a38",
+3
+],
+[
+"#ad7c59",
+1
+],
+[
+"#c6893f",
+1
+],
+[
+"#d6a461",
+1
+],
+[
+"#ffc56e",
+1
+],
+[
+"#f8e08e",
+1
+],
+[
+"#f1e6b2",
+1
 ]
+],
+"pms": [
+"PANTONE Black 6 C",
+"PANTONE Neutral Black C",
+"PANTONE 440 C",
+"PANTONE 432 C",
+"PANTONE 7596 C",
+"PANTONE 7540 C",
+"PANTONE 411 C",
+"PANTONE 7588 C",
+"PANTONE 4635 C",
+"PANTONE 7574 C",
+"PANTONE 4645 C",
+"PANTONE 7510 C",
+"PANTONE 7509 C",
+"PANTONE 1355 C",
+"PANTONE 1205 C",
+"PANTONE 7499 C"
 ]
 },
 {
@@ -581,25 +1664,57 @@
 "faa": "https://fineartamerica.com/featured/two-pelicans-soaring-kaden-jackson.html",
 "palette": [
 [
-"#110f0f",
+"#222223",
 2
 ],
 [
-"#2657a3",
-33
+"#2c5697",
+26
 ],
 [
-"#5782c1",
-17
+"#426da9",
+12
 ],
 [
-"#6b8cb8",
-17
+"#886b25",
+1
 ],
 [
-"#8191ab",
-31
+"#407ec9",
+9
+],
+[
+"#768692",
+5
+],
+[
+"#6787b7",
+20
+],
+[
+"#998542",
+1
+],
+[
+"#7d9bc1",
+13
+],
+[
+"#8e9fbc",
+14
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 7685 C",
+"PANTONE 7683 C",
+"PANTONE 1265 C",
+"PANTONE 660 C",
+"PANTONE 7544 C",
+"PANTONE 7682 C",
+"PANTONE 4505 C",
+"PANTONE 652 C",
+"PANTONE 535 C"
 ]
 },
 {
@@ -614,25 +1729,42 @@
 "faa": "https://fineartamerica.com/featured/sanderling-bathing-in-the-tide-kaden-jackson.html",
 "palette": [
 [
-"#1c1c21",
+"#696158",
 1
 ],
 [
-"#605950",
-2
+"#5b6770",
+61
 ],
 [
-"#61707a",
-80
+"#63666a",
+6
 ],
 [
-"#747169",
-3
+"#75787b",
+8
 ],
 [
-"#7d8690",
+"#717c7d",
+8
+],
+[
+"#7c878e",
 14
+],
+[
+"#97999b",
+1
 ]
+],
+"pms": [
+"PANTONE 405 C",
+"PANTONE 431 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE Cool Gray 9 C",
+"PANTONE 444 C",
+"PANTONE 430 C",
+"PANTONE Cool Gray 7 C"
 ]
 },
 {
@@ -647,25 +1779,87 @@
 "faa": "https://fineartamerica.com/featured/vibrant-rooster-in-natural-setting-kaden-jackson.html",
 "palette": [
 [
-"#13120b",
-34
+"#212322",
+21
 ],
 [
-"#644c36",
-37
+"#332f21",
+12
 ],
 [
-"#904b15",
-9
-],
-[
-"#b6313e",
+"#653024",
 4
 ],
 [
-"#896f59",
-15
+"#3d441e",
+4
+],
+[
+"#603d20",
+7
+],
+[
+"#524727",
+3
+],
+[
+"#73381d",
+3
+],
+[
+"#5c462b",
+16
+],
+[
+"#8a2a2b",
+2
+],
+[
+"#715c2a",
+3
+],
+[
+"#816040",
+12
+],
+[
+"#a1561c",
+2
+],
+[
+"#737b4c",
+2
+],
+[
+"#cd545b",
+2
+],
+[
+"#b58150",
+3
+],
+[
+"#c6aa76",
+4
 ]
+],
+"pms": [
+"PANTONE 419 C",
+"PANTONE Black 2 C",
+"PANTONE 483 C",
+"PANTONE 5747 C",
+"PANTONE 161 C",
+"PANTONE 449 C",
+"PANTONE 168 C",
+"PANTONE 462 C",
+"PANTONE 7623 C",
+"PANTONE 147 C",
+"PANTONE 7505 C",
+"PANTONE 160 C",
+"PANTONE 5763 C",
+"PANTONE 7418 C",
+"PANTONE 729 C",
+"PANTONE 466 C"
 ]
 },
 {
@@ -680,25 +1874,87 @@
 "faa": "https://fineartamerica.com/featured/iguana-by-the-rocky-shoreline-kaden-jackson.html",
 "palette": [
 [
-"#2b2b2a",
-17
+"#3d3935",
+13
 ],
 [
-"#796853",
-29
-],
-[
-"#bc8b51",
+"#4e4934",
 8
 ],
 [
-"#80a7ab",
-42
+"#744f28",
+3
 ],
 [
-"#f1e1c9",
-5
+"#6e6259",
+9
+],
+[
+"#7d622e",
+2
+],
+[
+"#946037",
+1
+],
+[
+"#487a7b",
+19
+],
+[
+"#94795d",
+8
+],
+[
+"#998542",
+1
+],
+[
+"#6399ae",
+13
+],
+[
+"#c6893f",
+1
+],
+[
+"#bd9b60",
+3
+],
+[
+"#7fa9ae",
+12
+],
+[
+"#cda077",
+1
+],
+[
+"#d3bc8d",
+2
+],
+[
+"#e0c09f",
+4
 ]
+],
+"pms": [
+"PANTONE Black 7 C",
+"PANTONE 7771 C",
+"PANTONE 463 C",
+"PANTONE Warm Gray 11 C",
+"PANTONE 7560 C",
+"PANTONE 4635 C",
+"PANTONE 7475 C",
+"PANTONE 7504 C",
+"PANTONE 4505 C",
+"PANTONE 7696 C",
+"PANTONE 7510 C",
+"PANTONE 7562 C",
+"PANTONE 5493 C",
+"PANTONE 728 C",
+"PANTONE 467 C",
+"PANTONE 726 C"
 ]
 },
 {
@@ -713,25 +1969,87 @@
 "faa": "https://fineartamerica.com/featured/tabby-cat-in-sunlight-kaden-jackson.html",
 "palette": [
 [
-"#100d0b",
-40
+"#222223",
+56
 ],
 [
-"#333335",
-21
-],
-[
-"#433025",
+"#31261d",
 9
 ],
 [
-"#505152",
-16
+"#4f2c1d",
+2
 ],
 [
-"#d0d8db",
-13
+"#4b4f54",
+8
+],
+[
+"#7b4d35",
+1
+],
+[
+"#816040",
+1
+],
+[
+"#956c58",
+3
+],
+[
+"#717c7d",
+5
+],
+[
+"#89813d",
+1
+],
+[
+"#aa8066",
+1
+],
+[
+"#978c87",
+3
+],
+[
+"#a89968",
+1
+],
+[
+"#a3aa83",
+1
+],
+[
+"#cda788",
+2
+],
+[
+"#cfc493",
+1
+],
+[
+"#bec6c4",
+9
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE Black 4 C",
+"PANTONE 4625 C",
+"PANTONE 7540 C",
+"PANTONE 7588 C",
+"PANTONE 7505 C",
+"PANTONE 4715 C",
+"PANTONE 444 C",
+"PANTONE 5825 C",
+"PANTONE 479 C",
+"PANTONE 408 C",
+"PANTONE 7503 C",
+"PANTONE 5783 C",
+"PANTONE 4665 C",
+"PANTONE 4535 C",
+"PANTONE 441 C"
 ]
 },
 {
@@ -746,25 +2064,87 @@
 "faa": "https://fineartamerica.com/featured/sunset-over-tranquil-ocean-kaden-jackson.html",
 "palette": [
 [
-"#281d28",
-18
+"#221c35",
+7
 ],
 [
-"#6c5e56",
-33
+"#453536",
+8
 ],
 [
-"#af9274",
-23
+"#004f71",
+1
 ],
 [
-"#a39e94",
-21
+"#4b4f54",
+4
 ],
 [
-"#f2eae3",
+"#5e514d",
+14
+],
+[
+"#4f758b",
 5
+],
+[
+"#956c58",
+2
+],
+[
+"#83786f",
+15
+],
+[
+"#768692",
+6
+],
+[
+"#aa8066",
+5
+],
+[
+"#8e9089",
+7
+],
+[
+"#c09c83",
+7
+],
+[
+"#aca39a",
+12
+],
+[
+"#c6aa76",
+1
+],
+[
+"#d9b48f",
+6
+],
+[
+"#d9e1e2",
+2
 ]
+],
+"pms": [
+"PANTONE 276 C",
+"PANTONE 439 C",
+"PANTONE 3025 C",
+"PANTONE 7540 C",
+"PANTONE 411 C",
+"PANTONE 5405 C",
+"PANTONE 4715 C",
+"PANTONE Warm Gray 9 C",
+"PANTONE 7544 C",
+"PANTONE 479 C",
+"PANTONE 7539 C",
+"PANTONE 7521 C",
+"PANTONE Warm Gray 5 C",
+"PANTONE 466 C",
+"PANTONE 727 C",
+"PANTONE 7541 C"
 ]
 },
 {
@@ -779,25 +2159,87 @@
 "faa": "https://fineartamerica.com/featured/colorful-buildings-by-the-sea-kaden-jackson.html",
 "palette": [
 [
-"#40301f",
-23
+"#31261d",
+11
 ],
 [
-"#5f5c59",
-23
+"#4a412a",
+5
 ],
 [
-"#e21222",
+"#5c462b",
+8
+],
+[
+"#54585a",
+16
+],
+[
+"#816040",
+3
+],
+[
+"#da291c",
 1
 ],
 [
-"#ce7e52",
-7
+"#ab5c57",
+1
 ],
 [
-"#bcb0b0",
-47
+"#737b4c",
+1
+],
+[
+"#8c7732",
+1
+],
+[
+"#94795d",
+2
+],
+[
+"#c66e4e",
+2
+],
+[
+"#d38235",
+1
+],
+[
+"#bf9474",
+5
+],
+[
+"#c1b2b6",
+24
+],
+[
+"#c4bcb7",
+15
+],
+[
+"#e1b87f",
+6
 ]
+],
+"pms": [
+"PANTONE Black 4 C",
+"PANTONE 448 C",
+"PANTONE 462 C",
+"PANTONE 425 C",
+"PANTONE 7505 C",
+"PANTONE 485 C",
+"PANTONE 7523 C",
+"PANTONE 5763 C",
+"PANTONE 4495 C",
+"PANTONE 7504 C",
+"PANTONE 7618 C",
+"PANTONE 7412 C",
+"PANTONE 4655 C",
+"PANTONE 435 C",
+"PANTONE 406 C",
+"PANTONE 7508 C"
 ]
 },
 {
@@ -812,25 +2254,62 @@
 "faa": "https://fineartamerica.com/featured/bird-in-shimmering-water-kaden-jackson.html",
 "palette": [
 [
-"#4c5155",
-3
+"#3d3935",
+1
 ],
 [
-"#515f6b",
-12
+"#4b4f54",
+4
 ],
 [
-"#62737f",
-42
+"#696158",
+1
 ],
 [
-"#797972",
+"#5b6770",
+44
+],
+[
+"#7a7256",
+1
+],
+[
+"#707372",
+2
+],
+[
+"#717c7d",
 6
 ],
 [
-"#7f8b97",
-36
+"#7e7f74",
+2
+],
+[
+"#768692",
+35
+],
+[
+"#97999b",
+2
+],
+[
+"#98a4ae",
+4
 ]
+],
+"pms": [
+"PANTONE Black 7 C",
+"PANTONE 7540 C",
+"PANTONE 405 C",
+"PANTONE 431 C",
+"PANTONE 7497 C",
+"PANTONE 424 C",
+"PANTONE 444 C",
+"PANTONE 416 C",
+"PANTONE 7544 C",
+"PANTONE Cool Gray 7 C",
+"PANTONE 7543 C"
 ]
 },
 {
@@ -845,25 +2324,37 @@
 "faa": "https://fineartamerica.com/featured/egret-with-catch-in-black-and-white-kaden-jackson.html",
 "palette": [
 [
-"#333333",
+"#222223",
+2
+],
+[
+"#3d3935",
+4
+],
+[
+"#3f4444",
 6
 ],
 [
-"#4b4b4b",
-13
+"#54585a",
+38
 ],
 [
-"#565656",
-19
+"#63666a",
+47
 ],
 [
-"#626262",
-57
-],
-[
-"#d1d1d1",
+"#d9d9d6",
 4
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE Black 7 C",
+"PANTONE 446 C",
+"PANTONE 425 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE Cool Gray 1 C"
 ]
 },
 {
@@ -878,25 +2369,87 @@
 "faa": "https://fineartamerica.com/featured/seagull-strolling-on-sandy-beach-kaden-jackson.html",
 "palette": [
 [
-"#3e3d39",
+"#222223",
+2
+],
+[
+"#373a36",
+2
+],
+[
+"#4b4f54",
+1
+],
+[
+"#51534a",
+2
+],
+[
+"#696158",
+33
+],
+[
+"#63666a",
+1
+],
+[
+"#776e64",
 5
 ],
 [
-"#64615c",
-46
+"#75787b",
+10
 ],
 [
-"#8d8472",
-9
+"#83786f",
+2
 ],
 [
-"#9f9e9a",
-30
+"#8c857b",
+2
 ],
 [
-"#c4b8a2",
-9
+"#888b8d",
+4
+],
+[
+"#8e9089",
+4
+],
+[
+"#9e978e",
+3
+],
+[
+"#97999b",
+12
+],
+[
+"#afa9a0",
+11
+],
+[
+"#c5b9ac",
+6
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 447 C",
+"PANTONE 7540 C",
+"PANTONE 418 C",
+"PANTONE 405 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE 404 C",
+"PANTONE Cool Gray 9 C",
+"PANTONE Warm Gray 9 C",
+"PANTONE 403 C",
+"PANTONE Cool Gray 8 C",
+"PANTONE 7539 C",
+"PANTONE Black 0961 C",
+"PANTONE Cool Gray 7 C",
+"PANTONE 401 C",
+"PANTONE 7528 C"
 ]
 },
 {
@@ -911,25 +2464,52 @@
 "faa": "https://fineartamerica.com/featured/massive-cargo-ship-on-open-waters-kaden-jackson.html",
 "palette": [
 [
-"#202020",
-11
+"#222223",
+15
 ],
 [
-"#313131",
-8
+"#3d3935",
+6
 ],
 [
-"#424242",
-12
+"#3f4444",
+6
 ],
 [
-"#787878",
-66
+"#54585a",
+5
 ],
 [
-"#d0d0d0",
-3
+"#63666a",
+1
+],
+[
+"#75787b",
+56
+],
+[
+"#888b8d",
+7
+],
+[
+"#bbbcbc",
+1
+],
+[
+"#d9d9d6",
+2
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE Black 7 C",
+"PANTONE 446 C",
+"PANTONE 425 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE Cool Gray 9 C",
+"PANTONE Cool Gray 8 C",
+"PANTONE Cool Gray 4 C",
+"PANTONE Cool Gray 1 C"
 ]
 },
 {
@@ -944,25 +2524,37 @@
 "faa": "https://fineartamerica.com/featured/black-and-white-cat-profile-kaden-jackson.html",
 "palette": [
 [
-"#131313",
-22
+"#222223",
+32
 ],
 [
-"#242424",
-8
+"#3d3935",
+10
 ],
 [
-"#3a3a3a",
-17
+"#3f4444",
+11
 ],
 [
-"#4b4b4b",
-50
+"#4b4f54",
+43
 ],
 [
-"#9c9c9c",
+"#63666a",
+2
+],
+[
+"#707372",
 2
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE Black 7 C",
+"PANTONE 446 C",
+"PANTONE 7540 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE 424 C"
 ]
 },
 {
@@ -977,25 +2569,87 @@
 "faa": "https://fineartamerica.com/featured/duck-standing-in-clear-water-kaden-jackson.html",
 "palette": [
 [
-"#1c1312",
-26
+"#222223",
+6
 ],
 [
-"#47441f",
-33
+"#332f21",
+11
 ],
 [
-"#2761a8",
+"#3e2b2e",
+15
+],
+[
+"#403a60",
+1
+],
+[
+"#3d441e",
+10
+],
+[
+"#555025",
+15
+],
+[
+"#1d4f91",
+1
+],
+[
+"#4e5b31",
 3
 ],
 [
-"#666340",
-34
+"#635939",
+12
 ],
 [
-"#747124",
+"#7b6469",
+8
+],
+[
+"#426da9",
+1
+],
+[
+"#747136",
 5
+],
+[
+"#737b4c",
+5
+],
+[
+"#5b7f95",
+1
+],
+[
+"#6787b7",
+1
+],
+[
+"#d0c4c5",
+8
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE Black 2 C",
+"PANTONE Black 5 C",
+"PANTONE 5265 C",
+"PANTONE 5747 C",
+"PANTONE 5815 C",
+"PANTONE 7686 C",
+"PANTONE 574 C",
+"PANTONE 7770 C",
+"PANTONE 437 C",
+"PANTONE 7683 C",
+"PANTONE 7761 C",
+"PANTONE 5763 C",
+"PANTONE 5415 C",
+"PANTONE 7682 C",
+"PANTONE 434 C"
 ]
 },
 {
@@ -1010,25 +2664,62 @@
 "faa": "https://fineartamerica.com/featured/seaside-pool-and-distant-islands-kaden-jackson.html",
 "palette": [
 [
-"#313131",
-7
+"#222223",
+5
 ],
 [
-"#494949",
-12
+"#3d3935",
+3
 ],
 [
-"#a3a3a3",
-63
-],
-[
-"#b7b7b7",
-11
-],
-[
-"#cecece",
+"#3f4444",
 6
+],
+[
+"#53565a",
+4
+],
+[
+"#63666a",
+1
+],
+[
+"#75787b",
+3
+],
+[
+"#888b8d",
+16
+],
+[
+"#97999b",
+17
+],
+[
+"#a7a8aa",
+33
+],
+[
+"#bbbcbc",
+8
+],
+[
+"#d0d0ce",
+4
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE Black 7 C",
+"PANTONE 446 C",
+"PANTONE Cool Gray 11 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE Cool Gray 9 C",
+"PANTONE Cool Gray 8 C",
+"PANTONE Cool Gray 7 C",
+"PANTONE Cool Gray 6 C",
+"PANTONE Cool Gray 4 C",
+"PANTONE Cool Gray 2 C"
 ]
 },
 {
@@ -1043,25 +2734,67 @@
 "faa": "https://fineartamerica.com/featured/monochrome-field-with-wildflowers-kaden-jackson.html",
 "palette": [
 [
-"#292929",
-14
-],
-[
-"#5f5f5f",
+"#25282a",
 10
 ],
 [
-"#787878",
-16
+"#3d3935",
+3
 ],
 [
-"#999999",
-37
+"#3f4444",
+3
 ],
 [
-"#e6e6e6",
-23
+"#54585a",
+6
+],
+[
+"#63666a",
+3
+],
+[
+"#707372",
+10
+],
+[
+"#888b8d",
+12
+],
+[
+"#97999b",
+14
+],
+[
+"#a7a8aa",
+15
+],
+[
+"#bbbcbc",
+2
+],
+[
+"#d9d9d6",
+17
+],
+[
+"#e5e1e6",
+6
 ]
+],
+"pms": [
+"PANTONE 426 C",
+"PANTONE Black 7 C",
+"PANTONE 446 C",
+"PANTONE 425 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE 424 C",
+"PANTONE Cool Gray 8 C",
+"PANTONE Cool Gray 7 C",
+"PANTONE Cool Gray 6 C",
+"PANTONE Cool Gray 4 C",
+"PANTONE Cool Gray 1 C",
+"PANTONE 663 C"
 ]
 },
 {
@@ -1076,25 +2809,87 @@
 "faa": "https://fineartamerica.com/featured/vibrant-red-seed-pods-kaden-jackson.html",
 "palette": [
 [
-"#211a17",
-24
+"#382f2d",
+13
 ],
 [
-"#910e10",
-4
-],
-[
-"#c42d09",
+"#5d2a2c",
 3
 ],
 [
-"#7c8494",
-15
+"#3d441e",
+7
 ],
 [
-"#bcc6d1",
-53
+"#862633",
+3
+],
+[
+"#9a3324",
+1
+],
+[
+"#546223",
+1
+],
+[
+"#63666a",
+5
+],
+[
+"#c63527",
+1
+],
+[
+"#5e7461",
+1
+],
+[
+"#9c6169",
+2
+],
+[
+"#e35205",
+1
+],
+[
+"#768692",
+7
+],
+[
+"#d38235",
+1
+],
+[
+"#c58b68",
+1
+],
+[
+"#bbc7d6",
+38
+],
+[
+"#d8d7df",
+16
 ]
+],
+"pms": [
+"PANTONE 412 C",
+"PANTONE 490 C",
+"PANTONE 5747 C",
+"PANTONE 202 C",
+"PANTONE 484 C",
+"PANTONE 371 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE 7626 C",
+"PANTONE 5615 C",
+"PANTONE 4995 C",
+"PANTONE 166 C",
+"PANTONE 7544 C",
+"PANTONE 7412 C",
+"PANTONE 7515 C",
+"PANTONE 537 C",
+"PANTONE 5315 C"
 ]
 },
 {
@@ -1109,25 +2904,87 @@
 "faa": "https://fineartamerica.com/featured/sunset-over-ocean-waves-kaden-jackson.html",
 "palette": [
 [
-"#242829",
-46
+"#25282a",
+38
 ],
 [
-"#776b5b",
-18
+"#373a36",
+4
 ],
 [
-"#95a2ab",
-27
+"#333f48",
+5
 ],
 [
-"#e7b876",
+"#505759",
+5
+],
+[
+"#776e64",
+8
+],
+[
+"#94795d",
+4
+],
+[
+"#768692",
+6
+],
+[
+"#b9975b",
+2
+],
+[
+"#98a4ae",
+16
+],
+[
+"#cda077",
+1
+],
+[
+"#c6aa76",
+1
+],
+[
+"#b7b09c",
 3
 ],
 [
-"#f9e4b9",
-5
+"#e1b87f",
+1
+],
+[
+"#bec6c4",
+6
+],
+[
+"#efd19f",
+1
+],
+[
+"#f5e1a4",
+2
 ]
+],
+"pms": [
+"PANTONE 426 C",
+"PANTONE 447 C",
+"PANTONE 432 C",
+"PANTONE 445 C",
+"PANTONE 404 C",
+"PANTONE 7504 C",
+"PANTONE 7544 C",
+"PANTONE 465 C",
+"PANTONE 7543 C",
+"PANTONE 728 C",
+"PANTONE 466 C",
+"PANTONE 7535 C",
+"PANTONE 7508 C",
+"PANTONE 441 C",
+"PANTONE 155 C",
+"PANTONE 7401 C"
 ]
 },
 {
@@ -1142,25 +2999,57 @@
 "faa": "https://fineartamerica.com/featured/coastal-beach-house-amidst-sand-dunes-kaden-jackson.html",
 "palette": [
 [
-"#171717",
+"#222223",
 13
 ],
 [
-"#535353",
-15
+"#3d3935",
+3
 ],
 [
-"#656565",
-16
+"#3f4444",
+3
 ],
 [
-"#9f9f9f",
-48
+"#54585a",
+13
 ],
 [
-"#b7b7b7",
+"#63666a",
+7
+],
+[
+"#75787b",
+5
+],
+[
+"#888b8d",
 8
+],
+[
+"#97999b",
+29
+],
+[
+"#a7a8aa",
+14
+],
+[
+"#bbbcbc",
+5
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE Black 7 C",
+"PANTONE 446 C",
+"PANTONE 425 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE Cool Gray 9 C",
+"PANTONE Cool Gray 8 C",
+"PANTONE Cool Gray 7 C",
+"PANTONE Cool Gray 6 C",
+"PANTONE Cool Gray 4 C"
 ]
 },
 {
@@ -1175,25 +3064,87 @@
 "faa": "https://fineartamerica.com/featured/dewy-orange-flower-against-gray-sky-kaden-jackson.html",
 "palette": [
 [
-"#8a1309",
-18
+"#3f2021",
+9
 ],
 [
-"#bf3a09",
-12
+"#5d2a2c",
+4
 ],
 [
-"#757e89",
-22
+"#8a2a2b",
+4
 ],
 [
-"#999fab",
-11
+"#4b4f54",
+3
 ],
 [
-"#e6e7ec",
-38
+"#9a3324",
+5
+],
+[
+"#874b52",
+1
+],
+[
+"#b33d26",
+3
+],
+[
+"#b94700",
+3
+],
+[
+"#cf4520",
+3
+],
+[
+"#d45d00",
+2
+],
+[
+"#7c878e",
+14
+],
+[
+"#d57800",
+2
+],
+[
+"#98a4ae",
+7
+],
+[
+"#d6a461",
+1
+],
+[
+"#cda788",
+1
+],
+[
+"#e5e1e6",
+39
 ]
+],
+"pms": [
+"PANTONE 4975 C",
+"PANTONE 490 C",
+"PANTONE 7623 C",
+"PANTONE 7540 C",
+"PANTONE 484 C",
+"PANTONE 4985 C",
+"PANTONE 7599 C",
+"PANTONE 1525 C",
+"PANTONE 173 C",
+"PANTONE 717 C",
+"PANTONE 430 C",
+"PANTONE 1385 C",
+"PANTONE 7543 C",
+"PANTONE 7509 C",
+"PANTONE 4665 C",
+"PANTONE 663 C"
 ]
 },
 {
@@ -1208,25 +3159,87 @@
 "faa": "https://fineartamerica.com/featured/tall-cacti-under-a-clear-sky-kaden-jackson.html",
 "palette": [
 [
-"#2c2a1b",
-32
+"#31261d",
+8
 ],
 [
-"#5e4f37",
-12
+"#332f21",
+22
 ],
 [
-"#7988a7",
-40
+"#4b3d2a",
+7
 ],
 [
-"#9aa1b3",
-9
+"#5c462b",
+1
 ],
 [
-"#bcbbbf",
-6
+"#594a25",
+2
+],
+[
+"#555025",
+1
+],
+[
+"#53565a",
+2
+],
+[
+"#716135",
+3
+],
+[
+"#7a7256",
+1
+],
+[
+"#75787b",
+1
+],
+[
+"#6e7ca0",
+31
+],
+[
+"#978c87",
+2
+],
+[
+"#a89968",
+1
+],
+[
+"#8e9fbc",
+13
+],
+[
+"#b3b0c4",
+4
+],
+[
+"#bbbcbc",
+5
 ]
+],
+"pms": [
+"PANTONE Black 4 C",
+"PANTONE Black 2 C",
+"PANTONE 7554 C",
+"PANTONE 462 C",
+"PANTONE 450 C",
+"PANTONE 5815 C",
+"PANTONE Cool Gray 11 C",
+"PANTONE 7769 C",
+"PANTONE 7497 C",
+"PANTONE Cool Gray 9 C",
+"PANTONE 7667 C",
+"PANTONE 408 C",
+"PANTONE 7503 C",
+"PANTONE 535 C",
+"PANTONE 5295 C",
+"PANTONE Cool Gray 4 C"
 ]
 },
 {
@@ -1241,25 +3254,62 @@
 "faa": "https://fineartamerica.com/featured/wild-donkeys-on-a-mountain-trail-kaden-jackson.html",
 "palette": [
 [
-"#0f0f0f",
-21
+"#222223",
+32
 ],
 [
-"#333333",
-27
-],
-[
-"#5e5e5e",
-25
-],
-[
-"#707070",
-18
-],
-[
-"#bbbbbb",
+"#3d3935",
 8
+],
+[
+"#3f4444",
+11
+],
+[
+"#54585a",
+17
+],
+[
+"#63666a",
+9
+],
+[
+"#75787b",
+9
+],
+[
+"#888b8d",
+3
+],
+[
+"#97999b",
+4
+],
+[
+"#a7a8aa",
+2
+],
+[
+"#bbbcbc",
+3
+],
+[
+"#d0d0ce",
+2
 ]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE Black 7 C",
+"PANTONE 446 C",
+"PANTONE 425 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE Cool Gray 9 C",
+"PANTONE Cool Gray 8 C",
+"PANTONE Cool Gray 7 C",
+"PANTONE Cool Gray 6 C",
+"PANTONE Cool Gray 4 C",
+"PANTONE Cool Gray 2 C"
 ]
 }
 ]

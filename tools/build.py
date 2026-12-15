@@ -160,7 +160,7 @@ for i, r in enumerate(order):
     expl = ''
     if notes:
         expl = '<section class="pd-why rv"><p class="eyebrow">The settings, in plain English</p><ul>' + ''.join(f'<li>{e(t)}</li>' for t in notes) + '</ul></section>'
-    pal = ''.join(f'<button class="chipc" data-hex="{c}" aria-label="Copy color {c}"><i style="background:{c}"></i><span>{c.upper()}</span></button>' for c, _ in r['palette'])
+    pal = ''.join(f'<button class="chipc" data-hex="{e(nm)}" aria-label="Copy {e(nm)}, {c.upper()}"><i style="background:{c}"></i><span>{e(nm[8:])}<small>{c.upper()}</small></span></button>' for (c, _), nm in zip(r['palette'], r['pms']))
     related = [q for q in order if q is not r and q['collection'] == r['collection']][:4]
     rel = ''.join(f'<li><a href="{q["url"]}">{swatches(q["palette"])}<b>{e(q["title"])}</b></a></li>' for q in related)
     buy = ''
@@ -188,7 +188,7 @@ for i, r in enumerate(order):
   <p class="pd-story pd-in" style="--k:3">{e(r['story'])}</p>
   {buy}
   {expl}
-  <section class="pd-pal rv"><p class="eyebrow">Palette</p>{swatches(r['palette'], True)}<div class="pd-chips">{pal}</div><p class="pd-hint" aria-live="polite">Tap a color to copy it.</p></section>
+  <section class="pd-pal rv"><p class="eyebrow">Palette · Pantone</p>{swatches(r['palette'], True)}<div class="pd-chips">{pal}</div><p class="pd-hint" aria-live="polite">Tap a color to copy its Pantone number.</p><p class="pd-lib">Every color in the photo, matched to the closest chip in the Pantone Solid Coated guide. Screens vary, so check a physical guide before printing.</p></section>
  </div>
  <aside class="pd-spec glass rv" aria-label="Photo details"><p class="eyebrow">{'The shot' if x else 'Details'}</p><dl>{spec}</dl></aside>
 </div>

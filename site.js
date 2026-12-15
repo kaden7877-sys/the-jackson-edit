@@ -243,7 +243,7 @@
 (function(){
  var d=document,h=d.querySelector('.pd-hint');
  d.querySelectorAll('.chipc').forEach(function(b){b.addEventListener('click',function(){
-  var x=b.dataset.hex.toUpperCase();
+  var x=b.dataset.hex;
   function ok(){d.querySelectorAll('.chipc.ok').forEach(function(q){q.classList.remove('ok')});b.classList.add('ok');if(h)h.textContent='Copied '+x+'.'}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(ok,function(){if(h)h.textContent=x});else if(h)h.textContent=x;
  })});

@@ -476,6 +476,8 @@ html.lb-open .totop{opacity:0;pointer-events:none}
 .chipc:hover{background:#fff}.chipc:active{transform:scale(.95)}
 .chipc.ok span::after{content:" ✓";color:var(--acc)}
 .pd-hint{font-size:13px;color:var(--mute);margin:10px 0 0}
+.chipc span{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap}.chipc small{font-size:11px;color:var(--mute);letter-spacing:.02em}
+.pd-lib{font-size:12px;line-height:1.5;color:var(--mute);margin:6px 0 0;max-width:46ch}
 .pd-spec{border-radius:26px;padding:clamp(20px,2.4vw,30px);position:sticky;top:calc(var(--nav) + 24px)}
 .pd-spec dl{margin:12px 0 0;display:grid}
 .pd-spec dl div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line)}

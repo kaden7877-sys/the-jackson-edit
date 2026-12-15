@@ -86,7 +86,7 @@ def pages(F, order, cams):
         ('Can I share a photo on social media?', 'Sure, for personal posts. Just credit <b>Kaden Jackson / The Jackson Edit</b>, link back to this site, and don\'t crop, filter or alter the photo. See <a class="u" href="/licensing">Using a photo</a> for details.'),
         ('Can I use a photo for my business, website or publication?', 'Yes, with a license. Send a note through the <a class="u" href="/contact">contact page</a> with the photo, where it will be used and for how long, and I\'ll reply with terms.'),
         ('Do you take commissions?', 'Yep, if it fits what I shoot: beach, wildlife, boats and pets. <a class="u" href="/contact">Get in touch</a> with what you have in mind.'),
-        ('Can I copy a color from a photo?', 'Yep. Each photo page shows its main colors. Tap one to copy the code.'),
+        ('Can I copy a color from a photo?', 'Yep. Each photo page shows every color in the shot, matched to the closest Pantone Solid Coated color. Tap one to copy its Pantone number. Screens vary, so check a physical Pantone guide before you print anything.'),
     ]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": __import__('re').sub('<[^>]+>', '', a)}} for q, a in faq_items]}
