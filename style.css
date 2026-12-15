@@ -617,3 +617,24 @@ html.vt .pd-in{animation-delay:calc(var(--k,0)*110ms + 250ms)}
  .pd-spec.rv:not(.in) dl div{opacity:1;transform:none}
  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
+
+/* r28 scroll zoom, story tidbits, one bar at a time */
+.grid .ph img,.nl .ph img,.press-g .ph img{scale:var(--z,1);translate:0 var(--ty,0px);will-change:scale,translate}
+.slide img{transform:scale(1.04);transition:transform 10s cubic-bezier(.25,.1,.25,1)}
+.slide.on img{transform:none}
+.stage.quick .slide img{transition:none;transform:none}
+.stage{position:relative}
+.tidbit{position:absolute;z-index:4;margin:0;padding:10px 15px;border-radius:16px;font:400 15px/1.4 var(--sans);letter-spacing:.005em;color:#fff;
+ background:linear-gradient(135deg,rgba(28,28,30,.42),rgba(28,28,30,.26));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+ border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.18);text-wrap:pretty;
+ opacity:0;transform:translateY(10px);transition:opacity .8s var(--ease),transform .9s var(--ease);pointer-events:none;width:max-content}
+.tidbit.show{opacity:1;transform:none}
+.pd-hero{position:relative}
+.tidbit:empty{display:none}
+@media (hover:hover) and (pointer:fine){.tidbit{display:none}}
+.chips{transition:translate .55s var(--ease),box-shadow .4s}
+.nav-in{transition:box-shadow .4s,height .4s var(--ease),transform .55s var(--ease)}
+.in-work .chips{translate:0 -72px;box-shadow:0 10px 30px rgba(16,42,52,.12),inset 0 1px 0 rgba(255,255,255,.95)}
+@media (max-width:760px){.in-work .chips{translate:0 -60px}}
+.chips-mark{height:0}
+@media (prefers-reduced-motion:reduce){.grid .ph img,.nl .ph img,.press-g .ph img{scale:none;translate:none}.slide img{transform:none;transition:none}.tidbit{transition:opacity .2s}.chips{transition:none}}

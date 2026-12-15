@@ -180,7 +180,7 @@ for i, r in enumerate(order):
     pv = ';'.join(f'--p{j+1}:{c}' for j, (c, _) in enumerate(sorted(r['palette'], key=lambda t: -t[1])[:3]))
     tags = ' · '.join(e(t) for t in filter(None, [r.get('place'), w['month'] if w else None, (x or {}).get('camera')]))
     page = head(r['title'], desc, r['url'], r['src'], ld, f'<link rel="preload" as="image" href="{r["src"]}" fetchpriority="high">\n').replace('<body>', f'<body class="pd-page" style="{pv}">') + f'''<main id="main" class="pd">
-<figure class="pd-hero" id="pdh"><img src="{r['src']}" width="{r['w']}" height="{r['h']}" alt="{e(r['alt'])}" fetchpriority="high" decoding="async"></figure>
+<figure class="pd-hero" id="pdh"><img src="{r['src']}" width="{r['w']}" height="{r['h']}" alt="{e(r['alt'])}" fetchpriority="high" decoding="async"><p class="tidbit" id="tbh" aria-hidden="true">{e(r['story'])}</p></figure>
 <div class="wrap pd-body">
  <div class="pd-main">
   <p class="eyebrow pd-in" style="--k:0"><a href="/photos">Index</a> · {e(r['collection'])} · {i+1:02d} / {n}</p>
@@ -268,7 +268,7 @@ write('sitemap.xml', '\n'.join(sm) + '\n')
 s = V
 for r in order:
     if r['set'] == 'portfolio':
-        s, k = re.subn(r'(<figure class="slide[^"]*"(?: data-mstart)? data-t=")(?:' + re.escape(e(r['orig_title'], quote=True)) + '|' + re.escape(e(r['title'], quote=True)) + r')("[^>]*?)(?: data-p="[^"]*")?( aria-hidden)', lambda m: m.group(1) + e(r['title'], quote=True) + m.group(2) + f' data-p="{r["url"]}"' + m.group(3), s, count=1)
+        s, k = re.subn(r'(<figure class="slide[^"]*"(?: data-mstart)? data-t=")(?:' + re.escape(e(r['orig_title'], quote=True)) + '|' + re.escape(e(r['title'], quote=True)) + r')("[^>]*?)(?: data-p="[^"]*")?(?: data-s="[^"]*")?( aria-hidden)', lambda m: m.group(1) + e(r['title'], quote=True) + m.group(2) + f' data-p="{r["url"]}" data-s="{e(r["story"], quote=True)}"' + m.group(3), s, count=1)
         assert k == 1, r['title']
         s = s.replace(f'alt="{e(r["orig_alt"], quote=True)}"', f'alt="{e(r["alt"], quote=True)}"', 1)
     else:
@@ -279,6 +279,8 @@ for r in order:
         s = re.sub(r'(data-p="' + re.escape(r['url']) + r'">.*?<span class="cap"><span><b>)[^<]*(</b>)', lambda m: m.group(1) + e(r['title'], quote=False) + m.group(2), s, count=1, flags=re.S)
 s = s.replace('<p id="rt" class="title"', '<p id="rt" class="title"')
 s = re.sub(r'<p class="title" id="rt" aria-live="polite">(?:<a[^>]*>)?([^<]*)(?:</a>)?</p>', lambda m: f'<p class="title" id="rt" aria-live="polite"><a id="rtl" href="{order[0]["url"]}">{m.group(1)}</a></p>', s, count=1)
+if 'id="tb"' not in s:
+    s = s.replace('<div class="stage" id="stage">', '<div class="stage" id="stage">\n  <p class="tidbit" id="tb" aria-hidden="true"></p>', 1)
 s = s.replace('Tap any photograph to see it larger.', 'Tap any photo for the story behind it.')
 open(os.path.join(ROOT, 'index.html'), 'w').write(s)
 for f in ['index.html', 'contact.html', 'thanks.html', '404.html']:
