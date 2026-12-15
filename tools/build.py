@@ -86,7 +86,7 @@ def mp(w, h): return f"{w*h/1e6:.1f}"
 
 NAV = '''<header class="nav" id="nav"><div class="nav-in glass">
  <a class="mark" href="/" aria-label="The Jackson Edit, home">The Jackson Edit</a>
- <nav class="links" id="links" aria-label="Main"><a href="/#portfolio">Portfolio</a><a href="/#prints">Work</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+ <nav class="links" id="links" aria-label="Main"><a href="/#portfolio">Portfolio</a><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
  <a class="btn btn-glass sm" href="/contact">Say hello</a>
  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
 </div></header>'''

@@ -638,3 +638,5 @@ html.vt .pd-in{animation-delay:calc(var(--k,0)*110ms + 250ms)}
 @media (max-width:760px){.in-work .chips{translate:0 -60px}}
 .chips-mark{height:0}
 @media (prefers-reduced-motion:reduce){.grid .ph img,.nl .ph img,.press-g .ph img{scale:none;translate:none}.slide img{transform:none;transition:none}.tidbit{transition:opacity .2s}.chips{transition:none}}
+/* r29 phone menu: solid enough that nothing behind it shows through */
+@media (max-width:760px){.links{background:#F8F7F4;-webkit-backdrop-filter:none;backdrop-filter:none}}
