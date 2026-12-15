@@ -224,6 +224,10 @@ write('photos.html', idx)
 facts = dict(n=n, early=early, dated=len(dated), photos={r['slug']: r for r in order})
 posts = C.notes(facts)
 cards = []
+def read_time(p):
+    # ~200 words a minute, rounded to whole minutes; short notes just say under a minute
+    words = len(re.sub(r'<[^>]+>', ' ', p['title'] + ' ' + p['dek'] + ' ' + p['body']).split())
+    return 'Under a minute' if words < 200 else f"{max(1, round(words / 200))} min read"
 for p in posts:
     feat = facts['photos'][p['photo']]
     fig = f'<figure class="nt-fig"><a href="{feat["url"]}"><img src="{feat["src"]}" width="{feat["w"]}" height="{feat["h"]}" alt="{e(feat["alt"])}" decoding="async"></a><figcaption><a href="{feat["url"]}">{e(feat["title"])} →</a></figcaption></figure>'
@@ -231,7 +235,7 @@ for p in posts:
           "author": {"@type": "Person", "name": "Kaden Jackson", "url": SITE + "/"}, "image": SITE + feat['src'], "url": f"{SITE}/notes/{p['slug']}"}
     body = head(p['title'], p['dek'], f"/notes/{p['slug']}", feat['src'], ld) + f'''<main id="main" class="wrap nt">
 <article>
-<header class="nt-head"><p class="eyebrow"><a href="/notes/">Notes</a> · {p['mins']} min read</p>
+<header class="nt-head"><p class="eyebrow"><a href="/notes/">Notes</a> · {read_time(p)}</p>
 <h1>{p['title_html']}</h1><p class="nt-dek">{e(p['dek'])}</p></header>
 {fig}
 <div class="nt-txt">{p['body']}</div>
@@ -240,7 +244,7 @@ for p in posts:
 </main>
 ''' + tail()
     write(f"notes/{p['slug']}.html", body)
-    cards.append(f'<li class="rv"><a href="/notes/{p["slug"]}"><span class="ph" style="aspect-ratio:4/3"><img src="{feat["src"]}" alt="" loading="lazy" decoding="async"></span><span class="nl-t"><i>{p["mins"]} min read</i><b>{e(p["title"])}</b><span>{e(p["dek"])}</span></span></a></li>')
+    cards.append(f'<li class="rv"><a href="/notes/{p["slug"]}"><span class="ph" style="aspect-ratio:4/3"><img src="{feat["src"]}" alt="" loading="lazy" decoding="async"></span><span class="nl-t"><i>{read_time(p)}</i><b>{e(p["title"])}</b><span>{e(p["dek"])}</span></span></a></li>')
 write('notes/index.html', head('Notes', 'A few short write-ups about how some of these photos happened.', '/notes/') + f'''<main id="main" class="wrap lst">
 <header class="lst-head"><p class="eyebrow">Notes</p><h1><em>Notes</em></h1>
 <p>A few short write-ups about how some of these photos happened.</p></header>
