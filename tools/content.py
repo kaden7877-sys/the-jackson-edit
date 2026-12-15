@@ -31,7 +31,7 @@ def notes(F):
              title_html='The first photo on the site is from a <em>2003</em> camera',
              dek='It\'s a Canon 10D, and it still works fine.',
              body=f'''<p>The photo that opens the home page, {L('shoreline-walk','Shoreline walk',F)}, was taken on a Canon EOS 10D. It came out in 2003 and it's 6.3 megapixels, way less than any phone now.</p>
-<p>Doesn't really matter. The sun came through the clouds, a couple walked by with their dog, and the camera caught it. A newer camera would've gotten more detail, but it would've been the same picture.</p>
+<p>Doesn't really matter. The sun came through the clouds, a couple walked by with their dog, and the camera caught it. A newer camera would've gotten more detail, but it wouldn't have been the same picture.</p>
 <p>{L('light-over-the-islands','Light over the islands',F)} is from the same camera. Most everything else is a Canon Rebel T3i. The full list is on the <a class="u" href="/about#kit">About page</a>.</p>'''),
         dict(slug='two-days-on-the-water', date='2026-12-14', mins=1, photo='channel-marker',
              title='Two days in the Virgin Islands',
