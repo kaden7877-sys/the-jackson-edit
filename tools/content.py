@@ -86,7 +86,6 @@ def pages(F, order, cams):
         ('Can I share a photo on social media?', 'Sure, for personal posts. Just credit <b>Kaden Jackson / The Jackson Edit</b>, link back to this site, and don\'t crop, filter or alter the photo. See <a class="u" href="/licensing">Using a photo</a> for details.'),
         ('Can I use a photo for my business, website or publication?', 'Yes, with a license. Send a note through the <a class="u" href="/contact">contact page</a> with the photo, where it will be used and for how long, and I\'ll reply with terms.'),
         ('Do you take commissions?', 'Yep, if it fits what I shoot: beach, wildlife, boats and pets. <a class="u" href="/contact">Get in touch</a> with what you have in mind.'),
-        ('Why do the photos take a moment to load?', "They're big, full-quality files so they stay sharp on large screens. On a slow connection that can take a second."),
         ('Can I copy a color from a photo?', 'Yep. Each photo page has its main colors at the bottom. Tap one to copy the code.'),
     ]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [

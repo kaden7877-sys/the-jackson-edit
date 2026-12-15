@@ -150,7 +150,6 @@ for i, r in enumerate(order):
         rows.append(('Date', f'<time datetime="{w["iso"]}">{w["day"]}</time>'))
     if r.get('place'): rows.append(('Place', e(r['place'])))
     rows.append(('Collection', e(r['collection'])))
-    rows.append(('Image size', f"{r['w']:,} × {r['h']:,} px · {mp(r['w'], r['h'])} MP"))
     orient = 'Square' if abs(r['w'] - r['h']) < 20 else ('Vertical' if r['h'] > r['w'] else 'Horizontal')
     rows.append(('Format', orient))
     spec = ''.join(f'<div><dt>{k}</dt><dd>{v if k in ("Focal length","Date","Place","Collection") else e(str(v)) if v else "—"}</dd></div>' for k, v in rows)
@@ -274,8 +273,7 @@ for r in order:
                        lambda m: f'{m.group(1)} data-p="{r["url"]}"><a href="{r["url"]}" aria-label="{e(r["title"])}: story and details">', s, count=1)
         assert k == 1, r['title']
         s = s.replace(f'alt="{e(r["orig_alt"], quote=True)}"', f'alt="{e(r["alt"], quote=True)}"', 1)
-        if r['title'] != r['orig_title']:
-            s = s.replace(f'<b>{e(r["orig_title"], quote=False)}</b><i>', f'<b>{e(r["title"], quote=False)}</b><i>', 1)
+        s = re.sub(r'(data-p="' + re.escape(r['url']) + r'">.*?<span class="cap"><span><b>)[^<]*(</b>)', lambda m: m.group(1) + e(r['title'], quote=False) + m.group(2), s, count=1, flags=re.S)
 s = s.replace('<p id="rt" class="title"', '<p id="rt" class="title"')
 s = re.sub(r'<p class="title" id="rt" aria-live="polite">(?:<a[^>]*>)?([^<]*)(?:</a>)?</p>', lambda m: f'<p class="title" id="rt" aria-live="polite"><a id="rtl" href="{order[0]["url"]}">{m.group(1)}</a></p>', s, count=1)
 s = s.replace('Tap any photograph to see it larger.', 'Tap any photo for the story behind it.')
