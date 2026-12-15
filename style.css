@@ -487,6 +487,9 @@ html.lb-open .totop{opacity:0;pointer-events:none}
 .pd-more summary::after{content:"+";font-size:15px;margin-left:2px;transition:transform .3s}
 .pd-more[open] summary{display:none}
 .pd-more[open] .pd-chips{margin-top:0}
+.pd-less{display:inline-flex;align-items:center;gap:6px;height:34px;margin-top:8px;padding:0 14px;border-radius:99px;font:500 12.5px/1 var(--sans);letter-spacing:.03em;color:var(--mute);border:1px dashed var(--line);background:none;cursor:pointer;transition:color .25s,background .25s}
+.pd-less::after{content:"−";font-size:15px}
+.pd-less:hover{color:var(--ink);background:rgba(255,255,255,.5)}
 .pd-more summary:hover{color:var(--ink);background:rgba(255,255,255,.5)}
 .pd-more .dots{display:inline-flex}
 .pd-more .dots i{width:14px;height:14px;border-radius:50%;margin-left:-4px;box-shadow:0 0 0 1.5px var(--bg)}

@@ -312,3 +312,6 @@
   W.addEventListener('scroll',function(){if(th.classList.contains('ready'))ph()},{passive:true});W.addEventListener('resize',ph);
  }
 })();
+
+// palette: "Show fewer" folds the extra colors back up
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.pd-less');if(!b)return;var d=b.closest('details');if(!d)return;d.open=false;var s=d.querySelector('summary');if(s){var r=s.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight)s.scrollIntoView({block:'center',behavior:'smooth'});s.focus({preventScroll:true});}});

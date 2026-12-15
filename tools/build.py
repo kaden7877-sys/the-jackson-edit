@@ -163,7 +163,7 @@ def chips(r, show=5):
     out = '<div class="pd-chips">' + ''.join(chip(t) for t in lead) + '</div>'
     if rest:
         out += (f'<details class="pd-more"><summary><span class="dots" aria-hidden="true">' + ''.join(f'<i style="background:{t[0][0]}"></i>' for t in rest[:6]) +
-                f'</span>{len(rest)} more color{"s" if len(rest) > 1 else ""}</summary><div class="pd-chips">' + ''.join(chip(t) for t in rest) + '</div></details>')
+                f'</span>{len(rest)} more color{"s" if len(rest) > 1 else ""}</summary><div class="pd-chips">' + ''.join(chip(t) for t in rest) + '</div><button class="pd-less" type="button">Show fewer</button></details>')
     return out
 
 def write(rel, s):
