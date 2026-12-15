@@ -1,0 +1,1298 @@
+[
+{
+"set": "portfolio",
+"title": "Shoreline walk",
+"src": "/img/pf/shore-3072.webp",
+"w": 3072,
+"h": 2048,
+"alt": "A couple walking a white dog along the beach as the sun breaks through low clouds over the ocean",
+"palette": [
+[
+"#404647",
+37
+],
+[
+"#64696c",
+15
+],
+[
+"#90867d",
+9
+],
+[
+"#9ba6b1",
+21
+],
+[
+"#c2c7c9",
+18
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Beachfront tower",
+"src": "/img/pf/tower-full.jpg",
+"w": 3042,
+"h": 4056,
+"alt": "Black and white photo of a tall beachfront condo tower with one person walking on the sand below",
+"palette": [
+[
+"#141414",
+12
+],
+[
+"#303030",
+10
+],
+[
+"#4a4a4a",
+43
+],
+[
+"#707070",
+16
+],
+[
+"#909090",
+19
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Yellow mums",
+"src": "/img/pf/mums-full.jpg",
+"w": 1993,
+"h": 2990,
+"alt": "Close-up of yellow chrysanthemums in warm sunlight against dark green leaves",
+"palette": [
+[
+"#161404",
+26
+],
+[
+"#583d0b",
+22
+],
+[
+"#a47014",
+17
+],
+[
+"#deaf23",
+19
+],
+[
+"#f1ce67",
+16
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Wings open",
+"src": "/img/pf/gull-full.jpg",
+"w": 4268,
+"h": 2845,
+"alt": "A laughing gull with its wings spread wide, landing on a white post above calm water",
+"palette": [
+[
+"#36302e",
+7
+],
+[
+"#4d4c4f",
+35
+],
+[
+"#58585a",
+40
+],
+[
+"#686463",
+16
+],
+[
+"#c7bba7",
+2
+]
+]
+},
+{
+"set": "portfolio",
+"title": "The red ferry",
+"src": "/img/pf/ferry-full.jpg",
+"w": 1830,
+"h": 2745,
+"alt": "A small red and cream ferry boat crossing choppy water below a green island hillside",
+"palette": [
+[
+"#373a25",
+17
+],
+[
+"#495f63",
+23
+],
+[
+"#677275",
+18
+],
+[
+"#b7b2ba",
+25
+],
+[
+"#ccc3c8",
+17
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Rays over the surf",
+"src": "/img/pf/rays-full.jpg",
+"w": 3304,
+"h": 4956,
+"alt": "Sunbeams breaking through dark clouds over the ocean, reflected on wet sand",
+"palette": [
+[
+"#0f1520",
+48
+],
+[
+"#232429",
+25
+],
+[
+"#423b31",
+13
+],
+[
+"#6c5c41",
+10
+],
+[
+"#a98d54",
+4
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Egret in the pines",
+"src": "/img/pf/egret-full.jpg",
+"w": 1869,
+"h": 1869,
+"alt": "A great egret in flight between tall pine trunks against a blue sky",
+"palette": [
+[
+"#1e1e1c",
+18
+],
+[
+"#525556",
+12
+],
+[
+"#778b9f",
+40
+],
+[
+"#979ea6",
+18
+],
+[
+"#afb0b2",
+12
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Vacancy",
+"src": "/img/pf/motel-full.jpg",
+"w": 1764,
+"h": 2646,
+"alt": "Black and white photo of a vintage neon motel sign with a marquee board in front of small cabins",
+"palette": [
+[
+"#090909",
+26
+],
+[
+"#212121",
+18
+],
+[
+"#3b3b3b",
+17
+],
+[
+"#656565",
+27
+],
+[
+"#c9c9c9",
+13
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Chick in the sun",
+"src": "/img/pf/chick-full.jpg",
+"w": 3877,
+"h": 2585,
+"alt": "A fluffy black and white chick standing in bright sunlight on a gray surface",
+"palette": [
+[
+"#373231",
+18
+],
+[
+"#615853",
+10
+],
+[
+"#747479",
+32
+],
+[
+"#8d8e92",
+23
+],
+[
+"#eae9e5",
+17
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Private",
+"src": "/img/pf/private-full.jpg",
+"w": 2165,
+"h": 3249,
+"alt": "A white mooring ball marked Private floating in clear turquoise water",
+"palette": [
+[
+"#527b80",
+16
+],
+[
+"#698792",
+60
+],
+[
+"#4b9c98",
+7
+],
+[
+"#72a9ac",
+14
+],
+[
+"#ece5ea",
+3
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Storm over the marsh",
+"src": "/img/pf/marsh-3088.webp",
+"w": 3088,
+"h": 2056,
+"alt": "Dark storm clouds and a glowing sunset over a quiet marsh with a small dock",
+"palette": [
+[
+"#080805",
+40
+],
+[
+"#2b303a",
+13
+],
+[
+"#555861",
+22
+],
+[
+"#8f8c8d",
+12
+],
+[
+"#d7cfc7",
+14
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Glints",
+"src": "/img/pf/glint-full.jpg",
+"w": 2304,
+"h": 3456,
+"alt": "Golden starbursts of sunlight sparkling on dark rippling water",
+"palette": [
+[
+"#0c0a0c",
+34
+],
+[
+"#27201e",
+32
+],
+[
+"#473d33",
+21
+],
+[
+"#7d6842",
+10
+],
+[
+"#d1b36c",
+3
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Low tide",
+"src": "/img/pf/walker-full.jpg",
+"w": 1625,
+"h": 2438,
+"alt": "Black and white photo of a man in a sun hat walking away along a wet, reflective beach",
+"palette": [
+[
+"#1a1a1a",
+2
+],
+[
+"#505050",
+6
+],
+[
+"#7a7a7a",
+23
+],
+[
+"#878787",
+22
+],
+[
+"#939393",
+47
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Light over the islands",
+"src": "/img/pf/islands-full.jpg",
+"w": 2692,
+"h": 1514,
+"alt": "Sunlight streaming through storm clouds over the sea and distant islands",
+"palette": [
+[
+"#0f1311",
+9
+],
+[
+"#29323b",
+34
+],
+[
+"#40464c",
+33
+],
+[
+"#78766a",
+16
+],
+[
+"#b3ae98",
+9
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Takeoff",
+"src": "/img/pf/pigeon-full.jpg",
+"w": 1974,
+"h": 2632,
+"alt": "A black and white pigeon with wings spread in flight over a beach under a deep blue sky",
+"palette": [
+[
+"#2a2928",
+11
+],
+[
+"#625f54",
+15
+],
+[
+"#49659d",
+27
+],
+[
+"#5e7ba6",
+21
+],
+[
+"#93928f",
+26
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Lady Venture",
+"src": "/img/pf/venture-full.jpg",
+"w": 3456,
+"h": 5184,
+"alt": "A navy blue boat named Lady Venture docked in a harbor below green hills dotted with houses",
+"palette": [
+[
+"#3d4242",
+15
+],
+[
+"#7d7046",
+15
+],
+[
+"#6c7989",
+36
+],
+[
+"#acc3ec",
+23
+],
+[
+"#cecdd1",
+12
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Channel marker",
+"src": "/img/pf/marker-full.jpg",
+"w": 2849,
+"h": 4274,
+"alt": "A red channel marker buoy numbered 2 in deep blue water with green islands behind",
+"palette": [
+[
+"#28485a",
+15
+],
+[
+"#4f748a",
+30
+],
+[
+"#89bae1",
+13
+],
+[
+"#a2c6dd",
+32
+],
+[
+"#d0dee1",
+10
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Golden hour plate",
+"src": "/img/pf/plate-full.jpg",
+"w": 2063,
+"h": 2750,
+"alt": "Deviled eggs topped with bacon and scallion on a white plate in warm evening sun",
+"palette": [
+[
+"#302d26",
+20
+],
+[
+"#665646",
+21
+],
+[
+"#8d7964",
+22
+],
+[
+"#afa38b",
+19
+],
+[
+"#dcd6be",
+17
+]
+]
+},
+{
+"set": "portfolio",
+"title": "Dusk",
+"src": "/img/pf/dusk-full.jpg",
+"w": 3456,
+"h": 5184,
+"alt": "Sun glowing behind broken clouds over a dark ocean at dusk",
+"palette": [
+[
+"#0d0d12",
+25
+],
+[
+"#252226",
+20
+],
+[
+"#4a4544",
+41
+],
+[
+"#8b684b",
+11
+],
+[
+"#ceab7a",
+3
+]
+]
+},
+{
+"set": "work",
+"title": "Two pelicans soaring",
+"src": "/img/two-pelicans-soaring.jpg",
+"w": 1342,
+"h": 895,
+"alt": "Two pelicans soaring",
+"tags": "coastal-wildlife",
+"collection": "Coastal Wildlife",
+"faa": "https://fineartamerica.com/featured/two-pelicans-soaring-kaden-jackson.html",
+"palette": [
+[
+"#272320",
+2
+],
+[
+"#2958a1",
+30
+],
+[
+"#4c78bd",
+16
+],
+[
+"#6b89b2",
+24
+],
+[
+"#7f93b1",
+27
+]
+]
+},
+{
+"set": "work",
+"title": "Sanderling bathing in the tide",
+"src": "/img/sanderling-bathing-in-the-tide.jpg",
+"w": 895,
+"h": 1342,
+"alt": "Sanderling bathing in the tide",
+"tags": "coastal-wildlife",
+"collection": "Coastal Wildlife",
+"faa": "https://fineartamerica.com/featured/sanderling-bathing-in-the-tide-kaden-jackson.html",
+"palette": [
+[
+"#2e2f34",
+1
+],
+[
+"#5d656c",
+21
+],
+[
+"#627079",
+43
+],
+[
+"#6a7880",
+27
+],
+[
+"#80878e",
+7
+]
+]
+},
+{
+"set": "work",
+"title": "Vibrant rooster",
+"src": "/img/vibrant-rooster-in-natural-setting.jpg",
+"w": 884,
+"h": 1329,
+"alt": "Vibrant rooster",
+"tags": "coastal-wildlife",
+"collection": "Coastal Wildlife",
+"faa": "https://fineartamerica.com/featured/vibrant-rooster-in-natural-setting-kaden-jackson.html",
+"palette": [
+[
+"#1a190c",
+32
+],
+[
+"#473019",
+21
+],
+[
+"#6a472d",
+24
+],
+[
+"#915f41",
+16
+],
+[
+"#a78f73",
+7
+]
+]
+},
+{
+"set": "work",
+"title": "Iguana by the rocky shoreline",
+"src": "/img/iguana-by-the-rocky-shoreline.jpg",
+"w": 1342,
+"h": 895,
+"alt": "Iguana by the rocky shoreline",
+"tags": "coastal-wildlife",
+"collection": "Coastal Wildlife",
+"faa": "https://fineartamerica.com/featured/iguana-by-the-rocky-shoreline-kaden-jackson.html",
+"palette": [
+[
+"#403c33",
+19
+],
+[
+"#76654d",
+24
+],
+[
+"#5e8a90",
+35
+],
+[
+"#af9169",
+11
+],
+[
+"#9eb1ab",
+12
+]
+]
+},
+{
+"set": "work",
+"title": "Tabby cat in sunlight",
+"src": "/img/tabby-cat-in-sunlight.jpg",
+"w": 893,
+"h": 1344,
+"alt": "Tabby cat in sunlight",
+"tags": "pet-portraits",
+"collection": "Pets",
+"faa": "https://fineartamerica.com/featured/tabby-cat-in-sunlight-kaden-jackson.html",
+"palette": [
+[
+"#130f0d",
+39
+],
+[
+"#332f2e",
+29
+],
+[
+"#635a55",
+12
+],
+[
+"#938b81",
+11
+],
+[
+"#c3c8c6",
+9
+]
+]
+},
+{
+"set": "work",
+"title": "Sunset over tranquil ocean",
+"src": "/img/sunset-over-tranquil-ocean.jpg",
+"w": 1331,
+"h": 882,
+"alt": "Sunset over tranquil ocean",
+"tags": "horizons",
+"collection": "Horizons",
+"faa": "https://fineartamerica.com/featured/sunset-over-tranquil-ocean-kaden-jackson.html",
+"palette": [
+[
+"#332b32",
+18
+],
+[
+"#5b5655",
+21
+],
+[
+"#857c74",
+28
+],
+[
+"#b19f89",
+25
+],
+[
+"#e4cdb6",
+8
+]
+]
+},
+{
+"set": "work",
+"title": "Colorful buildings by the sea",
+"src": "/img/colorful-buildings-by-the-sea.jpg",
+"w": 950,
+"h": 1265,
+"alt": "Colorful buildings by the sea",
+"tags": "marina",
+"collection": "Marina",
+"faa": "https://fineartamerica.com/featured/colorful-buildings-by-the-sea-kaden-jackson.html",
+"palette": [
+[
+"#413626",
+17
+],
+[
+"#675a4d",
+25
+],
+[
+"#a67f63",
+15
+],
+[
+"#bbaca7",
+30
+],
+[
+"#d2c4ba",
+12
+]
+]
+},
+{
+"set": "work",
+"title": "Bird in shimmering water",
+"src": "/img/bird-in-shimmering-water.jpg",
+"w": 893,
+"h": 1344,
+"alt": "Bird in shimmering water",
+"tags": "coastal-wildlife",
+"collection": "Coastal Wildlife",
+"faa": "https://fineartamerica.com/featured/bird-in-shimmering-water-kaden-jackson.html",
+"palette": [
+[
+"#545c60",
+10
+],
+[
+"#60707a",
+40
+],
+[
+"#717c83",
+22
+],
+[
+"#7e8993",
+25
+],
+[
+"#9ca1a5",
+3
+]
+]
+},
+{
+"set": "work",
+"title": "Egret with catch",
+"src": "/img/egret-with-catch-in-black-and-white.jpg",
+"w": 1342,
+"h": 895,
+"alt": "Egret with catch",
+"tags": "coastal-wildlife black-and-white",
+"collection": "Coastal Wildlife",
+"faa": "https://fineartamerica.com/featured/egret-with-catch-in-black-and-white-kaden-jackson.html",
+"palette": [
+[
+"#3a3939",
+10
+],
+[
+"#4d4c4d",
+13
+],
+[
+"#5d5c5c",
+41
+],
+[
+"#656465",
+33
+],
+[
+"#cac9c9",
+4
+]
+]
+},
+{
+"set": "work",
+"title": "Seagull strolling on sandy beach",
+"src": "/img/seagull-strolling-on-sandy-beach.jpg",
+"w": 895,
+"h": 1342,
+"alt": "Seagull strolling on sandy beach",
+"tags": "coastal-wildlife",
+"collection": "Coastal Wildlife",
+"faa": "https://fineartamerica.com/featured/seagull-strolling-on-sandy-beach-kaden-jackson.html",
+"palette": [
+[
+"#353432",
+5
+],
+[
+"#67635c",
+43
+],
+[
+"#7e7a72",
+15
+],
+[
+"#989593",
+24
+],
+[
+"#b8aea0",
+14
+]
+]
+},
+{
+"set": "work",
+"title": "Cargo ship on open water",
+"src": "/img/massive-cargo-ship-on-open-waters.jpg",
+"w": 1331,
+"h": 882,
+"alt": "Cargo ship on open water",
+"tags": "marina",
+"collection": "Marina",
+"faa": "https://fineartamerica.com/featured/massive-cargo-ship-on-open-waters-kaden-jackson.html",
+"palette": [
+[
+"#222222",
+12
+],
+[
+"#404040",
+20
+],
+[
+"#706f6f",
+14
+],
+[
+"#7c7b7c",
+51
+],
+[
+"#c4c3c4",
+3
+]
+]
+},
+{
+"set": "work",
+"title": "Black and white cat profile",
+"src": "/img/black-and-white-cat-profile.jpg",
+"w": 884,
+"h": 1329,
+"alt": "Black and white cat profile",
+"tags": "pet-portraits black-and-white",
+"collection": "Pets",
+"faa": "https://fineartamerica.com/featured/black-and-white-cat-profile-kaden-jackson.html",
+"palette": [
+[
+"#151414",
+24
+],
+[
+"#2e2d2e",
+13
+],
+[
+"#414141",
+21
+],
+[
+"#505050",
+40
+],
+[
+"#9e9e9e",
+2
+]
+]
+},
+{
+"set": "work",
+"title": "Refreshing ocean waves",
+"src": "/img/refreshing-ocean-waves.jpg",
+"w": 1342,
+"h": 895,
+"alt": "Refreshing ocean waves",
+"tags": "horizons",
+"collection": "Horizons",
+"faa": "https://fineartamerica.com/featured/refreshing-ocean-waves-kaden-jackson.html",
+"palette": [
+[
+"#494d53",
+15
+],
+[
+"#676a6d",
+25
+],
+[
+"#818282",
+27
+],
+[
+"#9c9b9a",
+22
+],
+[
+"#c0bdba",
+11
+]
+]
+},
+{
+"set": "work",
+"title": "Duck standing in clear water",
+"src": "/img/duck-standing-in-clear-water.jpg",
+"w": 937,
+"h": 1253,
+"alt": "Duck standing in clear water",
+"tags": "coastal-wildlife",
+"collection": "Coastal Wildlife",
+"faa": "https://fineartamerica.com/featured/duck-standing-in-clear-water-kaden-jackson.html",
+"palette": [
+[
+"#28221c",
+23
+],
+[
+"#4a4625",
+37
+],
+[
+"#615e47",
+24
+],
+[
+"#857e80",
+10
+],
+[
+"#cdbdbe",
+6
+]
+]
+},
+{
+"set": "work",
+"title": "Seaside pool and distant islands",
+"src": "/img/seaside-pool-and-distant-islands.jpg",
+"w": 950,
+"h": 1265,
+"alt": "Seaside pool and distant islands",
+"tags": "marina horizons",
+"collection": "Marina",
+"faa": "https://fineartamerica.com/featured/seaside-pool-and-distant-islands-kaden-jackson.html",
+"palette": [
+[
+"#414041",
+13
+],
+[
+"#737373",
+12
+],
+[
+"#929292",
+27
+],
+[
+"#a5a5a5",
+37
+],
+[
+"#c3c2c3",
+10
+]
+]
+},
+{
+"set": "work",
+"title": "Field with wildflowers",
+"src": "/img/monochrome-field-with-wildflowers.jpg",
+"w": 1096,
+"h": 1096,
+"alt": "Field with wildflowers",
+"tags": "black-and-white",
+"collection": "Black & White",
+"faa": "https://fineartamerica.com/featured/monochrome-field-with-wildflowers-kaden-jackson.html",
+"palette": [
+[
+"#323232",
+15
+],
+[
+"#616161",
+14
+],
+[
+"#848484",
+21
+],
+[
+"#a3a3a3",
+27
+],
+[
+"#e3e2e1",
+23
+]
+]
+},
+{
+"set": "work",
+"title": "Vibrant red seed pods",
+"src": "/img/vibrant-red-seed-pods.jpg",
+"w": 895,
+"h": 1342,
+"alt": "Vibrant red seed pods",
+"tags": "archive",
+"collection": "Archive",
+"faa": "https://fineartamerica.com/featured/vibrant-red-seed-pods-kaden-jackson.html",
+"palette": [
+[
+"#392f23",
+25
+],
+[
+"#b33a21",
+6
+],
+[
+"#777278",
+13
+],
+[
+"#afb9c5",
+26
+],
+[
+"#cfd6df",
+30
+]
+]
+},
+{
+"set": "work",
+"title": "Sunset over ocean waves",
+"src": "/img/sunset-over-ocean-waves.jpg",
+"w": 1331,
+"h": 882,
+"alt": "Sunset over ocean waves",
+"tags": "horizons",
+"collection": "Horizons",
+"faa": "https://fineartamerica.com/featured/sunset-over-ocean-waves-kaden-jackson.html",
+"palette": [
+[
+"#222526",
+37
+],
+[
+"#4a4f4e",
+17
+],
+[
+"#897a63",
+12
+],
+[
+"#8c9aa3",
+20
+],
+[
+"#c8c3b3",
+15
+]
+]
+},
+{
+"set": "work",
+"title": "Beach house in the dunes",
+"src": "/img/coastal-beach-house-amidst-sand-dunes.jpg",
+"w": 895,
+"h": 1342,
+"alt": "Beach house in the dunes",
+"tags": "marina horizons",
+"collection": "Marina",
+"faa": "https://fineartamerica.com/featured/coastal-beach-house-amidst-sand-dunes-kaden-jackson.html",
+"palette": [
+[
+"#262626",
+16
+],
+[
+"#595959",
+22
+],
+[
+"#808080",
+14
+],
+[
+"#999999",
+33
+],
+[
+"#acacac",
+15
+]
+]
+},
+{
+"set": "work",
+"title": "Dewy orange flower",
+"src": "/img/dewy-orange-flower-against-gray-sky.jpg",
+"w": 895,
+"h": 1342,
+"alt": "Dewy orange flower",
+"tags": "archive",
+"collection": "Archive",
+"faa": "https://fineartamerica.com/featured/dewy-orange-flower-against-gray-sky-kaden-jackson.html",
+"palette": [
+[
+"#421413",
+17
+],
+[
+"#ad3810",
+20
+],
+[
+"#777b84",
+16
+],
+[
+"#a9acb5",
+11
+],
+[
+"#e3e4ea",
+36
+]
+]
+},
+{
+"set": "work",
+"title": "Tall cacti under a clear sky",
+"src": "/img/tall-cacti-under-a-clear-sky.jpg",
+"w": 895,
+"h": 1342,
+"alt": "Tall cacti under a clear sky",
+"tags": "archive",
+"collection": "Archive",
+"faa": "https://fineartamerica.com/featured/tall-cacti-under-a-clear-sky-kaden-jackson.html",
+"palette": [
+[
+"#322d20",
+28
+],
+[
+"#514533",
+12
+],
+[
+"#716960",
+6
+],
+[
+"#7b89a6",
+43
+],
+[
+"#adafb8",
+10
+]
+]
+},
+{
+"set": "work",
+"title": "Wild donkeys on a mountain trail",
+"src": "/img/wild-donkeys-on-a-mountain-trail.jpg",
+"w": 895,
+"h": 1342,
+"alt": "Wild donkeys on a mountain trail",
+"tags": "archive",
+"collection": "Archive",
+"faa": "https://fineartamerica.com/featured/wild-donkeys-on-a-mountain-trail-kaden-jackson.html",
+"palette": [
+[
+"#1b1b1b",
+24
+],
+[
+"#3a3a3a",
+25
+],
+[
+"#585858",
+30
+],
+[
+"#7d7d7d",
+15
+],
+[
+"#b9b9b9",
+6
+]
+]
+}
+]

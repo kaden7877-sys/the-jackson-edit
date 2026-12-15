@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Builds the photo pages, field notes and studio pages for The Jackson Edit.
+
+Run from the repo root:  python3 tools/build.py
+Edit tools/stories.json (stories), tools/places.json (locations, cameras you
+supply by hand) and tools/content.py (notes and studio pages), then re-run.
+"""
+import json, os, re, html, datetime
+from collections import Counter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+T = os.path.join(ROOT, 'tools')
+V = open(os.path.join(ROOT, 'index.html')).read()
+VER = re.search(r'style\.css\?v=(\d+)', V).group(1)
+SITE = 'https://thejacksonedit.co'
+FAA = 'https://fineartamerica.com/profiles/kaden-jackson'
+
+base = json.load(open(f'{T}/base.json'))
+stories = json.load(open(f'{T}/stories.json'))
+exif = json.load(open(f'{T}/exif.json'))
+places = json.load(open(f'{T}/places.json'))
+import importlib.util
+spec = importlib.util.spec_from_file_location('content', f'{T}/content.py'); C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
+
+e = html.escape
+
+# ---------- photo records ----------
+photos = []
+for p in base:
+    s = stories[p['src']]
+    r = dict(p); r.update(s)
+    r.setdefault('collection', p.get('collection'))
+    over = places.get(r['slug'], {})
+    r['title'] = over.get('title', r['title'])
+    r['place'] = over.get('place')
+    x = exif.get(s.get('orig') or '', None)
+    if x: x = dict(x)
+    if over.get('camera'):
+        x = x or {}
+        x['camera'] = over['camera']
+        if over.get('lens'): x['lens'] = over['lens']
+    r['x'] = x
+    r['url'] = f"/photo/{r['slug']}"
+    photos.append(r)
+
+# ---------- helpers ----------
+def tod(h, m):
+    t = h + m / 60
+    if t < 6.5: return 'Before sunrise'
+    if t < 9: return 'Early morning'
+    if t < 11: return 'Morning'
+    if t < 14: return 'Midday'
+    if t < 16.5: return 'Afternoon'
+    if t < 19.5: return 'Golden hour'
+    return 'Evening'
+
+def when(x):
+    if not x or not x.get('date'): return None
+    d = datetime.datetime.strptime(x['date'], '%Y:%m:%d %H:%M:%S')
+    clock = d.strftime('%I:%M %p').lstrip('0').lower()
+    return dict(label=tod(d.hour, d.minute), clock=clock, day=d.strftime('%B %-d, %Y'), month=d.strftime('%B %Y'), iso=d.strftime('%Y-%m-%d'), d=d)
+
+def explain(x):
+    """Plain-English notes on what the settings did."""
+    out = []
+    f = x.get('f'); fl35 = x.get('fl35'); sh = x.get('shutter', '')
+    den = int(sh.split('/')[1]) if sh.startswith('1/') else 1
+    if f and f <= 2.8: out.append(f'At f/{f:g} the lens is wide open, so only a thin slice is sharp and the background melts away.')
+    elif f and f >= 14: out.append(f'At f/{f:g} the lens is stopped way down, which keeps more in focus and turns bright points of light into small stars.')
+    elif f and f >= 8: out.append(f'f/{f:g} is a classic landscape setting: sharp from near to far without losing detail to softness.')
+    if den >= 1000: out.append(f'A {sh} second shutter freezes motion completely, so nothing in the frame is softened by movement or a shaky hand.')
+    elif den <= 160: out.append(f'At {sh} second the shutter is slow enough that a steady hand mattered.')
+    if fl35 and fl35 >= 200: out.append(f'A {fl35}mm-equivalent view is a long telephoto: it pulls distant subjects close and flattens the space between things.')
+    elif fl35 and fl35 <= 30: out.append(f'A {fl35}mm-equivalent view is wide, close to what your eyes take in at a glance.')
+    elif fl35 and 45 <= fl35 <= 70: out.append(f'A {fl35}mm-equivalent view is close to natural human perspective, nothing stretched or compressed.')
+    if x.get('iso') and x['iso'] <= 100: out.append(f'ISO {x["iso"]} is the camera at its cleanest, with no grain added to make up for low light.')
+    return out[:3]
+
+def mp(w, h): return f"{w*h/1e6:.1f}"
+
+NAV = '''<header class="nav" id="nav"><div class="nav-in glass">
+ <a class="mark" href="/" aria-label="The Jackson Edit, home">The Jackson Edit</a>
+ <nav class="links" id="links" aria-label="Main"><a href="/#portfolio">Portfolio</a><a href="/#prints">Work</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+ <a class="btn btn-glass sm" href="/contact">Say hello</a>
+ <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+</div></header>'''
+
+FOOT = f'''<footer class="foot"><div class="wrap foot-in">
+ <a class="mark" href="/">The Jackson Edit</a>
+ <p>Fine art photography by Kaden Jackson · Atlantic Beach, Florida</p>
+ <p class="foot-links"><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a><a class="quiet" href="{FAA}" target="_blank" rel="noopener">Prints ↗</a></p>
+ <p class="aside">All birds appear courtesy of themselves.</p>
+ <p class="small">© Kaden Jackson. All photographs are protected by copyright. <a class="u" href="/licensing">Using a photo</a> · <a class="u" href="/faq">FAQ</a> · <a class="u" href="/press">Press</a></p>
+</div></footer>'''
+
+def head(title, desc, path, image='/img/share.jpg', ld=None, extra=''):
+    full = f'{title} · The Jackson Edit' if title else 'The Jackson Edit'
+    img = image if image.startswith('http') else SITE + image
+    ldj = f'<script type="application/ld+json">{json.dumps(ld, separators=(",", ":"), ensure_ascii=False)}</script>\n' if ld else ''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="canonical" href="{SITE}{path}"><meta property="og:url" content="{SITE}{path}">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(full)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{img}"><meta property="og:type" content="website"><meta property="og:site_name" content="The Jackson Edit"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F3F1EC"><meta name="color-scheme" content="light only"><meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Jackson Edit">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+{extra}<script>addEventListener('pagereveal',function(e){{if(e.viewTransition)document.documentElement.classList.add('vt')}})</script>\n{ldj}<link rel="stylesheet" href="/style.css?v={VER}"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+{NAV}
+'''
+
+def tail():
+    return f'''{FOOT}
+<a class="totop glass" id="totop" href="#main" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+<script src="/site.js?v={VER}" defer></script></body></html>
+'''
+
+def swatches(pal, big=False):
+    cls = 'sw big' if big else 'sw'
+    return f'<span class="{cls}" aria-hidden="true">' + ''.join(f'<i style="background:{c};flex:{max(p,4)}"></i>' for c, p in pal) + '</span>'
+
+def write(rel, s):
+    p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w').write(s)
+
+# ---------- photo pages ----------
+order = photos  # portfolio first, then work, as on the home page
+n = len(order)
+for i, r in enumerate(order):
+    prv, nxt = order[i - 1], order[(i + 1) % n]
+    x = r['x']; w = when(x) if x else None
+    rows = []
+    if x:
+        rows.append(('Camera', x.get('camera')))
+        if x.get('lens'): rows.append(('Lens', x['lens']))
+        if x.get('fl'):
+            eq = f" <small>({x['fl35']}mm full-frame equiv.)</small>" if x.get('fl35') and x['fl35'] != x['fl'] else ''
+            rows.append(('Focal length', f"{x['fl']}mm{eq}"))
+        if x.get('f'): rows.append(('Aperture', f"f/{x['f']:g}"))
+        if x.get('shutter'): rows.append(('Shutter', f"{x['shutter']} sec"))
+        if x.get('iso'): rows.append(('ISO', str(x['iso'])))
+    if w:
+        rows.append(('Light', f"{w['label']} · {w['clock']}"))
+        rows.append(('Date', f'<time datetime="{w["iso"]}">{w["day"]}</time>'))
+    if r.get('place'): rows.append(('Place', e(r['place'])))
+    rows.append(('Collection', e(r['collection'])))
+    rows.append(('Original file', f"{r['w']:,} × {r['h']:,} px · {mp(r['w'], r['h'])} MP"))
+    orient = 'Square' if abs(r['w'] - r['h']) < 20 else ('Vertical' if r['h'] > r['w'] else 'Horizontal')
+    rows.append(('Format', orient))
+    spec = ''.join(f'<div><dt>{k}</dt><dd>{v if k in ("Focal length","Date","Place","Collection") else e(str(v)) if v else "—"}</dd></div>' for k, v in rows)
+    notes = explain(x) if x else []
+    expl = ''
+    if notes:
+        expl = '<section class="pd-why rv"><p class="eyebrow">The settings, in plain English</p><ul>' + ''.join(f'<li>{e(t)}</li>' for t in notes) + '</ul></section>'
+    pal = ''.join(f'<button class="chipc" data-hex="{c}" aria-label="Copy color {c}"><i style="background:{c}"></i><span>{c.upper()}</span></button>' for c, _ in r['palette'])
+    related = [q for q in order if q is not r and q['collection'] == r['collection']][:4]
+    rel = ''.join(f'<li><a href="{q["url"]}">{swatches(q["palette"])}<b>{e(q["title"])}</b></a></li>' for q in related)
+    buy = ''
+    if r.get('faa'):
+        buy = f'<p class="pd-print"><a class="u" href="{e(r["faa"])}" target="_blank" rel="noopener">Available as a print ↗</a></p>'
+    ld = {"@context": "https://schema.org", "@type": "Photograph", "name": r['title'], "description": r['story'],
+          "url": SITE + r['url'], "image": SITE + r['src'], "creator": {"@type": "Person", "name": "Kaden Jackson", "url": SITE + "/"},
+          "copyrightHolder": {"@type": "Person", "name": "Kaden Jackson"}, "creditText": "Kaden Jackson / The Jackson Edit",
+          "license": SITE + "/licensing", "acquireLicensePage": SITE + "/licensing", "genre": r['collection']}
+    if w: ld["dateCreated"] = w['iso']
+    if r.get('place'): ld["contentLocation"] = {"@type": "Place", "name": r['place']}
+    if x and x.get('camera'):
+        ld["exifData"] = [{"@type": "PropertyValue", "name": k, "value": v} for k, v in
+                          [("Camera", x.get('camera')), ("Lens", x.get('lens')), ("Aperture", f"f/{x['f']:g}" if x.get('f') else None),
+                           ("Exposure", x.get('shutter')), ("ISO", x.get('iso')), ("Focal length", f"{x['fl']}mm" if x.get('fl') else None)] if v]
+    desc = r['story'].split('. ')[0].rstrip('.') + '. A photograph by Kaden Jackson.'
+    pv = ';'.join(f'--p{j+1}:{c}' for j, (c, _) in enumerate(sorted(r['palette'], key=lambda t: -t[1])[:3]))
+    tags = ' · '.join(e(t) for t in filter(None, [r.get('place'), w['month'] if w else None, (x or {}).get('camera')]))
+    page = head(r['title'], desc, r['url'], r['src'], ld, f'<link rel="preload" as="image" href="{r["src"]}" fetchpriority="high">\n').replace('<body>', f'<body class="pd-page" style="{pv}">') + f'''<main id="main" class="pd">
+<figure class="pd-hero" id="pdh"><img src="{r['src']}" width="{r['w']}" height="{r['h']}" alt="{e(r['alt'])}" fetchpriority="high" decoding="async"></figure>
+<div class="wrap pd-body">
+ <div class="pd-main">
+  <p class="eyebrow pd-in" style="--k:0"><a href="/photos">Index</a> · {e(r['collection'])} · {i+1:02d} / {n}</p>
+  <h1 class="pd-in" style="--k:1">{e(r['title'])}</h1>
+  {f'<p class="pd-tags glass pd-in" style="--k:2">{tags}</p>' if tags else ''}
+  <p class="pd-story pd-in" style="--k:3">{e(r['story'])}</p>
+  {buy}
+  {expl}
+  <section class="pd-pal rv"><p class="eyebrow">Palette</p>{swatches(r['palette'], True)}<div class="pd-chips">{pal}</div><p class="pd-hint" aria-live="polite">Tap a color to copy it.</p></section>
+ </div>
+ <aside class="pd-spec glass rv" aria-label="Photo details"><p class="eyebrow">{'The shot' if x else 'Details'}</p><dl>{spec}</dl></aside>
+</div>
+<nav class="wrap pd-pager" aria-label="More photographs">
+ <a class="pg prev" href="{prv['url']}" rel="prev"><span class="eyebrow">Previous</span>{swatches(prv['palette'])}<b>{e(prv['title'])}</b></a>
+ <a class="pg next" href="{nxt['url']}" rel="next"><span class="eyebrow">Next</span>{swatches(nxt['palette'])}<b>{e(nxt['title'])}</b></a>
+</nav>
+{'<section class="wrap pd-rel"><p class="eyebrow">More from ' + e(r['collection']) + '</p><ul>' + rel + '</ul></section>' if rel else ''}
+</main>
+''' + tail()
+    write(f"photo/{r['slug']}.html", page)
+
+# ---------- index of every photograph ----------
+cols = Counter(r['collection'] for r in order)
+items = []
+for i, r in enumerate(order):
+    x = r['x']; w = when(x) if x else None
+    meta = ' · '.join(filter(None, [r['collection'], r.get('place'), (x or {}).get('camera'), w['month'] if w else None]))
+    items.append(f'<li class="rv"><a href="{r["url"]}"><span class="ix-n">{i+1:02d}</span><span class="ix-t"><b>{e(r["title"])}</b><i>{e(meta)}</i></span>{swatches(r["palette"])}</a></li>')
+cams = Counter((r['x'] or {}).get('camera') for r in order if r['x'])
+dated = [when(r['x']) for r in order if r['x'] and r['x'].get('date')]
+early = sum(1 for w in dated if w['d'].hour < 10)
+idx = head('Index of photographs', f'Every photograph on The Jackson Edit in one list: {n} photographs with their stories, camera settings and color palettes.', '/photos') + f'''<main id="main" class="wrap lst">
+<header class="lst-head"><p class="eyebrow">Index</p><h1>Every <em>photograph</em>.</h1>
+<p>All {n} photographs on the site, each with its own page: the story behind it, the camera settings, the time of day and the colors that make it up.</p>
+<ul class="facts"><li><b>{n}</b><span>photographs</span></li><li><b>{len(cols)}</b><span>collections</span></li><li><b>{len(cams)}</b><span>cameras</span></li><li><b>{early} of {len(dated)}</b><span>dated shots taken before 10 am</span></li></ul></header>
+<ol class="ix">{''.join(items)}</ol>
+</main>
+''' + tail()
+write('photos.html', idx)
+
+# ---------- notes ----------
+facts = dict(n=n, early=early, dated=len(dated), photos={r['slug']: r for r in order})
+posts = C.notes(facts)
+cards = []
+for p in posts:
+    feat = facts['photos'][p['photo']]
+    fig = f'<figure class="nt-fig"><a href="{feat["url"]}"><img src="{feat["src"]}" width="{feat["w"]}" height="{feat["h"]}" alt="{e(feat["alt"])}" decoding="async"></a><figcaption><a href="{feat["url"]}">{e(feat["title"])} →</a></figcaption></figure>'
+    ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p['title'], "description": p['dek'],
+          "author": {"@type": "Person", "name": "Kaden Jackson", "url": SITE + "/"}, "image": SITE + feat['src'],
+          "datePublished": p['date'], "url": f"{SITE}/notes/{p['slug']}"}
+    body = head(p['title'], p['dek'], f"/notes/{p['slug']}", feat['src'], ld) + f'''<main id="main" class="wrap nt">
+<article>
+<header class="nt-head"><p class="eyebrow"><a href="/notes/">Field notes</a> · <time datetime="{p['date']}">{datetime.date.fromisoformat(p['date']).strftime('%B %-d, %Y')}</time> · {p['mins']} min read</p>
+<h1>{p['title_html']}</h1><p class="nt-dek">{e(p['dek'])}</p></header>
+{fig}
+<div class="nt-txt">{p['body']}</div>
+</article>
+<nav class="nt-more" aria-label="More field notes"><p class="eyebrow">More field notes</p><ul>{''.join(f'<li><a href="/notes/{q["slug"]}"><b>{e(q["title"])}</b><i>{e(q["dek"])}</i></a></li>' for q in posts if q is not p)}</ul></nav>
+</main>
+''' + tail()
+    write(f"notes/{p['slug']}.html", body)
+    cards.append(f'<li class="rv"><a href="/notes/{p["slug"]}"><span class="ph" style="aspect-ratio:4/3"><img src="{feat["src"]}" alt="" loading="lazy" decoding="async"></span><span class="nl-t"><i>{datetime.date.fromisoformat(p["date"]).strftime("%b %-d, %Y")} · {p["mins"]} min</i><b>{e(p["title"])}</b><span>{e(p["dek"])}</span></span></a></li>')
+write('notes/index.html', head('Field notes', 'Short notes from behind the camera: light, timing, gear and the stories behind the photographs.', '/notes/') + f'''<main id="main" class="wrap lst">
+<header class="lst-head"><p class="eyebrow">Field notes</p><h1>Notes from <em>behind the camera</em>.</h1>
+<p>Short pieces on light, timing, gear and the habits behind the photographs. Written for anyone curious about how a picture came to be.</p></header>
+<ul class="nl">{''.join(cards)}</ul>
+</main>
+''' + tail())
+
+# ---------- studio pages ----------
+for pg in C.pages(facts, order, cams):
+    write(pg['file'], head(pg['title'], pg['desc'], pg['path'], ld=pg.get('ld')) + f'<main id="main" class="wrap st">\n{pg["body"]}\n</main>\n' + tail())
+
+# ---------- sitemap ----------
+urls = [('/', '1.0', 'monthly'), ('/photos', '0.8', 'monthly'), ('/notes/', '0.7', 'monthly'), ('/about', '0.7', 'yearly'),
+        ('/faq', '0.5', 'yearly'), ('/licensing', '0.4', 'yearly'), ('/press', '0.4', 'yearly'), ('/contact', '0.5', 'yearly')]
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+for u, pr, cf in urls: sm.append(f'  <url><loc>{SITE}{u}</loc><changefreq>{cf}</changefreq><priority>{pr}</priority></url>')
+for p in posts: sm.append(f'  <url><loc>{SITE}/notes/{p["slug"]}</loc><lastmod>{p["date"]}</lastmod><priority>0.6</priority></url>')
+for r in order:
+    sm.append(f'  <url><loc>{SITE}{r["url"]}</loc><priority>0.6</priority><image:image><image:loc>{SITE}{r["src"]}</image:loc><image:title>{e(r["title"])}</image:title><image:caption>{e(r["alt"])}</image:caption></image:image></url>')
+sm.append('</urlset>')
+write('sitemap.xml', '\n'.join(sm) + '\n')
+
+# ---------- links from the home page and shared nav/footer ----------
+s = V
+for r in order:
+    if r['set'] == 'portfolio':
+        s = re.sub(r'(<figure class="slide[^"]*"(?: data-mstart)? data-t="' + re.escape(e(r['title'], quote=True)) + r'")(?: data-p="[^"]*")?', r'\1 data-p="' + r['url'] + '"', s, count=1)
+    else:
+        s, k = re.subn(r'(<li class="card" data-tags="[^"]+")(?: data-p="[^"]*")?><a href="(?:' + re.escape(e(r['faa'], quote=True)) + '|' + re.escape(r['url']) + r')"[^>]*>',
+                       lambda m: f'{m.group(1)} data-p="{r["url"]}"><a href="{r["url"]}" aria-label="{e(r["title"])}: story and details">', s, count=1)
+        assert k == 1, r['title']
+s = s.replace('<p id="rt" class="title"', '<p id="rt" class="title"')
+s = re.sub(r'<p class="title" id="rt" aria-live="polite">(?:<a[^>]*>)?([^<]*)(?:</a>)?</p>', lambda m: f'<p class="title" id="rt" aria-live="polite"><a id="rtl" href="{order[0]["url"]}">{m.group(1)}</a></p>', s, count=1)
+s = s.replace('<p>Tap any photograph to see it larger.</p>', '<p>Tap any photograph for its story and details.</p>')
+open(os.path.join(ROOT, 'index.html'), 'w').write(s)
+for f in ['index.html', 'contact.html', 'thanks.html', '404.html']:
+    p = os.path.join(ROOT, f); t = open(p).read()
+    t = re.sub(r'<header class="nav" id="nav">.*?</header>', lambda m: NAV, t, count=1, flags=re.S)
+    t = re.sub(r'<footer class="foot">.*?</footer>', lambda m: FOOT, t, count=1, flags=re.S)
+    open(p, 'w').write(t)
+print(f'built {n} photo pages, {len(posts)} notes, index, studio pages, sitemap')

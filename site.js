@@ -41,7 +41,7 @@
   sl[i].classList.remove('on');sl[i].setAttribute('aria-hidden','true');
   i=(k+n)%n;load(i);load(i+1);load(i+2);
   sl[i].classList.add('on');sl[i].setAttribute('aria-hidden','false');
-  rn.textContent=(i<9?'0':'')+(i+1);rt.textContent=sl[i].dataset.t;
+  rn.textContent=(i<9?'0':'')+(i+1);var rl=d.getElementById('rtl');if(rl){rl.textContent=sl[i].dataset.t;if(sl[i].dataset.p)rl.href=sl[i].dataset.p}else rt.textContent=sl[i].dataset.t;
   left=T;t0=performance.now();setBar(0);
   if(sc){sc.setAttribute('aria-valuenow',i+1);sc.setAttribute('aria-valuetext',sl[i].dataset.t+', '+(i+1)+' of '+n)}
  }
@@ -75,6 +75,8 @@
  var sx=0,sy=0;
  st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  st.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(dx<0?i+1:i-1)},{passive:true});
+ /* tap a slide to open its story */
+ st.style.cursor='pointer';st.addEventListener('click',function(e){if(e.target.tagName!=='IMG')return;var p=sl[i].dataset.p;if(p)location.href=p});
  function setVis(v){if(v===vis)return;if(!v)left=left-(performance.now()-t0);else t0=performance.now();vis=v}
  d.addEventListener('visibilitychange',function(){setVis(!d.hidden)});
  if('IntersectionObserver' in window)new IntersectionObserver(function(es){setVis(es[0].isIntersecting&&!d.hidden)},{threshold:.25}).observe(st);
@@ -144,7 +146,7 @@
 
 /* r18 photo viewer: see the work large, with a quiet print link */
 (function(){
- var d=document,lb=d.getElementById('lb'),grid=d.getElementById('grid');if(!lb||!grid)return;
+ var d=document,lb=d.getElementById('lb'),grid=d.getElementById('grid');if(!lb||!grid||grid.querySelector('[data-p]'))return;
  var img=d.getElementById('lbi'),t=d.getElementById('lbt'),c=d.getElementById('lbc'),l=d.getElementById('lbl'),
   cards=[].slice.call(grid.querySelectorAll('.card')),list=[],k=0,back=null;
  var cnt=d.getElementById('lbcount');
@@ -211,4 +213,29 @@
    a.classList.add('tilt');a.style.transform='translateY(-5px) rotateX('+(-y*5).toFixed(2)+'deg) rotateY('+(x*6).toFixed(2)+'deg)'});
   a.addEventListener('pointerleave',function(){a.classList.remove('tilt');a.style.transform=''});
  });
+})();
+
+/* r27 photo pages: copy a palette color */
+(function(){
+ var d=document,h=d.querySelector('.pd-hint');
+ d.querySelectorAll('.chipc').forEach(function(b){b.addEventListener('click',function(){
+  var x=b.dataset.hex.toUpperCase();
+  function ok(){d.querySelectorAll('.chipc.ok').forEach(function(q){q.classList.remove('ok')});b.classList.add('ok');if(h)h.textContent='Copied '+x+'.'}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(ok,function(){if(h)h.textContent=x});else if(h)h.textContent=x;
+ })});
+})();
+
+/* r27b cinematic: hero drifts back as the story comes forward; glass catches the light */
+(function(){
+ var d=document,W=window,h=d.getElementById('pdh');
+ d.querySelectorAll('.pd-spec dl div').forEach(function(r,k){r.style.setProperty('--r',k)});
+ var rm=W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(h&&!rm){var tk=false;function u(){tk=false;var r=h.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height*.9)));h.style.setProperty('--sp',p.toFixed(3))}
+  W.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(u)}},{passive:true});u()}
+ var sp=d.querySelector('.pd-spec');
+ if(sp&&!rm&&W.matchMedia('(hover:hover)').matches)sp.addEventListener('pointermove',function(e){var r=sp.getBoundingClientRect();sp.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(2));sp.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(2))});
+ /* the photo you tap carries into its page */
+ d.addEventListener('click',function(e){var a=e.target.closest('#grid .card a');if(a){var im=a.querySelector('img');if(im)im.style.viewTransitionName='hero'}},true);
+ var st=d.getElementById('stage');if(st)st.addEventListener('click',function(e){if(e.target.tagName==='IMG')e.target.style.viewTransitionName='hero'},true);
+ W.addEventListener('pageshow',function(){d.querySelectorAll('[style*="view-transition-name"]').forEach(function(x){x.style.viewTransitionName=''})});
 })();
