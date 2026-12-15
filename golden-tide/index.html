@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Golden Tide</title>
+<meta name="description" content="When low tide meets golden hour. Tides, light and sky for beach photographers and early walkers.">
+<meta name="theme-color" content="#0f2a36">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Golden Tide">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#f4efe6;--mute:rgba(244,239,230,.62);--faint:rgba(244,239,230,.38);--line:rgba(244,239,230,.12);
+ --gold:#f2c36b;--gold2:#e89a4f;--sea:#6fb3c7;--deep:#0f2a36;--deeper:#0a1d26;
+ --glass:linear-gradient(140deg,rgba(255,255,255,.12),rgba(255,255,255,.04));--gbd:rgba(255,255,255,.16);
+ --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,sans-serif;
+ --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--deeper)}
+body{margin:0;min-height:100svh;color:var(--ink);font:400 16px/1.45 var(--sans);-webkit-font-smoothing:antialiased;
+ background:radial-gradient(120% 70% at 80% -10%,rgba(242,195,107,.28),transparent 60%),radial-gradient(90% 60% at -10% 20%,rgba(111,179,199,.22),transparent 60%),linear-gradient(180deg,#14394a 0%,var(--deep) 40%,var(--deeper) 100%);background-attachment:fixed;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 90px)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--gbd);box-shadow:0 18px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.14)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.brand{font-family:var(--serif);font-size:26px;letter-spacing:-.01em;margin-right:auto}
+.brand i{color:var(--gold)}
+.loc{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 12px;border-radius:99px;font-size:14px;font-weight:500;max-width:62%}
+.loc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loc svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--gold);stroke-width:2}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.hero{border-radius:28px;padding:22px 20px 20px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -30% -60% auto;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(242,195,107,.35),transparent 65%);pointer-events:none}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1.02;margin:0 0 8px;letter-spacing:-.01em;padding-right:64px}
+.hero .eyebrow{padding-right:70px}
+.hero h1 em{color:var(--gold)}
+.hero p{margin:0;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:13px}
+.chip b{font-weight:600}
+.score{position:absolute;top:18px;right:18px;width:58px;height:58px}
+.score svg{width:100%;height:100%;transform:rotate(-90deg)}
+.score circle{fill:none;stroke-width:5}
+.score .bg{stroke:rgba(255,255,255,.12)}.score .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1.2s var(--ease)}
+.score b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:22px}
+.sec{margin-top:26px}
+.card{border-radius:24px;padding:16px}
+.chart{position:relative;margin:0 -4px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:14px;margin-top:10px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;height:34px;padding:0 13px;border-radius:99px;font-size:13px;font-weight:500;color:var(--mute);border:1px solid var(--line)}
+.day.on{background:var(--ink);color:var(--deeper);border-color:var(--ink)}
+.light{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.light div{padding:12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.light b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1}
+.light span{font-size:12px;color:var(--mute)}
+.win{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:14px 4px;border-top:1px solid var(--line)}
+.win:first-child{border-top:0}
+.win .when{font-size:12px;color:var(--mute);grid-column:2}
+.win .what{font-family:var(--serif);font-size:21px;line-height:1.15;grid-column:2;grid-row:1}
+.win .ic{grid-row:1/3;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(242,195,107,.14);color:var(--gold);font-size:18px}
+.win .ic.pm{background:rgba(232,154,79,.16);color:var(--gold2)}
+.stars{grid-row:1/3;font-size:13px;letter-spacing:2px;color:var(--gold);white-space:nowrap}
+.stars s{text-decoration:none;color:rgba(255,255,255,.18)}
+.lock{position:relative}
+.lock::after{content:"";position:absolute;inset:0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:linear-gradient(180deg,rgba(10,29,38,0),rgba(10,29,38,.7) 40%);border-radius:0 0 24px 24px}
+.pro-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;margin-top:12px;border-radius:99px;font-weight:600;color:#1d1406;background:linear-gradient(135deg,#f6d38c,#e9a456);box-shadow:0 10px 30px rgba(233,164,86,.35)}
+.note{font-size:12px;color:var(--faint);margin:12px 4px 0}
+.tabbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:99px;z-index:10}
+.tabbar button{height:44px;padding:0 18px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mute)}
+.tabbar button.on{background:rgba(255,255,255,.14);color:var(--ink)}
+.view[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,14,19,.45)}
+.sheet[hidden]{display:none}
+.sheet .in{width:100%;max-width:560px;max-height:86svh;overflow:auto;border-radius:28px 28px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);background:linear-gradient(180deg,#183f50,#0d2430);border:1px solid var(--gbd);animation:up .45s var(--ease)}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sheet h2{font-family:var(--serif);font-weight:400;font-size:32px;margin:4px 0 6px}
+.search{width:100%;height:48px;border-radius:16px;border:1px solid var(--gbd);background:rgba(255,255,255,.07);color:var(--ink);font:inherit;padding:0 14px;outline:0}
+.search:focus{border-color:var(--gold)}
+.list{margin-top:10px}
+.list button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:13px 4px;border-top:1px solid var(--line)}
+.list small{color:var(--mute)}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:16px;border:1px solid var(--gbd);background:rgba(255,255,255,.07);font-weight:500;margin-top:10px}
+.plans{display:grid;gap:8px;margin:16px 0}
+.plan{display:flex;justify-content:space-between;align-items:center;padding:16px;border-radius:18px;border:1px solid var(--gbd);background:rgba(255,255,255,.05)}
+.plan.best{border-color:var(--gold);background:rgba(242,195,107,.1)}
+.plan b{font-size:16px}.plan small{display:block;color:var(--mute);font-size:12.5px}
+.plan span{font-family:var(--serif);font-size:24px}
+.perks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:9px}
+.perks li{display:flex;gap:10px;font-size:15px}.perks li::before{content:"✦";color:var(--gold)}
+.skel{height:300px;border-radius:24px;background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.04) 70%);background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.err{padding:18px;border-radius:20px;background:rgba(232,120,90,.12);border:1px solid rgba(232,120,90,.35);font-size:14px}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px;border-top:1px solid var(--line)}
+.seg{display:flex;padding:3px;border-radius:99px;background:rgba(255,255,255,.07)}
+.seg button{height:32px;padding:0 12px;border-radius:99px;font-size:13px;color:var(--mute)}
+.seg button.on{background:var(--ink);color:var(--deeper)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div class="brand">Golden <i>Tide</i></div>
+  <button class="loc glass" id="locBtn" aria-label="Change beach"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="locName">Finding your beach…</span></button>
+ </header>
+
+ <main id="vToday" class="view">
+  <div id="heroWrap"><div class="skel"></div></div>
+  <section class="sec">
+   <p class="eyebrow">Tide &amp; light</p>
+   <div class="days" id="days"></div>
+   <div class="card glass"><div class="chart" id="chart"></div>
+    <div class="legend"><span><i style="background:rgba(242,195,107,.55)"></i>Golden hour</span><span><i style="background:rgba(111,140,220,.45)"></i>Blue hour</span><span><i style="background:rgba(0,0,0,.35)"></i>Night</span></div>
+   </div>
+  </section>
+  <section class="sec"><p class="eyebrow">The light</p><div class="light" id="light"></div></section>
+ </main>
+
+ <main id="vWeek" class="view" hidden>
+  <p class="eyebrow">Golden low tides ahead</p>
+  <div class="card glass" id="weekList"></div>
+  <div id="weekLock"></div>
+  <p class="note">Rated on how low the tide is during golden hour and how likely the clouds are to light up. Sky odds use the National Weather Service forecast, which reaches about a week out; after that, ratings are tide-only.</p>
+ </main>
+
+ <main id="vSettings" class="view" hidden>
+  <p class="eyebrow">Settings</p>
+  <div class="card glass">
+   <div class="setrow"><span>Golden hour</span><div class="seg" id="segWhen"><button data-v="both">Both</button><button data-v="am">Sunrise</button><button data-v="pm">Sunset</button></div></div>
+   <div class="setrow"><span>Units</span><div class="seg" id="segUnits"><button data-v="ft">Feet</button><button data-v="m">Meters</button></div></div>
+   <div class="setrow"><span>Golden Tide Pro</span><button class="chip" id="proBtn2">See Pro</button></div>
+  </div>
+  <p class="note">Tide predictions: NOAA CO-OPS. Weather: National Weather Service. Sun positions are calculated on your phone. Predictions aren't for navigation.</p>
+ </main>
+</div>
+
+<nav class="tabbar glass"><button class="on" data-v="vToday">Today</button><button data-v="vWeek">Windows</button><button data-v="vSettings">Settings</button></nav>
+
+<div class="sheet" id="locSheet" hidden><div class="in">
+ <p class="eyebrow">Choose a beach</p><h2>Where are you shooting?</h2>
+ <button class="btn2" id="useGps">Use my location</button>
+ <input class="search" id="q" placeholder="Search tide stations (e.g. Mayport, Montauk)" autocomplete="off" style="margin-top:10px">
+ <div class="list" id="results"></div>
+</div></div>
+
+<div class="sheet" id="proSheet" hidden><div class="in">
+ <p class="eyebrow">Golden Tide Pro</p><h2>Never miss the good light.</h2>
+ <ul class="perks"><li>Golden low tides 14 days out, not just 3</li><li>A heads-up the night before a great morning</li><li>Save all your favorite beaches</li><li>Home and Lock Screen widgets</li></ul>
+ <div class="plans">
+  <button class="plan best" data-p="year"><div><b>Yearly</b><small>7-day free trial, then $19.99/year</small></div><span>$1.67<small>/mo</small></span></button>
+  <button class="plan" data-p="month"><div><b>Monthly</b><small>Cancel anytime</small></div><span>$2.99</span></button>
+  <button class="plan" data-p="life"><div><b>Lifetime</b><small>Pay once</small></div><span>$39.99</span></button>
+ </div>
+ <button class="pro-cta" id="proBuy">Start free trial</button>
+ <p class="note" id="proNote">Preview build: purchases switch on once Golden Tide is in the App Store and Google Play.</p>
+</div></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),R=Math.PI/180;
+const LS={get(k,d){try{const v=localStorage.getItem('gt.'+k);return v?JSON.parse(v):d}catch(_){return d}},set(k,v){try{localStorage.setItem('gt.'+k,JSON.stringify(v))}catch(_){}}};
+let S={station:LS.get('station',null),when:LS.get('when','both'),units:LS.get('units','ft'),pro:LS.get('pro',false),day:0};
+let STATIONS=null,DATA=null;
+
+/* ---------- sun ---------- */
+function sunAlt(t,lat,lon){const n=t/864e5-10957.5,g=(357.529+.98560028*n)*R,q=280.459+.98564736*n,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,ep=(23.439-3.6e-7*n)*R;
+ const ra=Math.atan2(Math.cos(ep)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(ep)*Math.sin(L)),gm=(18.697374558+24.06570982441908*n)%24,H=(gm*15+lon)*R-ra;
+ return Math.asin(Math.sin(lat*R)*Math.sin(dec)+Math.cos(lat*R)*Math.cos(dec)*Math.cos(H))/R}
+function crossings(t0,t1,lat,lon,th){const out=[];let p=sunAlt(t0,lat,lon);for(let t=t0+6e4;t<=t1;t+=6e4){const a=sunAlt(t,lat,lon);if((p-th)*(a-th)<=0&&p!==a)out.push({t,up:a>p});p=a}return out}
+function lightDay(day0,lat,lon){const d1=day0+864e5,c=th=>crossings(day0,d1,lat,lon,th);
+ const f=(arr,up)=>(arr.find(x=>x.up===up)||{}).t;
+ const m6=c(-6),m4=c(-4),h0=c(-.833),p6=c(6);
+ return {firstLight:f(m6,true),blueEndAM:f(m4,true),sunrise:f(h0,true),goldEndAM:f(p6,true),goldStartPM:f(p6,false),sunset:f(h0,false),blueStartPM:f(m4,false),lastLight:f(m6,false)}}
+
+/* ---------- formatting ---------- */
+let TZ=undefined;
+const fmt=(t,o)=>t?new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit',...o}).format(t).replace(' AM',' am').replace(' PM',' pm'):'—';
+const dayName=(t,i)=>i===0?'Today':i===1?'Tomorrow':new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric'}).format(t);
+const ht=v=>S.units==='m'?(v*.3048).toFixed(2)+' m':v.toFixed(1)+' ft';
+function localMidnight(t){const p=new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(t).reduce((o,x)=>(o[x.type]=x.value,o),{});
+ const asUTC=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);const off=asUTC-t;return Date.UTC(+p.year,+p.month-1,+p.day)-off}
+
+/* ---------- data ---------- */
+async function loadStations(){if(STATIONS)return STATIONS;const r=await fetch('stations.json');STATIONS=(await r.json()).map(s=>({id:s[0],name:s[1],state:s[2],lat:s[3],lon:s[4]}));return STATIONS}
+function nearest(lat,lon){let b=null,bd=1e9;for(const s of STATIONS){const d=(s.lat-lat)**2+((s.lon-lon)*Math.cos(lat*R))**2;if(d<bd){bd=d;b=s}}return b}
+const ymd=t=>new Date(t).toISOString().slice(0,10).replace(/-/g,'');
+async function tides(st,days){const b=Date.now()-864e5;
+ const q=(extra)=>`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=GoldenTide&begin_date=${ymd(b)}&range=${days*24+48}&datum=MLLW&station=${st.id}&time_zone=gmt&units=english&format=json${extra}`;
+ const [c,h]=await Promise.all([fetch(q('&interval=30')).then(r=>r.json()),fetch(q('&interval=hilo')).then(r=>r.json())]);
+ if(c.error||!c.predictions)throw new Error((c.error&&c.error.message)||'No tide predictions for this station.');
+ const P=s=>Date.parse(s.replace(' ','T')+':00Z');
+ return {curve:c.predictions.map(p=>({t:P(p.t),v:+p.v})),hilo:(h.predictions||[]).map(p=>({t:P(p.t),v:+p.v,type:p.type}))}}
+function parseISOdur(s){const m=s.match(/P(?:(\d+)D)?T?(?:(\d+)H)?/);return ((+m[1]||0)*24+(+m[2]||0))*36e5}
+async function sky(st){try{
+ const pt=await fetch(`https://api.weather.gov/points/${st.lat.toFixed(4)},${st.lon.toFixed(4)}`,{headers:{Accept:'application/geo+json'}}).then(r=>{if(!r.ok)throw 0;return r.json()});
+ TZ=pt.properties.timeZone||TZ;
+ const g=await fetch(pt.properties.forecastGridData,{headers:{Accept:'application/geo+json'}}).then(r=>r.json());
+ const ser=k=>{const out=[];for(const v of (g.properties[k]&&g.properties[k].values)||[]){const [s,d]=v.validTime.split('/');const t0=Date.parse(s),dur=parseISOdur(d);for(let t=t0;t<t0+dur;t+=36e5)out.push([t,v.value])}return out};
+ return {cover:ser('skyCover'),pop:ser('probabilityOfPrecipitation')}}catch(_){return null}}
+const at=(ser,t)=>{if(!ser||!ser.length)return null;let b=null;for(const [x,v] of ser){if(x<=t)b=v;else break}return t>ser[ser.length-1][0]+36e5?null:b};
+function tideAt(curve,t){for(let i=1;i<curve.length;i++)if(curve[i].t>=t){const a=curve[i-1],b=curve[i],f=(t-a.t)/(b.t-a.t);return a.v+(b.v-a.v)*f}return null}
+
+/* ---------- scoring ---------- */
+function rate(DATA,t0,t1){const mid=(t0+t1)/2,{curve}=DATA.tide;
+ const win=curve.filter(p=>Math.abs(p.t-mid)<13*36e5),lo=Math.min(...win.map(p=>p.v)),hi=Math.max(...win.map(p=>p.v));
+ let low=Infinity,lowT=mid;for(let t=t0;t<=t1;t+=6e5){const v=tideAt(curve,t);if(v!=null&&v<low){low=v;lowT=t}}
+ const rel=hi>lo?(low-lo)/(hi-lo):.5,tideS=Math.max(0,1-rel*1.4);
+ const cv=DATA.sky?at(DATA.sky.cover,mid):null,pp=DATA.sky?at(DATA.sky.pop,mid):null;
+ let skyS=null,skyTxt='';
+ if(cv!=null){skyS=cv<15?.55:cv<=70?1:cv<=88?.55:.15;if(pp!=null&&pp>=50)skyS*=.4;skyTxt=cv<15?'clear sky':cv<=70?`${cv}% clouds, good color odds`:cv<=88?`${cv}% clouds`:'overcast';if(pp>=40)skyTxt+=`, ${pp}% rain`}
+ const total=skyS==null?tideS:.55*tideS+.45*skyS;
+ const v1=tideAt(curve,t0+6e5),v2=tideAt(curve,t1-6e5),dir=v2<v1-.05?'falling':v2>v1+.05?'rising':'slack';
+ return {score:total,stars:Math.max(1,Math.round(total*5)),low,lowT,rel,dir,skyTxt,cover:cv,pop:pp}}
+function windows(DATA,days){const {lat,lon}=DATA.st,out=[];let d0=localMidnight(Date.now());
+ for(let i=0;i<days;i++){const dt=d0+i*864e5,L=lightDay(dt+3*36e5,lat,lon);
+  if(S.when!=='pm'&&L.blueEndAM&&L.goldEndAM)out.push({i,kind:'am',t0:L.blueEndAM,t1:L.goldEndAM,day:dt,...rate(DATA,L.blueEndAM,L.goldEndAM)});
+  if(S.when!=='am'&&L.goldStartPM&&L.blueStartPM)out.push({i,kind:'pm',t0:L.goldStartPM,t1:L.blueStartPM,day:dt,...rate(DATA,L.goldStartPM,L.blueStartPM)})}
+ return out.filter(w=>w.t1>Date.now())}
+
+/* ---------- render ---------- */
+function starsHTML(n){return '★'.repeat(n)+'<s>'+'★'.repeat(5-n)+'</s>'}
+function hero(W){W=W.filter(w=>w.i<3);const best=W.reduce((a,b)=>b.score>a.score?b:a,W[0]);if(!best)return '<div class="err">No golden-hour windows found.</div>';
+ const when=dayName(best.day,best.i),pct=Math.round(best.score*100),C=2*Math.PI*25;
+ const tideTxt=best.rel<.25?`Low tide ${ht(best.low)} at ${fmt(best.lowT)}`:`Tide ${best.dir}, ${ht(best.low)}`;
+ return `<div class="hero glass"><p class="eyebrow">Best light in the next 3 days</p>
+  <h1>${when}, <em>${fmt(best.t0)}</em></h1><p>${best.kind==='am'?'Sunrise':'Sunset'} golden hour until ${fmt(best.t1)}</p>
+  <div class="chips"><span class="chip">🌊 <b>${tideTxt}</b></span>${best.skyTxt?`<span class="chip">☁︎ ${best.skyTxt}</span>`:''}</div>
+  <div class="score" aria-label="Score ${pct} out of 100"><svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" cx="30" cy="30" r="25" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-best.score)}"/></svg><b>${pct}</b></div></div>`}
+function chart(DATA,dayIdx){const el=$('#chart'),{lat,lon}=DATA.st,d0=localMidnight(Date.now())+dayIdx*864e5,d1=d0+864e5;
+ const pts=DATA.tide.curve.filter(p=>p.t>=d0-36e5&&p.t<=d1+36e5);if(pts.length<3){el.innerHTML='<p class="note">No tide data for this day.</p>';return}
+ const W=520,H=230,pad=26,lo=Math.min(...pts.map(p=>p.v)),hi=Math.max(...pts.map(p=>p.v)),X=t=>(t-d0)/(d1-d0)*W,Y=v=>pad+(1-(v-lo)/(hi-lo||1))*(H-pad*2-14);
+ const L=lightDay(d0+3*36e5,lat,lon),band=(a,b,c)=>a&&b?`<rect x="${X(a)}" y="0" width="${Math.max(0,X(b)-X(a))}" height="${H-14}" fill="${c}"/>`:'';
+ let path='M'+pts.map(p=>X(p.t).toFixed(1)+' '+Y(p.v).toFixed(1)).join('L');const area=path+`L${X(pts[pts.length-1].t)} ${H-14}L${X(pts[0].t)} ${H-14}Z`;
+ const hl=DATA.tide.hilo.filter(p=>p.t>=d0&&p.t<=d1).map(p=>`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="3.5" fill="${p.type==='L'?'#f2c36b':'#cfe6ee'}"/><text x="${X(p.t)}" y="${p.type==='H'?Y(p.v)-10:Y(p.v)+18}" text-anchor="middle" font-size="11" fill="rgba(244,239,230,.85)" font-family="Inter Tight">${p.type==='H'?'High':'Low'} ${fmt(p.t)}</text>`).join('');
+ const now=Date.now(),nowL=now>d0&&now<d1?`<line x1="${X(now)}" x2="${X(now)}" y1="0" y2="${H-14}" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="${X(now)}" cy="${Y(tideAt(DATA.tide.curve,now))}" r="5" fill="#fff"/>`:'';
+ const ticks=[0,6,12,18].map(h=>`<text x="${X(d0+h*36e5)+2}" y="${H}" font-size="10" fill="rgba(244,239,230,.45)" font-family="Inter Tight">${h===0?'12a':h===12?'12p':h<12?h+'a':(h-12)+'p'}</text>`).join('');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tide and light chart">
+  <defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6fb3c7" stop-opacity=".55"/><stop offset="1" stop-color="#6fb3c7" stop-opacity=".04"/></linearGradient></defs>
+  ${band(d0,L.firstLight,'rgba(0,0,0,.32)')}${band(L.lastLight,d1,'rgba(0,0,0,.32)')}
+  ${band(L.firstLight,L.blueEndAM,'rgba(111,140,220,.28)')}${band(L.blueStartPM,L.lastLight,'rgba(111,140,220,.28)')}
+  ${band(L.blueEndAM,L.goldEndAM,'rgba(242,195,107,.5)')}${band(L.goldStartPM,L.blueStartPM,'rgba(242,195,107,.5)')}
+  <path d="${area}" fill="url(#tg)"/><path d="${path}" fill="none" stroke="#9fd0de" stroke-width="2.2" stroke-linejoin="round"/>${hl}${nowL}${ticks}</svg>`;
+ $('#light').innerHTML=[['First light',L.firstLight],['Sunrise',L.sunrise],['Golden ends',L.goldEndAM],['Golden starts',L.goldStartPM],['Sunset',L.sunset],['Last light',L.lastLight]].map(([k,t])=>`<div><b>${fmt(t)}</b><span>${k}</span></div>`).join('')}
+function days(){const d0=localMidnight(Date.now());$('#days').innerHTML=[0,1,2].map(i=>`<button class="day${i===S.day?' on':''}" data-i="${i}">${dayName(d0+i*864e5+12*36e5,i)}</button>`).join('')}
+function week(W){const free=S.pro?W:W.filter(w=>w.i<3),lockd=S.pro?[]:W.filter(w=>w.i>=3).slice(0,3);
+ const row=w=>`<div class="win"><div class="ic ${w.kind}">${w.kind==='am'?'☀︎':'☾'}</div><div class="what">${dayName(w.day+12*36e5,w.i)} · ${fmt(w.t0)}</div><div class="when">${w.rel<.25?'Low tide '+ht(w.low)+' at '+fmt(w.lowT):'Tide '+w.dir+', '+ht(w.low)}${w.skyTxt?' · '+w.skyTxt:''}</div><div class="stars">${starsHTML(w.stars)}</div></div>`;
+ $('#weekList').innerHTML=free.map(row).join('')||'<p class="note">No windows.</p>';
+ $('#weekLock').innerHTML=lockd.length?`<div class="card glass lock" style="margin-top:10px">${lockd.map(row).join('')}</div><button class="pro-cta" data-pro>See 14 days with Pro</button>`:''}
+function render(){if(!DATA)return;const W=windows(DATA,S.pro?14:7);$('#heroWrap').innerHTML=hero(W);days();chart(DATA,S.day);week(W);
+ requestAnimationFrame(()=>{const fg=document.querySelector('.score .fg');if(fg)fg.style.strokeDashoffset=fg.dataset.off})}
+
+async function load(){if(!S.station)return;$('#locName').textContent=S.station.name;$('#heroWrap').innerHTML='<div class="skel"></div>';
+ try{const [tide,sk]=await Promise.all([tides(S.station,15),sky(S.station)]);DATA={st:S.station,tide,sky:sk};LS.set('cache',{at:Date.now(),st:S.station.id});render()}
+ catch(e){$('#heroWrap').innerHTML=`<div class="err">Couldn't load tides for ${S.station.name}. ${e.message||''} Check your connection, or pick another station.</div>`}}
+
+/* ---------- UI ---------- */
+document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==b.dataset.v);scrollTo(0,0)});
+$('#days').onclick=e=>{const b=e.target.closest('.day');if(!b)return;S.day=+b.dataset.i;days();chart(DATA,S.day)};
+const open=id=>{$(id).hidden=false},close=id=>{$(id).hidden=true};
+document.querySelectorAll('.sheet').forEach(s=>s.onclick=e=>{if(e.target===s)s.hidden=true});
+$('#locBtn').onclick=async()=>{open('#locSheet');await loadStations();$('#q').focus()};
+$('#q').oninput=()=>{const q=$('#q').value.trim().toLowerCase();if(q.length<2){$('#results').innerHTML='';return}
+ $('#results').innerHTML=STATIONS.filter(s=>(s.name+' '+s.state).toLowerCase().includes(q)).slice(0,30).map(s=>`<button data-id="${s.id}"><span>${s.name}</span><small>${s.state||''}</small></button>`).join('')};
+$('#results').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(STATIONS.find(s=>s.id===b.dataset.id))};
+function pick(s){S.station=s;LS.set('station',s);close('#locSheet');S.day=0;load()}
+$('#useGps').onclick=()=>{$('#useGps').textContent='Finding you…';navigator.geolocation.getCurrentPosition(async p=>{await loadStations();pick(nearest(p.coords.latitude,p.coords.longitude));$('#useGps').textContent='Use my location'},()=>{$('#useGps').textContent='Location is off. Search below instead.'},{timeout:10000})};
+document.addEventListener('click',e=>{if(e.target.closest('[data-pro],#proBtn2'))open('#proSheet')});
+document.querySelectorAll('.plan').forEach(p=>p.onclick=()=>{document.querySelectorAll('.plan').forEach(x=>x.classList.toggle('best',x===p));$('#proBuy').textContent=p.dataset.p==='year'?'Start free trial':p.dataset.p==='month'?'Subscribe for $2.99/month':'Buy once for $39.99'});
+$('#proBuy').onclick=()=>{S.pro=true;LS.set('pro',true);$('#proNote').textContent='Preview: Pro is switched on so you can try it. In the store version this is a real purchase.';setTimeout(()=>{close('#proSheet');render()},900)};
+const seg=(id,key)=>{const el=$(id);const set=()=>el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===S[key]));set();el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;LS.set(key,S[key]);set();render()}};
+seg('#segWhen','when');seg('#segUnits','units');
+
+(async()=>{if(!S.station){await loadStations();S.station=STATIONS.find(s=>s.id==='8720218')||STATIONS[0];LS.set('station',S.station)}load();
+ if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+})();
+</script>
+</body>
+</html>
