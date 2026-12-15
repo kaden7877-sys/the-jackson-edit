@@ -15,9 +15,9 @@ def notes(F):
              title_html='Why it\'s always a <em>sunrise</em>',
              dek='Atlantic Beach faces east, so the sun comes up over the water and goes down behind you.',
              body=f'''<p>If you scroll through the beach photos on here, you won't find a sunset over the ocean. Atlantic Beach faces east. The sun comes up over the water and goes down behind the houses, so if I want the sun in the shot, I have to be out there early.</p>
-<p>{L('rays-over-the-surf','Rays over the surf',F)}, {L('low-tide','Low tide',F)} and {L('daybreak','Daybreak',F)} were all taken around 7:30 in the morning.</p>
+<p>{L('rays-over-the-surf','Rays over the surf',F)}, {L('low-tide','Low tide',F)} and {L('daybreak','Daybreak',F)} were all taken early in the morning, not long after sunrise.</p>
 <p>Early light is low and comes in from the side, so it catches the edges of things: clouds, wings, wet sand. It also doesn't last. Give it fifteen minutes and it's just regular daylight.</p>
-<p>Evenings still work, just facing the other way. {L('wings-open','Wings open',F)} was 5:55 pm with the sun behind the gull.</p>'''),
+<p>Evenings still work, just facing the other way. {L('wings-open','Wings open',F)} was late in the day, with the sun behind the gull.</p>'''),
         dict(slug='one-long-lens', date='2026-12-14', mins=2, photo='wings-open',
              title='Shooting birds from far away',
              title_html='Shooting birds from <em>far away</em>',
@@ -33,13 +33,13 @@ def notes(F):
              body=f'''<p>The photo that opens the home page, {L('shoreline-walk','Shoreline walk',F)}, was taken on a Canon EOS 10D. It came out in 2003 and it's 6.3 megapixels, way less than any phone now.</p>
 <p>Doesn't really matter. The sun came through the clouds, a couple walked by with their dog, and the camera caught it. A newer camera would've gotten more detail, but it wouldn't have been the same picture.</p>
 <p>{L('light-over-the-islands','Light over the islands',F)} is from the same camera. Most everything else is a Canon Rebel T3i. The full list is on the <a class="u" href="/about#kit">About page</a>.</p>'''),
-        dict(slug='two-days-on-the-water', date='2026-12-14', mins=1, photo='channel-marker',
-             title='Two days in the Virgin Islands',
-             title_html='Two days in the <em>Virgin Islands</em>',
-             dek='Five photos from August 16 and 17, mostly from a boat.',
-             body=f'''<p>Five of the photos in the slideshow are from two days in the U.S. Virgin Islands in August: {L('the-red-ferry','The red ferry',F)}, {L('private','Private',F)}, {L('light-over-the-islands','Light over the islands',F)}, {L('lady-venture','Lady Venture',F)} and {L('channel-marker','Channel marker',F)}.</p>
-<p>Midday sun is usually the worst light there is, but over water that clear it's great. {L('private','Private',F)} was 12:13 in the afternoon, looking almost straight down. You can see the line going all the way to the bottom.</p>
-<p>{L('lady-venture','Lady Venture',F)} and {L('channel-marker','Channel marker',F)} were four minutes apart, 5:31 and 5:35.</p>'''),
+        dict(slug='virgin-islands', date='2026-12-14', mins=1, photo='channel-marker',
+             title='Out in the Virgin Islands',
+             title_html='Out in the <em>Virgin Islands</em>',
+             dek='Five photos from the U.S. Virgin Islands.',
+             body=f'''<p>Five of the photos in the slideshow are from the U.S. Virgin Islands: {L('the-red-ferry','The red ferry',F)}, {L('private','Private',F)}, {L('light-over-the-islands','Light over the islands',F)}, {L('lady-venture','Lady Venture',F)} and {L('channel-marker','Channel marker',F)}.</p>
+<p>Midday sun is usually the worst light there is, but over water that clear it's great. {L('private','Private',F)} was taken right around high noon, looking almost straight down. You can see the line going all the way to the bottom.</p>
+<p>{L('lady-venture','Lady Venture',F)} and {L('channel-marker','Channel marker',F)} were taken just a few minutes apart, late in the afternoon.</p>'''),
         dict(slug='when-color-gets-in-the-way', date='2026-12-14', mins=1, photo='low-tide',
              title='Why some of these are black and white',
              title_html='Why some of these are <em>black and white</em>',

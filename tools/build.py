@@ -49,11 +49,14 @@ for p in base:
 # ---------- helpers ----------
 def tod(h, m):
     t = h + m / 60
-    if t < 6.5: return 'Before sunrise'
-    if t < 9: return 'Early morning'
-    if t < 11: return 'Morning'
-    if t < 14: return 'Midday'
-    if t < 16.5: return 'Afternoon'
+    if t < 7: return 'Around sunrise'
+    if t < 8.5: return 'Early morning'
+    if t < 10.5: return 'Mid-morning'
+    if t < 11.5: return 'Late morning'
+    if t < 12.5: return 'High noon'
+    if t < 14: return 'Early afternoon'
+    if t < 16: return 'Afternoon'
+    if t < 17.25: return 'Late afternoon'
     if t < 19.5: return 'Golden hour'
     return 'Evening'
 
@@ -146,7 +149,7 @@ for i, r in enumerate(order):
         if x.get('shutter'): rows.append(('Shutter', f"{x['shutter']} sec"))
         if x.get('iso'): rows.append(('ISO', str(x['iso'])))
     if w:
-        rows.append(('Light', f"{w['label']} · {w['clock']}"))
+        rows.append(('Time of day', w['label']))
         rows.append(('Date', f'<time datetime="{w["iso"]}">{w["day"]}</time>'))
     if r.get('place'): rows.append(('Place', e(r['place'])))
     rows.append(('Collection', e(r['collection'])))
