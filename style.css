@@ -820,3 +820,37 @@ html.cs-open{overflow:hidden}
 .fold-say{min-height:1.5em;margin:0;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--acc);text-align:center}
 
 @media (prefers-reduced-motion:reduce){.fq,.fold,.fold-ab{transition:none}}
+
+/* r34 where it was shot */
+.pd-map{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.wm{margin:14px 0 0;display:grid;gap:12px}
+.wm svg{display:block;width:100%;max-width:560px;height:auto;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1px var(--line)}
+.wm-sea{fill:#dfe9ec}
+.wm-h{stroke:#9bbcc6;stroke-width:.7;opacity:.55}
+.wm-land{fill:#f1eadb;stroke:#3a3a36;stroke-width:1;stroke-linejoin:round}
+.wm-land.solo{fill:#efe6d2}
+.wm-t{font:italic 400 14px var(--serif);fill:#5f8591;letter-spacing:.02em}
+.wm-t:not([text-anchor]){text-anchor:middle}
+.wm-dot{fill:var(--acc);stroke:#fff;stroke-width:2}
+.wm-ring{fill:none;stroke:var(--acc);stroke-width:1.2;opacity:.5;transform-box:fill-box;transform-origin:center;animation:wmPing 2.8s var(--ease) infinite}
+@keyframes wmPing{0%{transform:scale(.6);opacity:.7}80%,100%{transform:scale(2.2);opacity:0}}
+.wm figcaption{display:grid;gap:2px}
+.wm figcaption b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1}
+.wm figcaption span{font-size:13px;color:var(--mute);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.wm figcaption small{font-size:11px;color:var(--mute);margin-top:4px}
+@media (prefers-reduced-motion:reduce){.wm-ring{animation:none;opacity:0}}
+
+/* r34 live weather, kept faint */
+.wx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.wx i{position:absolute;inset:-20%;will-change:transform}
+.wx-rain i{background:repeating-linear-gradient(104deg,transparent 0 46px,rgba(70,96,110,.10) 46px 47px,transparent 47px 92px);background-size:100% 140px;animation:wxRain .9s linear infinite;opacity:.9}
+.wx-rain i+i{background-size:100% 220px;animation-duration:1.4s;opacity:.55;transform:translateX(23px)}
+@keyframes wxRain{from{transform:translate3d(0,-140px,0)}to{transform:translate3d(-34px,0,0)}}
+.wx-fog i{background:radial-gradient(ellipse 60% 40% at 30% 40%,rgba(255,255,255,.55),transparent 70%),radial-gradient(ellipse 50% 35% at 75% 65%,rgba(255,255,255,.45),transparent 70%);animation:wxDrift 70s ease-in-out infinite alternate}
+.wx-fog i+i{animation-duration:95s;animation-direction:alternate-reverse;opacity:.7}
+.wx-cloud i{background:radial-gradient(ellipse 45% 30% at 25% 30%,rgba(110,120,128,.10),transparent 70%),radial-gradient(ellipse 40% 28% at 70% 60%,rgba(110,120,128,.08),transparent 70%);animation:wxDrift 90s ease-in-out infinite alternate}
+.wx-cloud i+i{animation-duration:120s;animation-direction:alternate-reverse}
+@keyframes wxDrift{from{transform:translate3d(-6%,0,0)}to{transform:translate3d(6%,2%,0)}}
+body:has(.wx-cloud) .aura i,body:has(.wx-fog) .aura i{opacity:.55}
+@media (hover:none) and (pointer:coarse){.wx-rain i+i{display:none}.wx-rain i{animation-duration:1.2s}}
+@media (prefers-reduced-motion:reduce){.wx i{animation:none}}

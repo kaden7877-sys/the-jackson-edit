@@ -111,7 +111,7 @@ def head(title, desc, path, image='/img/share.jpg', ld=None, extra=''):
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{img}"><meta property="og:type" content="website"><meta property="og:site_name" content="The Jackson Edit"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F3F1EC"><meta name="color-scheme" content="light only"><meta name="format-detection" content="telephone=no">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Jackson Edit">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Jackson Edit"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 {extra}<script>addEventListener('pagereveal',function(e){{if(e.viewTransition)document.documentElement.classList.add('vt')}})</script>\n{ldj}<link rel="stylesheet" href="/style.css?v={VER}"></head><body>
@@ -196,6 +196,36 @@ def fov_svg(x, w, h):
             f'{wedge(ref, "fov-ref")}{wedge(a, "fov-lens")}<circle cx="{cx}" cy="{cy}" r="3.5"/></svg>'
             f'<figcaption><b>{a:.0f}°</b> across the frame, {word}<span><i class="k-lens"></i>This lens <i class="k-ref"></i>iPhone main camera, {ref:.0f}°</span></figcaption></figure>')
 
+MAPS = json.load(open(f'{T}/maps.json'))
+SPOT = {'Atlantic Beach, FL': ('nefl', (-81.3987, 30.3344)), 'Mayport, FL': ('nefl', (-81.432, 30.3936)),
+        'Jacksonville, FL': ('nefl', (-81.6557, 30.3322)), 'Northeast Florida': ('nefl', None),
+        'U.S. Virgin Islands': ('usvi', None), 'St. John, U.S. Virgin Islands': ('usvi', (-64.73, 18.335)),
+        'Manitou Springs, CO': ('co', (-104.917, 38.857))}
+SEA = {'nefl': ('Atlantic Ocean', .965, .9), 'usvi': ('Caribbean Sea', .5, .9)}
+
+def where_map(place):
+    """a small drawn map: real coastline, one dot (or none, when the place is a whole area)"""
+    import math
+    if place not in SPOT: return ''
+    reg, pt = SPOT[place]; m = MAPS[reg]
+    x0, y0, x1, y1 = m['bb']; k = math.cos(math.radians((y0 + y1) / 2)); s = m['w'] / ((x1 - x0) * k)
+    f = lambda x, y: ((x - x0) * k * s, (y1 - y) * s)
+    w, h = m['w'], m['h']; sea = reg in SEA
+    g = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Map of {e(m["name"])}{", marking " + e(place) if pt else ""}">',
+         '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 3.5H7" class="wm-h"/></pattern></defs>']
+    if sea: g.append(f'<rect width="{w}" height="{h}" class="wm-sea"/><rect width="{w}" height="{h}" fill="url(#hatch)"/>')
+    g.append(f'<path class="wm-land{" solo" if not sea else ""}" d="{m["land"]}"/>')
+    if sea:
+        t, fx, fy = SEA[reg]; g.append(f'<text x="{w*fx:.0f}" y="{h*fy:.0f}" class="wm-t"{" text-anchor=\"end\"" if fx > .7 else ""}>{t}</text>')
+    if pt:
+        cx, cy = f(*pt); g.append(f'<circle class="wm-ring" cx="{cx:.1f}" cy="{cy:.1f}" r="9"/><circle class="wm-dot" cx="{cx:.1f}" cy="{cy:.1f}" r="4.5"/>')
+    g.append('</svg>')
+    lat, lon = pt[1] if pt else None, pt[0] if pt else None
+    coord = f'{abs(lat):.2f}° {"N" if lat >= 0 else "S"}, {abs(lon):.2f}° {"W" if lon < 0 else "E"}' if pt else 'Somewhere in here'
+    credit = '<small>Map data © OpenStreetMap contributors</small>' if m['osm'] else ''
+    return (f'<section class="pd-map rv"><p class="eyebrow">Where it was shot</p><figure class="wm">{"".join(g)}'
+            f'<figcaption><b>{e(place)}</b><span>{coord}</span>{credit}</figcaption></figure></section>')
+
 def write(rel, s):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w').write(s)
@@ -267,6 +297,7 @@ for i, r in enumerate(order):
   {buy}
   {expl}
   <section class="pd-pal rv"><div class="pd-pal-h"><p class="eyebrow">Palette</p><p class="pd-lib"><b class="pd-count">{pms_label(r)}</b> · Solid Coated</p></div>{swatches(r['palette'], True)}{pal}<p class="pd-hint" aria-live="polite">Tap a color to see where else it shows up, or to copy its number. <a class="u" href="/colors">Every color on the site</a></p><script type="application/json" id="cthread">{jattr({nm: {'hex': thread[nm]['hex'], 'ph': thread[nm]['ph']} for nm in set(r['pms']) if pms_ok(nm)})}</script><p class="pd-note">Each color is matched to the closest chip in the Pantone Solid Coated guide. Screens show color differently, so check a physical Pantone guide before printing.</p></section>
+  {where_map(r.get('place'))}
  </div>
  <aside class="pd-spec glass rv" aria-label="Photo details"><p class="eyebrow">{'The shot' if x else 'Details'}</p><dl>{spec}</dl>{fov_svg(x, r['w'], r['h']) if x else ''}</aside>
 </div>
@@ -328,6 +359,10 @@ cpage = head('Every color', f'All {len(thread)} Pantone colors matched across th
 </main>
 ''' + tail()
 write('colors.html', cpage)
+write('offline.html', head('Offline', 'You are offline.', '/offline').replace('<head>', '<head><meta name="robots" content="noindex">', 1) + '''<main id="main" class="page wrap">
+<div class="page-txt"><p class="eyebrow">Offline</p><h1>No <em>signal.</em></h1><p>Looks like you're offline. Any page and photo you've already looked at still opens, so try going back, or head home.</p>
+<p class="btns"><a class="btn btn-ink" href="/">Home</a><a class="btn btn-glass" href="/photos">All the photos</a></p></div></main>
+''' + tail())
 
 # ---------- notes ----------
 facts = dict(n=n, early=early, dated=len(dated), photos={r['slug']: r for r in order})

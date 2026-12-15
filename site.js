@@ -339,7 +339,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
 
 /* r33 live sky: the color wash follows the real light in Atlantic Beach right now */
 (function(){
- var d=document,root=d.documentElement,el=d.getElementById('sky');
+ var W=window,d=document,root=d.documentElement,el=d.getElementById('sky');
  var LAT=30.334,LON=-81.399,R=Math.PI/180;
  function alt(t){var n=t/864e5-10957.5,g=(357.529+.98560028*n)*R,q=280.459+.98564736*n,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,ep=(23.439-3.6e-7*n)*R;
   var ra=Math.atan2(Math.cos(ep)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(ep)*Math.sin(L)),gm=(18.697374558+24.06570982441908*n)%24,H=(gm*15+LON)*R-ra;
@@ -352,14 +352,42 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
   dusk:[[204,142,172,.42],[246,172,132,.44],[132,142,200,.4],[212,192,212,.44],[242,239,240]]};
  function mix(a,b,t){return a.map(function(c,i){return c.map(function(v,j){return v+(b[i][j]-v)*t})})}
  function path(a,pts){if(a<=pts[0][0])return K[pts[0][1]];for(var i=1;i<pts.length;i++)if(a<=pts[i][0]){var t=(a-pts[i-1][0])/(pts[i][0]-pts[i-1][0]);return mix(K[pts[i-1][1]],K[pts[i][1]],t)}return K[pts[pts.length-1][1]]}
- function label(a,rising,h){if(a<-6)return rising&&h<12?'still dark out':'after dark';if(a<-.8)return rising?'first light':'dusk';if(rising&&a<4)return 'sunrise';if(!rising&&a<1.5)return 'sunset';if(!rising&&a<15)return 'golden hour';return h<11?'morning':h<14?'midday':'afternoon'}
+ function label(a,rising,h){if(a<-6)return rising&&h<12?'still dark out':'after dark';if(a<-4)return rising?'first light':'dusk';if(a<1.5&&a>-1.5)return rising?'sunrise':'sunset';if(a<6)return 'golden hour';return h<11?'morning':h<14?'midday':'afternoon'}
+ /* golden hour: sun between 6 degrees up and 4 degrees down (the usual definition) */
+ function isG(t){var a=alt(t);return a<6&&a>-4}
+ function dur(ms){var m=Math.round(ms/6e4),h=Math.floor(m/60);m%=60;return h?(h+'h'+(m?' '+m+'m':'')):(m+' min')}
+ function golden(now){if(isG(now)){var e=now;while(isG(e)&&e-now<36e5*3)e+=6e4;return 'About '+dur(e-now)+' of golden light left.'}
+  for(var t=now;t<now+864e5*1.2;t+=12e4)if(isG(t)){while(isG(t-6e4))t-=6e4;return 'Next golden hour in '+dur(t-now)+'.'}return ''}
+ var WX=window.__jeWX||(window.__jeWX={});
  function run(){var now=Date.now(),a=alt(now),rising=alt(now+6e5)>a;
   var c=rising?path(a,[[-10,'night'],[-3,'dawn'],[5,'dawn'],[14,'day']]):path(-a,[[-20,'day'],[-10,'gold'],[-2,'gold'],[3,'dusk'],[10,'night']]);
   if(!d.body.classList.contains('pd-page')){for(var i=0;i<4;i++){var rgb=c[i].slice(0,3).map(Math.round).join(',');root.style.setProperty('--k'+(i+1),'rgba('+rgb+','+c[i][3].toFixed(2)+')');root.style.setProperty('--k'+(i+1)+'z','rgba('+rgb+',0)')}
    root.style.setProperty('--skybg','rgb('+c[4].map(Math.round).join(',')+')');root.classList.add('skyon')}
   if(el){var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(now);
    var t=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}).format(now).toLowerCase().replace(' ',' ');
-   el.querySelector('span').textContent='It’s '+t+' in Atlantic Beach, '+label(a,rising,h)+'.'+(d.body.classList.contains('pd-page')?'':' The colors on this site follow the light there.');
+   el.querySelector('span').textContent='It’s '+t+' in Atlantic Beach, '+label(a,rising,h)+(WX.say?', '+WX.say:'')+'. '+golden(now)+(d.body.classList.contains('pd-page')?'':' The colors on this site follow the light there.');
    el.querySelector('i').style.background='rgb('+c[1].slice(0,3).map(Math.round).join(',')+')';el.hidden=false}}
- try{run();setInterval(run,6e4)}catch(_){}
+ try{run();setInterval(run,6e4);W.__jeSky=run}catch(_){}
 })();
+
+/* r34 live weather: the real conditions at Mayport (National Weather Service), drawn faintly behind everything */
+(function(){
+ var d=document,W=window,WX=W.__jeWX||(W.__jeWX={});
+ function kind(txt,pw){txt=(txt||'').toLowerCase();var p=(pw||[]).map(function(x){return (x.weather||'')+' '+(x.intensity||'')}).join(' ').toLowerCase()+' '+txt;
+  if(/thunder|rain|drizzle|shower/.test(p))return 'rain';if(/fog|mist|haze|smoke/.test(p))return 'fog';if(/overcast|mostly cloudy|cloudy|broken/.test(p))return 'cloud';return 'clear'}
+ function paint(k,say){WX.kind=k;WX.say=say||'';
+  var old=d.querySelector('.wx');if(old)old.remove();
+  if(k&&k!=='clear'){var x=d.createElement('div');x.className='wx wx-'+k;x.setAttribute('aria-hidden','true');x.appendChild(d.createElement('i'));x.appendChild(d.createElement('i'));d.body.insertBefore(x,d.body.firstChild)}
+  if(W.__jeSky)try{W.__jeSky()}catch(_){}}
+ var q=(location.search.match(/[?&]wx=(rain|fog|cloud|clear)/)||[])[1];if(q){paint(q,q==='clear'?'clear skies':q==='cloud'?'cloudy':q);return}
+ var KEY='je-wx',c=null;try{c=JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(_){}
+ if(c&&Date.now()-c.t<15*6e4){paint(c.k,c.s);return}
+ if(!W.fetch)return;
+ function get(st){return fetch('https://api.weather.gov/stations/'+st+'/observations/latest',{headers:{Accept:'application/geo+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var p=j.properties||{};
+  if(!p.timestamp||Date.now()-Date.parse(p.timestamp)>3*36e5)throw 0;return p})}
+ get('KNRB').catch(function(){return get('KCRG')}).then(function(p){var t=(p.textDescription||'').trim(),k=kind(t,p.presentWeather),say=t?t.toLowerCase():'';
+  try{sessionStorage.setItem(KEY,JSON.stringify({t:Date.now(),k:k,s:say}))}catch(_){}paint(k,say)}).catch(function(){});
+})();
+
+/* r34 home screen app: works offline for pages and photos you've already seen */
+if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
