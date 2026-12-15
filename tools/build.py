@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = os.path.join(ROOT, 'tools')
 V = open(os.path.join(ROOT, 'index.html')).read()
 VER = re.search(r'style\.css\?v=(\d+)', V).group(1)
+JSVER = re.search(r'site\.js\?v=(\d+)', V).group(1)
 SITE = 'https://thejacksonedit.co'
 FAA = 'https://fineartamerica.com/profiles/kaden-jackson'
 
@@ -121,7 +122,7 @@ def head(title, desc, path, image='/img/share.jpg', ld=None, extra=''):
 def tail():
     return f'''{FOOT}
 <a class="totop glass" id="totop" href="#main" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
-<script src="/site.js?v={VER}" defer></script></body></html>
+<script src="/site.js?v={JSVER}" defer></script></body></html>
 '''
 
 def chroma(h):
@@ -316,8 +317,6 @@ for r in order:
         s = re.sub(r'(data-p="' + re.escape(r['url']) + r'">.*?<span class="cap"><span><b>)[^<]*(</b>)', lambda m: m.group(1) + e(r['title'], quote=False) + m.group(2), s, count=1, flags=re.S)
 s = s.replace('<p id="rt" class="title"', '<p id="rt" class="title"')
 s = re.sub(r'<p class="title" id="rt" aria-live="polite">(?:<a[^>]*>)?([^<]*)(?:</a>)?</p>', lambda m: f'<p class="title" id="rt" aria-live="polite"><a id="rtl" href="{order[0]["url"]}">{m.group(1)}</a></p>', s, count=1)
-if 'id="tb"' not in s:
-    s = s.replace('<div class="stage" id="stage">', '<div class="stage" id="stage">\n  <p class="tidbit" id="tb" aria-hidden="true"></p>', 1)
 s = s.replace('Tap any photograph to see it larger.', 'Tap any photo for the story behind it.')
 open(os.path.join(ROOT, 'index.html'), 'w').write(s)
 for f in ['index.html', 'contact.html', 'thanks.html', '404.html']:
