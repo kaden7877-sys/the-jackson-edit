@@ -423,9 +423,10 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 (function(){
  var d=document,root=d.documentElement,KEY='je-90s',home=/^\/(index(\.html)?)?$/.test(location.pathname);
  function bar(){if(d.getElementById('y90'))return;var b=d.createElement('div');b.className='y90-bar';b.id='y90';
-  b.innerHTML='<div class="y90-run" aria-hidden="true"><span>★ Welcome to The Jackson Edit! ★ You are visitor <b id="y90n">#000001</b> ★ Best viewed in Netscape Navigator 3.0 at 800×600 ★ This page is under construction ★ Photos from the Florida coast ★ Thanks for stopping by ★&nbsp;</span><span>★ Welcome to The Jackson Edit! ★ You are visitor <b>#000001</b> ★ Best viewed in Netscape Navigator 3.0 at 800×600 ★ This page is under construction ★ Photos from the Florida coast ★ Thanks for stopping by ★&nbsp;</span></div><button type="button" class="y90-x">Back to 2026</button>';
-  d.body.appendChild(b);b.querySelector('.y90-x').addEventListener('click',function(){set(false)});
-  if(window.__jeHits){var s=String(window.__jeHits);while(s.length<6)s='0'+s;[].forEach.call(b.querySelectorAll('b'),function(x){x.textContent='#'+s})}}
+  var h=window.__jeHits,v='';if(h){v=String(h);while(v.length<6)v='0'+v;v=' ★ You are visitor <b>#'+v+'</b>'}var m='★ Welcome to The Jackson Edit!'+v+' ★ Best viewed in Netscape Navigator 3.0 at 800×600 ★ This page is under construction ★ Photos from the Florida coast ★ Thanks for stopping by ★&nbsp;';
+  b.innerHTML='<div class="y90-run" aria-hidden="true"><span>'+m+'</span><span>'+m+'</span></div><button type="button" class="y90-x">Back to 2026</button>';
+  d.body.appendChild(b);b.querySelector('.y90-x').addEventListener('click',function(){set(false,true)});
+}
  function set(on,say){root.classList.toggle('y90',on);try{on?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY)}catch(_){}
   if(on)bar();else{var b=d.getElementById('y90');if(b)b.remove()}
   if(say){var t=d.createElement('div');t.className='y90-toast';t.setAttribute('role','status');t.textContent=on?'Welcome to 1996.':'Back to 2026.';d.body.appendChild(t);setTimeout(function(){t.remove()},2200)}}
