@@ -437,9 +437,9 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
  if(was==='1'){if(d.body)set(true);else d.addEventListener('DOMContentLoaded',function(){set(true)})}
  if(!home)return;
  try{console.log('%cPsst. Tap the logo three times.','font:700 14px Georgia;color:#d6281f')}catch(_){}
- var fi=d.querySelector('.foot-in .small');if(fi&&!d.querySelector('.psst')){var ps=d.createElement('p');ps.className='psst';ps.innerHTML='<span aria-hidden="true">✷</span> Psst. Tap the logo three times to open the 1996 issue.';fi.parentNode.insertBefore(ps,fi);
-  /* when the footer hint comes into view, the logo catches the light once */
-  var mk=d.querySelector('.foot-in a.mark');if(mk&&'IntersectionObserver'in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();mk.classList.add('glint');setTimeout(function(){mk.classList.remove('glint')},1800)},{threshold:1});setTimeout(function(){io.observe(ps)},400)}}
+ /* small hint tucked under the header logo; the logo catches the light once after load */
+ var hm=d.querySelector('.nav-in a.mark');if(hm&&!d.querySelector('.mk-hint')){var w=d.createElement('div');w.className='mk-wrap';hm.parentNode.insertBefore(w,hm);w.appendChild(hm);var hn=d.createElement('span');hn.className='mk-hint';hn.setAttribute('aria-hidden','true');hn.innerHTML='<i>✷</i> <b class="a">tap three times for 1996</b><b class="b">tap three times for 2026</b>';w.appendChild(hn);
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(function(){hm.classList.add('glint');setTimeout(function(){hm.classList.remove('glint')},1800)},2200)}
  var n=0,t0=0;
  d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.mark');if(!a)return;e.preventDefault();
   var now=Date.now();n=(now-t0<900)?n+1:1;t0=now;
