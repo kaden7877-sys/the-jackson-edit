@@ -25,6 +25,7 @@
 
  /* ---------- postmark weather: Mayport, the closest official station to Atlantic Beach ---------- */
  function getWx(){
+  var t=(location.search.match(/[?&]pm=(\d{1,3})-([a-z-]{1,20})/)||[]);if(t[1]){wx={f:+t[1],s:t[2].replace(/-/g,' ').toUpperCase()};return Promise.resolve()}
   try{var c=JSON.parse(sessionStorage.getItem('je-pm')||'null');if(c&&Date.now()-c.t<10*6e4){wx=c;return Promise.resolve()}}catch(_){}
   if(!W.fetch)return Promise.resolve();
   function one(st){return fetch('https://api.weather.gov/stations/'+st+'/observations/latest',{headers:{Accept:'application/geo+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var p=j.properties||{},tc=p.temperature&&p.temperature.value;

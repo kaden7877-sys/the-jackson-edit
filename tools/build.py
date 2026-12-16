@@ -462,7 +462,7 @@ pcpage = head('Send a postcard', 'Pick one of my photos, write a few lines, and 
  </div>
  <script type="application/json" id="pcdata">{jattr({'start': start['slug'], 'p': pcd})}</script>
 </main>
-<script src="/postcard.js?v=2" defer></script>
+<script src="/postcard.js?v=3" defer></script>
 ''' + tail()
 write('postcard.html', pcpage)
 
@@ -478,10 +478,11 @@ sspage = head('Screensaver', 'Turn any screen into a slow show of photos from th
   <li><label class="sw-row"><input type="checkbox" id="ssclock" checked><span class="sw-t" aria-hidden="true"></span>Show the time and the weather in Atlantic Beach</label></li>
   <li><label class="sw-row"><input type="checkbox" id="sscap" checked><span class="sw-t" aria-hidden="true"></span>Show each photo's name</label></li>
  </ul>
+ <figure class="ssx-tv rv" aria-hidden="true"><img src="/img/pf/shore-3072.webp" width="3072" height="2048" alt="" loading="lazy" decoding="async"></figure>
  <script type="application/json" id="ssdata">{jattr(ssd)}</script>
 </main>
 <div class="ss" id="ss" hidden aria-hidden="true"><div class="ss-a"></div><div class="ss-b"></div><p class="ss-cap" id="sscp"></p><p class="ss-clk" id="sstm"></p><p class="ss-hint" id="sshint">Tap to stop</p></div>
-<script src="/screensaver.js?v=1" defer></script>
+<script src="/screensaver.js?v=2" defer></script>
 ''' + tail()
 write('screensaver.html', sspage)
 

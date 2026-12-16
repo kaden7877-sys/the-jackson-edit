@@ -984,3 +984,5 @@ html.y90 .totop{bottom:calc(58px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.y90-run span{animation-duration:60s}.y90-toast{animation:none}}
 @media (max-width:760px){.y90-run{font-size:13px}.y90-x{font-size:14px;padding:0 8px}}
 .hits[hidden]{display:none}
+.ssx-tv{margin:clamp(36px,6vw,64px) 0 0;padding:clamp(10px,1.6vw,18px);background:#0b0b0b;border-radius:clamp(14px,2vw,22px);box-shadow:0 30px 80px rgba(20,16,10,.22)}
+.ssx-tv img{width:100%;height:auto;border-radius:2px}
