@@ -437,9 +437,38 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
  if(was==='1'){if(d.body)set(true);else d.addEventListener('DOMContentLoaded',function(){set(true)})}
  if(!home)return;
  try{console.log('%cPsst. Tap the logo three times.','font:700 14px Georgia;color:#d6281f')}catch(_){}
+ var fi=d.querySelector('.foot-in .small');if(fi&&!d.querySelector('.psst')){var ps=d.createElement('p');ps.className='psst';ps.textContent='Psst. Tap the logo up top three times.';fi.parentNode.insertBefore(ps,fi)}
  var n=0,t0=0;
  d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.mark');if(!a)return;e.preventDefault();
   var now=Date.now();n=(now-t0<900)?n+1:1;t0=now;
   if(n>=3){n=0;set(!root.classList.contains('y90'),true);return}
   if(n===1)window.scrollTo({top:0,behavior:'smooth'})});
+})();
+
+/* r39 back of the print: flip a photo on the home page to read what's written on the back */
+(function(){
+ var d=document,grid=d.getElementById('grid');if(!grid)return;
+ var data=null,wait=null,rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>';
+ function get(){if(data)return Promise.resolve(data);if(!wait)wait=fetch('/backs.json').then(function(r){return r.json()}).then(function(j){data=j;return j}).catch(function(){wait=null;return{}});return wait}
+ function font(){if(d.getElementById('bkf'))return;var f=d.createElement('link');f.id='bkf';f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap';d.head.appendChild(f)}
+ [].forEach.call(grid.querySelectorAll('.card'),function(li){var a=li.querySelector('a');if(!a||li.querySelector('.flip'))return;
+  var t=(li.querySelector('.cap b')||{}).textContent||'this photo';
+  var b=d.createElement('button');b.type='button';b.className='flip';b.innerHTML=ICON;b.setAttribute('aria-label','Flip '+t+' over');b.setAttribute('aria-pressed','false');li.appendChild(b)});
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function build(li,o){var a=li.querySelector('a'),ph=a.querySelector('.ph'),bk=a.querySelector('.bk');
+  if(!bk){bk=d.createElement('span');bk.className='bk';bk.setAttribute('aria-hidden','true');a.appendChild(bk)}
+  var cards=[].slice.call(d.querySelectorAll('#grid .card')),no=cards.indexOf(li)+1;
+  bk.innerHTML='<span class="bk-in">'+(o.w?'<span class="bk-w">'+esc(o.w)+'</span>':'')+(o.p?'<span class="bk-p">'+esc(o.p)+'</span>':'')+(o.n?'<span class="bk-n">'+esc(o.n)+'</span>':'')+(o.x?'<span class="bk-x">'+esc(o.x)+'</span>':'')+'<span class="bk-s">The Jackson Edit<br>No. '+(no<10?'0':'')+no+'</span></span>';
+  bk.style.left=ph.offsetLeft+'px';bk.style.top=ph.offsetTop+'px';bk.style.width=ph.offsetWidth+'px';bk.style.height=ph.offsetHeight+'px';return bk}
+ function flip(li,on){var b=li.querySelector('.flip'),a=li.querySelector('a');
+  if(!on){li.classList.remove('flipped');b.setAttribute('aria-pressed','false');var bk0=a.querySelector('.bk');if(bk0)bk0.setAttribute('aria-hidden','true');return}
+  font();get().then(function(j){var o=j[li.dataset.p]||{t:(li.querySelector('.cap b')||{}).textContent};var bk=build(li,o);
+   bk.setAttribute('aria-hidden','false');void bk.offsetWidth;li.classList.add('flipped');b.setAttribute('aria-pressed','true');
+   var live=d.getElementById('bk-live');if(!live){live=d.createElement('p');live.id='bk-live';live.className='vh';live.setAttribute('aria-live','polite');d.body.appendChild(live)}
+   live.textContent='Back of '+(o.t||'the photo')+'. '+[o.w,o.p,o.n,o.x].filter(Boolean).join('. ')})}
+ grid.addEventListener('click',function(e){var b=e.target.closest('.flip');if(b){e.preventDefault();var li=b.closest('.card');flip(li,!li.classList.contains('flipped'));return}
+  var bk=e.target.closest('.bk');if(bk&&bk.closest('.card.flipped')){e.preventDefault();e.stopPropagation();flip(bk.closest('.card'),false)}},true);
+ var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){[].forEach.call(grid.querySelectorAll('.card.flipped'),function(li){flip(li,false)})},150)});
+ grid.addEventListener('mouseenter',function(){get()},{once:true});
 })();

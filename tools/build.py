@@ -521,3 +521,17 @@ for f in ['index.html', 'contact.html', 'thanks.html', '404.html']:
     t = re.sub(r'<footer class="foot">.*?</footer>', lambda m: FOOT, t, count=1, flags=re.S)
     open(p, 'w').write(t)
 print(f'built {n} photo pages, {len(posts)} notes, index, studio pages, sitemap')
+
+# ---------- r39 back of the print: what gets "written" on the back of each home-page photo ----------
+backs = {}
+for r in order:
+    if r['set'] == 'portfolio': continue
+    x = r.get('x') or {}; w = when(x)
+    st = []
+    if x.get('shutter'): st.append(x['shutter'] + 's')
+    if x.get('f'): st.append(f"f/{x['f']:g}")
+    if x.get('iso'): st.append(f"ISO {x['iso']}")
+    backs[r['url']] = {k: v for k, v in dict(
+        t=r['title'], w=(f"{w['month']}, {w['label'].lower()}" if w else None),
+        p=r.get('place'), n=r.get('story'), x=' · '.join(st) or None).items() if v}
+write('backs.json', json.dumps(backs, separators=(',', ':'), ensure_ascii=False) + '\n')
