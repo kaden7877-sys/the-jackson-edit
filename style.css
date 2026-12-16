@@ -1022,7 +1022,7 @@ html.y90 .totop{bottom:calc(60px + env(safe-area-inset-bottom))}
 @media (min-width:761px) and (max-width:900px){.nav-in>.btn{display:none}}
 /* r39 hint for the secret 90s mode */
 .tick .tk-psst{font-family:var(--serif);font-style:italic}
-a.mark.glint{background:linear-gradient(100deg,currentColor 40%,#fff 50%,currentColor 60%) 120% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:mkglint 1.6s ease-in-out}
+a.mark.glint{background:linear-gradient(100deg,currentColor 38%,#a3afc2 50%,currentColor 62%) 120% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:mkglint 1.6s ease-in-out}
 @keyframes mkglint{from{background-position:120% 0}to{background-position:-20% 0}}
 /* r39 back of the print */
 .card{position:relative}
@@ -1057,7 +1057,7 @@ html.y90 .bk-s{border-color:#d6281f;color:#d6281f}
 .bk-w{padding-right:clamp(30px,16cqw,40px)}
 /* 1996 hint under the header logo */
 .mk-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-.mk-hint{font-family:var(--serif);font-style:italic;font-size:11px;line-height:1;letter-spacing:.01em;color:rgba(28,28,30,.5);white-space:nowrap;pointer-events:none;animation:mkhint 1.2s var(--ease) .8s both}
+.mk-hint{font-family:var(--serif);font-style:italic;font-size:11.5px;line-height:1;letter-spacing:.01em;color:rgba(28,28,30,.6);white-space:nowrap;pointer-events:none;animation:mkhint 1.2s var(--ease) .8s both}
 .mk-hint i{font-style:normal;color:#c8402f;font-size:9px;margin-right:1px}
 .mk-hint b{font-weight:400}.mk-hint .b,html.y90 .mk-hint .a{display:none}html.y90 .mk-hint .b{display:inline}
 @keyframes mkhint{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
