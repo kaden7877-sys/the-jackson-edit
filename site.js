@@ -458,7 +458,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function build(li,o){var a=li.querySelector('a'),ph=a.querySelector('.ph'),bk=a.querySelector('.bk');
   if(!bk){bk=d.createElement('span');bk.className='bk';bk.setAttribute('aria-hidden','true');a.appendChild(bk)}
-  var cards=[].slice.call(d.querySelectorAll('#grid .card')),no=cards.indexOf(li)+1;
+  var no=o.i||[].slice.call(grid.querySelectorAll('.card')).indexOf(li)+1;
   bk.innerHTML='<span class="bk-in">'+(o.w?'<span class="bk-w">'+esc(o.w)+'</span>':'')+(o.p?'<span class="bk-p">'+esc(o.p)+'</span>':'')+(o.n?'<span class="bk-n">'+esc(o.n)+'</span>':'')+(o.x?'<span class="bk-x">'+esc(o.x)+'</span>':'')+'<span class="bk-s">The Jackson Edit<br>No. '+(no<10?'0':'')+no+'</span></span>';
   bk.style.left=ph.offsetLeft+'px';bk.style.top=ph.offsetTop+'px';bk.style.width=ph.offsetWidth+'px';bk.style.height=ph.offsetHeight+'px';return bk}
  function flip(li,on){var b=li.querySelector('.flip'),a=li.querySelector('a');

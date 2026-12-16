@@ -532,6 +532,6 @@ for r in order:
     if x.get('f'): st.append(f"f/{x['f']:g}")
     if x.get('iso'): st.append(f"ISO {x['iso']}")
     backs[r['url']] = {k: v for k, v in dict(
-        t=r['title'], w=(f"{w['month']}, {w['label'].lower()}" if w else None),
+        i=len(backs) + 1, t=r['title'], w=(f"{w['month']}, {w['label'].lower()}" if w else None),
         p=r.get('place'), n=r.get('story'), x=' · '.join(st) or None).items() if v}
 write('backs.json', json.dumps(backs, separators=(',', ':'), ensure_ascii=False) + '\n')
