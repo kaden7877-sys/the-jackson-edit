@@ -423,7 +423,9 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 (function(){
  var d=document,root=d.documentElement,KEY='je-90s',home=/^\/(index(\.html)?)?$/.test(location.pathname);
  function bar(){if(d.getElementById('y90'))return;var b=d.createElement('div');b.className='y90-bar';b.id='y90';
-  var h=window.__jeHits,v='';if(h){v=String(h);while(v.length<6)v='0'+v;v=' ★ You are visitor <b>#'+v+'</b>'}var m='★ Welcome to The Jackson Edit!'+v+' ★ Best viewed in Netscape Navigator 3.0 at 800×600 ★ This page is under construction ★ Photos from the Florida coast ★ Thanks for stopping by ★&nbsp;';
+  if(!d.getElementById('y90f')){var f=d.createElement('link');f.id='y90f';f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Permanent+Marker&display=swap';d.head.appendChild(f)}
+  var h=window.__jeHits,v='',x='<i>✷</i>';if(h){v=String(h);while(v.length<6)v='0'+v;v=x+'You are reader <b>#'+v+'</b>'}
+  var m='The Jackson Edit · Issue No. 96'+v+x+'Now with 100% more sunrises'+x+'Photos from the Florida coast'+x+'Not responsible for pelicans'+x+'No gulls were harmed. A few were annoyed.'+x+'Best viewed at 800×600'+x;
   b.innerHTML='<div class="y90-run" aria-hidden="true"><span>'+m+'</span><span>'+m+'</span></div><button type="button" class="y90-x">Back to 2026</button>';
   d.body.appendChild(b);b.querySelector('.y90-x').addEventListener('click',function(){set(false,true)});
 }
