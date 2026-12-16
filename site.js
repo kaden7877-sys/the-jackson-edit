@@ -438,7 +438,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
  if(!home)return;
  try{console.log('%cPsst. Tap the logo three times.','font:700 14px Georgia;color:#d6281f')}catch(_){}
  /* small hint tucked under the header logo; the logo catches the light once after load */
- var hm=d.querySelector('.nav-in a.mark');if(hm&&!d.querySelector('.mk-hint')){var w=d.createElement('div');w.className='mk-wrap';hm.parentNode.insertBefore(w,hm);w.appendChild(hm);var hn=d.createElement('span');hn.className='mk-hint';hn.setAttribute('aria-hidden','true');hn.innerHTML='<i>✷</i> <b class="a">tap three times for 1996</b><b class="b">tap three times for 2026</b>';w.appendChild(hn);
+ var hm=d.querySelector('.nav-in a.mark');if(hm&&!d.querySelector('.mk-hint')){var w=d.createElement('div');w.className='mk-wrap';hm.parentNode.insertBefore(w,hm);w.appendChild(hm);var hn=d.createElement('span');hn.className='mk-hint';hn.setAttribute('aria-hidden','true');hn.innerHTML='<i>✷</i> <b class="a">tap three times to time travel</b><b class="b">tap three times to come back</b>';w.appendChild(hn);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(function(){hm.classList.add('glint');setTimeout(function(){hm.classList.remove('glint')},1800)},2200)}
  var n=0,t0=0;
  d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.mark');if(!a)return;e.preventDefault();
