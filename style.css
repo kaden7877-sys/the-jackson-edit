@@ -1045,7 +1045,7 @@ html.y90 .psst{font-family:var(--hand);font-style:normal;color:#d6281f;opacity:1
 .bk-x{margin-top:auto;font:500 clamp(10px,4.4cqw,13px)/1.2 "Inter Tight",system-ui,sans-serif;letter-spacing:.04em;color:#7d776b}
 .bk-s{position:absolute;right:clamp(8px,5cqw,18px);bottom:clamp(8px,5cqw,18px);padding:.35em .6em;border:1.5px solid rgba(186,58,46,.55);border-radius:4px;color:rgba(186,58,46,.7);
  font:600 clamp(8px,3.4cqw,11px)/1.25 "Inter Tight",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center;transform:rotate(-7deg)}
-@container (max-width:240px){.bk-x{display:none}.bk-n{-webkit-line-clamp:3}}
+@container (max-width:280px){.bk-x{display:none}.bk-n{-webkit-line-clamp:3}}
 @container (max-height:0px){.bk-in{gap:.2em}}
 @media (max-width:760px){.flip{top:12px;right:12px;width:30px;height:30px}.flip svg{width:15px;height:15px}}
 @media (prefers-reduced-motion:reduce){.ph,.bk{transition:opacity .3s}.card.flipped .ph{transform:none;opacity:0}.bk{transform:none;opacity:0}.card.flipped .bk{opacity:1}}
