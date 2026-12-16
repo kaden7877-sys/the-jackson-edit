@@ -1020,3 +1020,6 @@ html.y90 .totop{bottom:calc(60px + env(safe-area-inset-bottom))}
 /* r38 nav fits on iPad portrait, Galaxy Fold open and small laptops */
 @media (min-width:761px) and (max-width:1100px){.nav-in{gap:12px;padding-left:20px}.links{gap:0}.links a{padding:8px 9px;font-size:14.5px}}
 @media (min-width:761px) and (max-width:900px){.nav-in>.btn{display:none}}
+/* r39 hint for the secret 90s mode */
+.psst{margin:6px 0 0;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--mute);opacity:.75;transform:rotate(-1.5deg);transform-origin:0 50%}
+html.y90 .psst{font-family:var(--hand);font-style:normal;color:#d6281f;opacity:1}

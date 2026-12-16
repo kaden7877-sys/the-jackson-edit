@@ -419,7 +419,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
  else{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();ask()}},{rootMargin:'600px 0px'});io.observe(box.parentNode)}
 })();
 
-/* r37 secret 90s mode: tap the logo five times on the home page. Tap five more times, or the button, to come back. */
+/* r37 secret 90s mode: tap the logo three times on the home page. Tap three more times, or the button, to come back. */
 (function(){
  var d=document,root=d.documentElement,KEY='je-90s',home=/^\/(index(\.html)?)?$/.test(location.pathname);
  function bar(){if(d.getElementById('y90'))return;var b=d.createElement('div');b.className='y90-bar';b.id='y90';
@@ -436,9 +436,10 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
  if(/[?&]1996\b/.test(location.search))was='1';
  if(was==='1'){if(d.body)set(true);else d.addEventListener('DOMContentLoaded',function(){set(true)})}
  if(!home)return;
+ try{console.log('%cPsst. Tap the logo three times.','font:700 14px Georgia;color:#d6281f')}catch(_){}
  var n=0,t0=0;
  d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.mark');if(!a)return;e.preventDefault();
   var now=Date.now();n=(now-t0<900)?n+1:1;t0=now;
-  if(n>=5){n=0;set(!root.classList.contains('y90'),true);return}
+  if(n>=3){n=0;set(!root.classList.contains('y90'),true);return}
   if(n===1)window.scrollTo({top:0,behavior:'smooth'})});
 })();
