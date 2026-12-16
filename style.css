@@ -986,3 +986,6 @@ html.y90 .totop{bottom:calc(58px + env(safe-area-inset-bottom))}
 .hits[hidden]{display:none}
 .ssx-tv{margin:clamp(36px,6vw,64px) 0 0;padding:clamp(10px,1.6vw,18px);background:#0b0b0b;border-radius:clamp(14px,2vw,22px);box-shadow:0 30px 80px rgba(20,16,10,.22)}
 .ssx-tv img{width:100%;height:auto;border-radius:2px}
+/* r38 postcard keeps its shape when the screen is short (phones sideways, iPad sideways, Fold) */
+.pcard{width:min(100%,calc((100vh - var(--nav) - 140px) * var(--ar,3/2)));width:min(100%,calc((100svh - var(--nav) - 140px) * var(--ar,3/2)))}
+@media (max-width:900px){.pcard{width:min(100%,calc(62vh * var(--ar,3/2)));width:min(100%,calc(62svh * var(--ar,3/2)))}}
