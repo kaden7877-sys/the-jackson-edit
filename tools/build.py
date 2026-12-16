@@ -87,7 +87,7 @@ def mp(w, h): return f"{w*h/1e6:.1f}"
 
 NAV = '''<header class="nav" id="nav"><div class="nav-in glass">
  <a class="mark" href="/" aria-label="The Jackson Edit, home">The Jackson Edit</a>
- <nav class="links" id="links" aria-label="Main"><a href="/#portfolio">Portfolio</a><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+ <nav class="links" id="links" aria-label="Main"><a href="/#portfolio">Portfolio</a><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/postcard">Postcards</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
  <a class="btn btn-glass sm" href="/contact">Say hello</a>
  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
 </div></header>'''
@@ -95,8 +95,9 @@ NAV = '''<header class="nav" id="nav"><div class="nav-in glass">
 FOOT = f'''<footer class="foot"><div class="wrap foot-in">
  <a class="mark" href="/">The Jackson Edit</a>
  <p>Fine art photography by Kaden Jackson · Atlantic Beach, Florida</p>
- <p class="foot-links"><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/colors">Colors</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a><a class="quiet" href="{FAA}" target="_blank" rel="noopener">Prints ↗</a></p>
+ <p class="foot-links"><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/colors">Colors</a><a href="/postcard">Postcards</a><a href="/screensaver">Screensaver</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a><a class="quiet" href="{FAA}" target="_blank" rel="noopener">Prints ↗</a></p>
  <p class="sky" id="sky" hidden><i aria-hidden="true"></i><span></span></p>
+ <p class="hits" id="hits" hidden>You are visitor <span class="odo" id="odo" aria-hidden="true"></span><span class="vh" id="hitn"></span></p>
  <p class="small">© Kaden Jackson. All photographs are protected by copyright. <a class="u" href="/licensing">Using a photo</a> · <a class="u" href="/faq">FAQ</a> · <a class="u" href="/press">Press</a></p>
 </div></footer>'''
 
@@ -318,8 +319,9 @@ for i, r in enumerate(order):
   {f'<p class="pd-tags glass pd-in" style="--k:2">{tags}</p>' if tags else ''}
   <p class="pd-story pd-in" style="--k:3">{e(r['story'])}</p>
   {buy}
+  <p class="pd-pc pd-in" style="--k:4"><a class="btn btn-glass sm" href="/postcard?p={r['slug']}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M13 10h5M13 13h5M13 16h3"/><rect x="6" y="8" width="4" height="5" rx=".5"/></svg>Send as a postcard</a></p>
   {expl}
-  <section class="pd-pal rv"><div class="pd-pal-h"><p class="eyebrow">Palette</p><p class="pd-lib"><b class="pd-count">{pms_label(r)}</b> · Solid Coated</p></div>{swatches(r['palette'], True)}{pal}<p class="pd-hint" aria-live="polite">Tap a color to see where else it shows up, or to copy its number. <a class="u" href="/colors">Every color on the site</a></p><script type="application/json" id="cthread">{jattr({nm: {'hex': thread[nm]['hex'], 'ph': thread[nm]['ph']} for nm in set(r['pms']) if pms_ok(nm)})}</script><p class="pd-note">Each color is matched to the closest chip in the Pantone Solid Coated guide. Screens show color differently, so check a physical Pantone guide before printing.</p></section>
+  <section class="pd-pal rv"><div class="pd-pal-h"><p class="eyebrow">Palette</p><p class="pd-lib"><b class="pd-count">{pms_label(r)}</b> · Solid Coated</p></div>{swatches(r['palette'], True)}{pal}<p class="pd-hint" aria-live="polite">Tap a color to see where else it shows up, or to copy its number. <a class="u" href="/colors">Every color on the site</a></p><script type="application/json" id="cthread">{jattr({nm: {'hex': thread[nm]['hex'], 'ph': thread[nm]['ph']} for nm in sorted(set(r['pms'])) if pms_ok(nm)})}</script><p class="pd-note">Each color is matched to the closest chip in the Pantone Solid Coated guide. Screens show color differently, so check a physical Pantone guide before printing.</p></section>
   {where_map(r.get('place'))}
  </div>
  <aside class="pd-spec glass rv" aria-label="Photo details"><p class="eyebrow">{'The shot' if x else 'Details'}</p><dl>{spec}</dl>{fov_svg(x, r['w'], r['h']) if x else ''}</aside>
@@ -419,8 +421,72 @@ write('notes/index.html', head('Notes', 'A few short write-ups about how some of
 for pg in C.pages(facts, order, cams):
     write(pg['file'], head(pg['title'], pg['desc'], pg['path'], ld=pg.get('ld')) + f'<main id="main" class="wrap st">\n{pg["body"]}\n</main>\n' + tail())
 
+# ---------- postcard page ----------
+LETTER = {'Atlantic Beach, FL': 'Atlantic Beach', 'U.S. Virgin Islands': 'the Virgin Islands', 'St. John, U.S. Virgin Islands': 'St. John',
+          'Mayport, FL': 'Mayport', 'Jacksonville, FL': 'Jacksonville', 'Northeast Florida': 'Florida', 'Manitou Springs, CO': 'Manitou Springs'}
+pcd = [{'s': r['slug'], 't': r['title'], 'src': r['src'], 'w': r['w'], 'h': r['h'], 'pl': r.get('place') or '',
+        'g': LETTER.get(r.get('place') or '', 'Florida'), 'c': [c for c, _ in sorted(r['palette'], key=lambda t: -t[1])[:6]]} for r in order]
+start = next((r for r in order if r['slug'] == 'two-pelicans-soaring'), order[0])
+def pk(r):
+    on = ' aria-pressed="true"' if r is start else ' aria-pressed="false"'
+    return f'<li><button type="button" class="pk" data-s="{r["slug"]}" aria-label="{e(r["title"])}"{on}><img src="{r["src"]}" alt="" loading="lazy" decoding="async" width="{r["w"]}" height="{r["h"]}"></button></li>'
+strip = ''.join(pk(r) for r in order)
+pcpage = head('Send a postcard', 'Pick one of my photos, write a few lines, and send it to someone as a postcard. The postmark shows the real weather in Atlantic Beach right now.', '/postcard', start['src'],
+              extra='<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">\n') + f'''<main id="main" class="pcx wrap">
+ <header class="pcx-h">
+  <p class="eyebrow rv">Postcards</p>
+  <h1 class="rv">Send a <em>postcard.</em></h1>
+  <p class="pcx-dek rv">Pick a photo, write a few lines, and send it to someone. The postmark shows the real weather in Atlantic Beach right now.</p>
+ </header>
+ <div class="pcx-grid">
+  <div class="pcx-stage">
+   <div class="pcard" id="pcard" data-side="front">
+    <div class="pface pfront"><canvas id="pcf" role="img" aria-label="Front of the postcard"></canvas></div>
+    <div class="pface pback"><canvas id="pcb" role="img" aria-label="Back of the postcard"></canvas></div>
+   </div>
+   <p class="pcx-flip"><button class="btn btn-glass sm" type="button" id="pflip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span>Turn it over</span></button></p>
+  </div>
+  <form class="pcx-f glass" id="pcform" autocomplete="off">
+   <p class="eyebrow">1 &middot; Pick a photo</p>
+   <ul class="pks" id="pks">{strip}</ul>
+   <p class="pk-n" id="pkn" aria-live="polite"></p>
+   <p class="eyebrow">2 &middot; Write it</p>
+   <label class="pf">To<input name="to" maxlength="40" placeholder="Their name"></label>
+   <label class="pf">Message<textarea name="msg" rows="4" maxlength="220" placeholder="Wish you were here."></textarea><small class="pf-c" id="pfc" aria-live="polite"></small></label>
+   <label class="pf">From<input name="from" maxlength="40" placeholder="Your name"></label>
+   <label class="sw-row"><input type="checkbox" name="greet" checked><span class="sw-t" aria-hidden="true"></span><span>&ldquo;Greetings from <b id="gname"></b>&rdquo; lettering</span></label>
+   <p class="eyebrow">3 &middot; Send it</p>
+   <p class="pcx-b"><button class="btn btn-ink" type="button" id="psend">Send postcard</button><button class="btn btn-glass" type="button" id="psave">Save it</button></p>
+   <p class="pcx-note" id="pnote">It goes out as two pictures, front and back, from your own texts or email. Nothing you write is sent to me or kept here.</p>
+  </form>
+ </div>
+ <script type="application/json" id="pcdata">{jattr({'start': start['slug'], 'p': pcd})}</script>
+</main>
+<script src="/postcard.js?v=1" defer></script>
+''' + tail()
+write('postcard.html', pcpage)
+
+# ---------- screensaver ----------
+ssd = [{'s': r['slug'], 't': r['title'], 'src': r['src'], 'w': r['w'], 'h': r['h'], 'pl': r.get('place') or '',
+        'bg': sorted(r['palette'], key=lambda t: -t[1])[0][0]} for r in order]
+sspage = head('Screensaver', 'Turn any screen into a slow show of photos from the Florida coast, at full size.', '/screensaver', '/img/pf/shore-3072.webp') + f'''<main id="main" class="ssx wrap">
+ <p class="eyebrow rv">Screensaver</p>
+ <h1 class="rv">Leave it <em>running.</em></h1>
+ <p class="ssx-dek rv">Prop up a phone, an iPad, or put it on the TV. One photo at a time, full size, with a slow fade between them. Tap anywhere to stop.</p>
+ <p class="btns rv"><button class="btn btn-ink lg" id="ssgo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>Start the screensaver</button></p>
+ <ul class="ssx-opt rv">
+  <li><label class="sw-row"><input type="checkbox" id="ssclock" checked><span class="sw-t" aria-hidden="true"></span>Show the time and the weather in Atlantic Beach</label></li>
+  <li><label class="sw-row"><input type="checkbox" id="sscap" checked><span class="sw-t" aria-hidden="true"></span>Show each photo's name</label></li>
+ </ul>
+ <script type="application/json" id="ssdata">{jattr(ssd)}</script>
+</main>
+<div class="ss" id="ss" hidden aria-hidden="true"><div class="ss-a"></div><div class="ss-b"></div><p class="ss-cap" id="sscp"></p><p class="ss-clk" id="sstm"></p><p class="ss-hint" id="sshint">Tap to stop</p></div>
+<script src="/screensaver.js?v=1" defer></script>
+''' + tail()
+write('screensaver.html', sspage)
+
 # ---------- sitemap ----------
-urls = [('/', '1.0', 'monthly'), ('/photos', '0.8', 'monthly'), ('/colors', '0.6', 'monthly'),('/notes/', '0.7', 'monthly'), ('/about', '0.7', 'yearly'),
+urls = [('/', '1.0', 'monthly'), ('/postcard', '0.7', 'monthly'), ('/screensaver', '0.5', 'monthly'), ('/photos', '0.8', 'monthly'), ('/colors', '0.6', 'monthly'),('/notes/', '0.7', 'monthly'), ('/about', '0.7', 'yearly'),
         ('/faq', '0.5', 'yearly'), ('/licensing', '0.4', 'yearly'), ('/press', '0.4', 'yearly'), ('/contact', '0.5', 'yearly')]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
 for u, pr, cf in urls: sm.append(f'  <url><loc>{SITE}{u}</loc><changefreq>{cf}</changefreq><priority>{pr}</priority></url>')

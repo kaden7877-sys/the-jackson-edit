@@ -402,3 +402,39 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
 
 /* r34 home screen app: works offline for pages and photos you've already seen */
 if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
+
+/* r37 the 90s visitor counter: a real count, one per browser per day, hidden until the server can count */
+(function(){
+ var d=document,box=d.getElementById('hits');if(!box||!window.fetch)return;
+ var day=new Date().toISOString().slice(0,10),seen='';try{seen=localStorage.getItem('je-hit')||''}catch(_){}
+ var hit=seen!==day,done=false;
+ function show(n){window.__jeHits=n;var s=String(n);while(s.length<6)s='0'+s;var o=d.getElementById('odo');o.innerHTML='';
+  s.split('').forEach(function(c,i){var b=d.createElement('i');b.textContent=c;b.style.setProperty('--k',i);o.appendChild(b)});
+  d.getElementById('hitn').textContent=n.toLocaleString()+'.';box.hidden=false;
+  var y=d.getElementById('y90n');if(y)y.textContent='#'+s;}
+ function ask(){if(done)return;done=true;
+  fetch('/api/count',{method:hit?'POST':'GET',cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+   if(!j||typeof j.n!=='number'||j.n<1)return;if(hit){try{localStorage.setItem('je-hit',day)}catch(_){}}show(j.n)}).catch(function(){})}
+ if(hit||!('IntersectionObserver' in window))ask();
+ else{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();ask()}},{rootMargin:'600px 0px'});io.observe(box.parentNode)}
+})();
+
+/* r37 secret 90s mode: tap the logo five times on the home page. Tap five more times, or the button, to come back. */
+(function(){
+ var d=document,root=d.documentElement,KEY='je-90s',home=/^\/(index(\.html)?)?$/.test(location.pathname);
+ function bar(){if(d.getElementById('y90'))return;var b=d.createElement('div');b.className='y90-bar';b.id='y90';
+  b.innerHTML='<div class="y90-run" aria-hidden="true"><span>★ Welcome to The Jackson Edit! ★ You are visitor <b id="y90n">#000001</b> ★ Best viewed in Netscape Navigator 3.0 at 800×600 ★ This page is under construction ★ Photos from the Florida coast ★ Thanks for stopping by ★&nbsp;</span><span>★ Welcome to The Jackson Edit! ★ You are visitor <b>#000001</b> ★ Best viewed in Netscape Navigator 3.0 at 800×600 ★ This page is under construction ★ Photos from the Florida coast ★ Thanks for stopping by ★&nbsp;</span></div><button type="button" class="y90-x">Back to 2026</button>';
+  d.body.appendChild(b);b.querySelector('.y90-x').addEventListener('click',function(){set(false)});
+  if(window.__jeHits){var s=String(window.__jeHits);while(s.length<6)s='0'+s;[].forEach.call(b.querySelectorAll('b'),function(x){x.textContent='#'+s})}}
+ function set(on,say){root.classList.toggle('y90',on);try{on?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY)}catch(_){}
+  if(on)bar();else{var b=d.getElementById('y90');if(b)b.remove()}
+  if(say){var t=d.createElement('div');t.className='y90-toast';t.setAttribute('role','status');t.textContent=on?'Welcome to 1996.':'Back to 2026.';d.body.appendChild(t);setTimeout(function(){t.remove()},2200)}}
+ var was='';try{was=localStorage.getItem(KEY)||''}catch(_){}
+ if(was==='1'){if(d.body)set(true);else d.addEventListener('DOMContentLoaded',function(){set(true)})}
+ if(!home)return;
+ var n=0,t0=0;
+ d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.mark');if(!a)return;e.preventDefault();
+  var now=Date.now();n=(now-t0<900)?n+1:1;t0=now;
+  if(n>=5){n=0;set(!root.classList.contains('y90'),true);return}
+  if(n===1)window.scrollTo({top:0,behavior:'smooth'})});
+})();
