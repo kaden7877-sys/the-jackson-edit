@@ -958,7 +958,7 @@ html.ss-on,html.ss-on body{overflow:hidden}
 html.y90{--bg:#f6f1e4;--wall:#efe7d4;--ink:#141414;--mute:#4a463e;--acc:#d6281f;--line:#141414;--r:0px;
  --serif:"Alfa Slab One",Rockwell,"Roboto Slab",Georgia,serif;--hand:"Permanent Marker","Marker Felt","Comic Sans MS",cursive;
  --gbg:#fffdf6;--gbd:#141414;--gsh:none;color-scheme:light;scroll-behavior:auto}
-html.y90 body{background-color:#f6f1e4;background-image:radial-gradient(rgba(20,20,20,.07) 1px,transparent 1.5px);background-size:7px 7px;color:#141414;padding-bottom:46px}
+html.y90 body,html.y90.skyon body:not(.pd-page){background-color:#f6f1e4!important;background-image:radial-gradient(rgba(20,20,20,.075) 1px,transparent 1.5px)!important;background-size:7px 7px!important;color:#141414;padding-bottom:46px}
 html.y90 .aura,html.y90 .sky,html.y90 .wx,html.y90 .skydim,html.y90 .stk-a,html.y90 .stk-b{display:none!important}
 html.y90 .glass,html.y90 .btn-glass,html.y90 .nav-in,html.y90 .card a,html.y90 .tick,html.y90 .ctl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.y90 .glass,html.y90 .nav-in{background:#fffdf6!important;border:2px solid #141414!important;border-radius:6px!important;box-shadow:4px 4px 0 #141414!important}
