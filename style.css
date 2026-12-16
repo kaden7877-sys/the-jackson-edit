@@ -884,7 +884,7 @@ body:has(.wx-cloud) .aura i,body:has(.wx-fog) .aura i{opacity:.55}
 .pcx-dek{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#2f2d29;max-width:600px;margin:0}
 .pcx-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.9fr);gap:clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,48px);align-items:start}
 .pcx-stage{position:sticky;top:calc(var(--nav) + 20px);perspective:2200px}
-.pcard{position:relative;width:100%;aspect-ratio:var(--ar,3/2);max-height:calc(100svh - var(--nav) - 140px);margin:0 auto;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.75,.2,1),aspect-ratio .4s}
+.pcard{position:relative;width:100%;aspect-ratio:var(--ar,3/2);max-height:calc(100svh - var(--nav) - 140px);margin:0 auto;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.75,.2,1),}
 .pcard[data-side=back]{transform:rotateY(180deg)}
 .pface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden;background:#F6F1E6;box-shadow:0 30px 60px rgba(20,16,10,.18),0 6px 16px rgba(20,16,10,.10)}
 .pback{transform:rotateY(180deg)}
@@ -989,3 +989,6 @@ html.y90 .totop{bottom:calc(58px + env(safe-area-inset-bottom))}
 /* r38 postcard keeps its shape when the screen is short (phones sideways, iPad sideways, Fold) */
 .pcard{width:min(100%,calc((100vh - var(--nav) - 140px) * var(--ar,3/2)));width:min(100%,calc((100svh - var(--nav) - 140px) * var(--ar,3/2)))}
 @media (max-width:900px){.pcard{width:min(100%,calc(62vh * var(--ar,3/2)));width:min(100%,calc(62svh * var(--ar,3/2)))}}
+/* r38 nav fits on iPad portrait, Galaxy Fold open and small laptops */
+@media (min-width:761px) and (max-width:1100px){.nav-in{gap:12px;padding-left:20px}.links{gap:0}.links a{padding:8px 9px;font-size:14.5px}}
+@media (min-width:761px) and (max-width:900px){.nav-in>.btn{display:none}}
