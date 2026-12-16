@@ -466,7 +466,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   font();get().then(function(j){var o=j[li.dataset.p]||{t:(li.querySelector('.cap b')||{}).textContent};var bk=build(li,o);
    bk.setAttribute('aria-hidden','false');void bk.offsetWidth;li.classList.add('flipped');b.setAttribute('aria-pressed','true');
    var live=d.getElementById('bk-live');if(!live){live=d.createElement('p');live.id='bk-live';live.className='vh';live.setAttribute('aria-live','polite');d.body.appendChild(live)}
-   live.textContent='Back of '+(o.t||'the photo')+'. '+[o.w,o.p,o.n,o.x].filter(Boolean).join('. ')})}
+   live.textContent='Back of '+(o.t||'the photo')+'. '+[o.w,o.p,o.n,o.x].filter(Boolean).map(function(s){return String(s).replace(/[.]$/,'')}).join('. ')+'.'})}
  grid.addEventListener('click',function(e){var b=e.target.closest('.flip');if(b){e.preventDefault();var li=b.closest('.card');flip(li,!li.classList.contains('flipped'));return}
   var bk=e.target.closest('.bk');if(bk&&bk.closest('.card.flipped')){e.preventDefault();e.stopPropagation();flip(bk.closest('.card'),false)}},true);
  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){[].forEach.call(grid.querySelectorAll('.card.flipped'),function(li){flip(li,false)})},150)});

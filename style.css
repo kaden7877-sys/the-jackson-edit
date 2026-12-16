@@ -1053,3 +1053,4 @@ html.y90 .flip{background:#fffdf6!important;-webkit-backdrop-filter:none;backdro
 html.y90 .bk{background:#fffdf6;color:#141414}
 html.y90 .bk-in{font-family:var(--hand);font-size:clamp(13px,6.4cqw,22px)}
 html.y90 .bk-s{border-color:#d6281f;color:#d6281f}
+.bk-w{padding-right:clamp(30px,16cqw,40px)}
