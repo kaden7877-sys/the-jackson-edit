@@ -71,8 +71,8 @@
   c.restore();
   c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=u*.15;c.strokeRect(ix,iy,iw,ih);
   var ink=lum(sky)>.55?'rgba(25,25,25,.82)':'rgba(255,255,255,.92)';c.fillStyle=ink;
-  c.font='600 '+(u*1.15)+'px '+SANS;c.fillText('THE JACKSON EDIT',ix+u*.9,iy+u*2);
-  c.font=(u*3.2)+'px '+SLAB;var dk=bands[bands.length-1];c.fillStyle=lum(dk)<.5?'rgba(255,255,255,.95)':'rgba(25,25,25,.85)';c.fillText('26',ix+u*.9,iy+ih-u*1.1);
+  c.font='600 '+(w*.068)+'px '+SANS;c.fillText('THE JACKSON EDIT',ix+w*.05,iy+w*.11);
+  c.font=(w*.19)+'px '+SLAB;var dk=bands[bands.length-1];c.fillStyle=lum(dk)<.5?'rgba(255,255,255,.95)':'rgba(25,25,25,.85)';c.fillText('26',ix+w*.05,iy+ih-w*.06);
  }
  function postmark(c,cx,cy,R,u,stampRight){
   var now=new Date(),tz={timeZone:'America/New_York'};
@@ -98,26 +98,26 @@
   c.fillStyle='#F6F1E6';c.fillRect(0,0,Wd,Ht);
   var rr=rnd(hash(cur.s));c.fillStyle='rgba(120,100,70,.05)';for(var i=0;i<Wd*Ht/2600;i++){c.fillRect(rr()*Wd,rr()*Ht,u*.18,u*.18)}
   var pad=u*7,to=val('to'),msg=val('msg')||'Wish you were here.',from=val('from');
-  c.fillStyle='rgba(60,52,42,.55)';c.font='600 '+(u*1.9)+'px '+SANS;
+  c.fillStyle='rgba(60,52,42,.55)';c.font='600 '+(u*2.4)+'px '+SANS;
   if(c.letterSpacing!==undefined)c.letterSpacing=(u*.5)+'px';c.fillText('POST CARD',pad,pad+u*1.5);if(c.letterSpacing!==undefined)c.letterSpacing='0px';
-  var sw=u*(land?17:19),sh=sw*1.2,sx=Wd-pad-sw+u*2,sy=pad-u*2;
-  stamp(c,sx,sy,sw,sh,u);postmark(c,sx-u*1.5,sy+sh*.62,u*(land?8:8.6),u,sx+sw);
+  var sw=u*(land?23:24),sh=sw*1.2,sx=Wd-pad-sw+u*2,sy=pad-u*2;
+  stamp(c,sx,sy,sw,sh,u);postmark(c,sx-u*2,sy+sh*.62,u*(land?10.5:11),u,sx+sw);
   var mx,my,mw,mh,ax,aw,ay;
   if(land){var dv=Wd*.57;c.strokeStyle='rgba(60,50,40,.28)';c.lineWidth=u*.22;c.beginPath();c.moveTo(dv,Ht*.16);c.lineTo(dv,Ht-pad);c.stroke();
-   mx=pad;my=pad+u*9;mw=dv-pad-u*5;mh=Ht-my-pad-u*7;ax=dv+u*5;aw=Wd-ax-pad;ay=Ht*.58}
+   mx=pad;my=pad+u*8;mw=dv-pad-u*5;mh=Ht-my-pad-u*7;ax=dv+u*5;aw=Wd-ax-pad;ay=Ht*.58}
   else{mx=pad;my=sy+sh+u*9;mw=Wd-2*pad;mh=Ht*.64-my;ax=pad;aw=Wd-2*pad;ay=Ht*.74;
    c.strokeStyle='rgba(60,50,40,.28)';c.lineWidth=u*.22;c.beginPath();c.moveTo(pad,Ht*.67);c.lineTo(Wd-pad,Ht*.67);c.stroke()}
   /* message, shrunk until it fits */
-  c.fillStyle='#2a2622';var fs=u*5.6,lines;
+  c.fillStyle='#2a2622';var fs=u*(land?8.5:9),lines;
   for(var tries=0;tries<14;tries++){c.font='italic '+fs+'px '+SERIF;lines=wrap(c,msg,mw);if(lines.length*fs*1.22+(from?fs*1.6:0)<=mh)break;fs*=.9}
   lines.forEach(function(l,k){c.fillText(l,mx,my+fs+k*fs*1.22)});
   if(from){c.fillText('— '+from,mx,my+fs+lines.length*fs*1.22+fs*.4)}
   /* address lines */
   c.strokeStyle='rgba(60,50,40,.35)';c.lineWidth=u*.16;var gap=u*(land?8.5:7.5),nl=land?4:3;
   for(var k=0;k<nl;k++){var ly=ay+k*gap;c.beginPath();c.moveTo(ax,ly);c.lineTo(ax+aw,ly);c.stroke()}
-  if(to){c.font='italic '+(u*5)+'px '+SERIF;c.fillStyle='#2a2622';var tt=to;while(c.measureText(tt).width>aw&&tt.length>2)tt=tt.slice(0,-1);c.fillText(tt,ax+u*1.5,ay-u*1.4)}
+  if(to){c.font='italic '+(u*6.5)+'px '+SERIF;c.fillStyle='#2a2622';var tt=to;while(c.measureText(tt).width>aw&&tt.length>2)tt=tt.slice(0,-1);c.fillText(tt,ax+u*1.5,ay-u*1.4)}
   /* credit */
-  c.fillStyle='rgba(60,52,42,.6)';c.font='500 '+(u*1.6)+'px '+SANS;
+  c.fillStyle='rgba(60,52,42,.6)';c.font='500 '+(u*2)+'px '+SANS;
   var cap='“'+cur.t+'”'+(cur.pl?', '+cur.pl:'')+'. Photo by Kaden Jackson.';
   c.fillText(cap,pad,Ht-pad*.55);c.textAlign='right';c.fillText('thejacksonedit.co',Wd-pad,Ht-pad*.55);c.textAlign='left';
  }

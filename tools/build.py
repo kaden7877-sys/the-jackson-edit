@@ -462,7 +462,7 @@ pcpage = head('Send a postcard', 'Pick one of my photos, write a few lines, and 
  </div>
  <script type="application/json" id="pcdata">{jattr({'start': start['slug'], 'p': pcd})}</script>
 </main>
-<script src="/postcard.js?v=1" defer></script>
+<script src="/postcard.js?v=2" defer></script>
 ''' + tail()
 write('postcard.html', pcpage)
 
