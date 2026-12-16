@@ -430,6 +430,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   if(on)bar();else{var b=d.getElementById('y90');if(b)b.remove()}
   if(say){var t=d.createElement('div');t.className='y90-toast';t.setAttribute('role','status');t.textContent=on?'Welcome to 1996.':'Back to 2026.';d.body.appendChild(t);setTimeout(function(){t.remove()},2200)}}
  var was='';try{was=localStorage.getItem(KEY)||''}catch(_){}
+ if(/[?&]1996\b/.test(location.search))was='1';
  if(was==='1'){if(d.body)set(true);else d.addEventListener('DOMContentLoaded',function(){set(true)})}
  if(!home)return;
  var n=0,t0=0;
