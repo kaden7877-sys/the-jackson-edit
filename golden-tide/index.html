@@ -630,13 +630,14 @@ function chart(i){const el=$('#chart'),d0=dayStart(i),d1=dayStart(i+1),T=tideFor
   <g clip-path="url(#cc)"><path d="${area}" fill="url(#tg)"/><path d="${path}" fill="none" stroke="#9fd0de" stroke-width="2.2" stroke-linejoin="round"/></g>${hl}${nowL}${ticks}<g class="cur" id="cur"></g></svg>`+(T.approx?'<p class="note" style="margin:8px 4px 0">NOAA predicts only the highs and lows here; the curve between them is estimated.</p>':'');
  CH={i,d0,d1,W,H,X,Y,T};
  let t=SCRUB!=null&&SCRUB>=d0&&SCRUB<d1?SCRUB:null;
- if(t==null){if(i===0)t=now;else{const ws=dayWindows(i,T),b=ws.reduce((a,w)=>!a||(w.score||0)>(a.score||0)?w:a,null);t=b?b.t0:(L.noon||d0+12*36e5)}}
+ if(t==null){if(i===0)t=now;else{const ws=dayWindows(i,T),b=ws.reduce((a,w)=>!a||(w.score||0)>(a.score||0)?w:a,null);t=b?Math.min(b.t0+12*6e4,(b.t0+b.t1)/2):(L.noon||d0+12*36e5)}}
  scrubTo(t,false)}
 function lightGrid(i){const L=light(i);$('#light').innerHTML=[['First light',L.firstLight],['Sunrise',L.sunrise],['Golden ends',L.goldEndAM],['Golden starts',L.goldStartPM],['Sunset',L.sunset],['Last light',L.lastLight]].map(([k,t])=>`<div><b>${fmt(t)}</b><span>${k}</span></div>`).join('')}
 function daySum(i,T){const el=$('#daysum');if(!T){el.textContent='Loading tides for this date…';return}
  const ws=dayWindows(i,T).filter(w=>w.score!=null),b=ws.reduce((a,w)=>!a||w.score>a.score?w:a,null);
  if(!b){el.textContent=light(i).maxAlt<-4?'No golden hour this day.':'';return}
- el.innerHTML=`Best: <b>${b.kind==='pm'?'sunset':b.kind==='am'?'sunrise':'low sun'} ${fmt(b.t0)}</b> · <span class="sc">${Math.round(b.score*100)}</span> · ${tideLine(b)}`}
+ const pc=Math.round(b.score*100);
+ el.innerHTML=pc<15?`No strong golden low tide this day · ${tideLine(b)}`:`Best: <b>${b.kind==='pm'?'sunset':b.kind==='am'?'sunrise':'low sun'} ${fmt(b.t0)}</b> · <span class="sc">${pc}</span> · ${tideLine(b)}`}
 const PHASES=[[6,'Daylight','day'],[-4,'Golden hour','gold'],[-6,'Blue hour','blue'],[-12,'Nautical twilight','blue'],[-18,'Astronomical twilight',''],[-91,'Night','']];
 const phaseAt=alt=>PHASES.find(p=>alt>=p[0]);
 function scrubTo(t,user){if(!CH)return;t=Math.max(CH.d0,Math.min(CH.d1-6e4,t));if(user)SCRUB=t;
