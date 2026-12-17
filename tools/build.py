@@ -93,7 +93,7 @@ NAV = '''<header class="nav" id="nav"><div class="nav-in glass">
 </div></header>'''
 
 FOOT = f'''<footer class="foot"><div class="wrap foot-in">
- <a class="mark" href="/">The Jackson Edit</a>
+ <a class="mark" href="/"><span class="je" aria-hidden="true"></span>The Jackson Edit</a>
  <p>Fine art photography by Kaden Jackson · Atlantic Beach, Florida</p>
  <p class="foot-links"><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/colors">Colors</a><a href="/postcard">Postcards</a><a href="/screensaver">Screensaver</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a><a class="quiet" href="{FAA}" target="_blank" rel="noopener">Prints ↗</a></p>
  <p class="sky" id="sky" hidden><i aria-hidden="true"></i><span></span></p>

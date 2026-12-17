@@ -520,7 +520,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
  d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.mark');if(!a)return;e.preventDefault();
   var now=Date.now();n=(now-t0<900)?n+1:1;t0=now;
   if(n>=3){n=0;set(!root.classList.contains('y90'),true);return}
-  if(n===1)window.scrollTo({top:0,behavior:'smooth'})});
+  if(n===1)window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 })();
 
 /* r39 back of the print: flip a photo on the home page to read what's written on the back */
@@ -554,14 +554,14 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 /* r40 aperture: on a first visit to the home page the site opens like a lens, once. The class is set by a tiny script in the page head. */
 (function(){
  var h=document.documentElement;if(!h.classList.contains('iris'))return;
- var W=innerWidth,H=innerHeight,cx=W/2,cy=H/2,R=Math.hypot(W,H)/2/Math.cos(Math.PI/6)+6,started=false;
+ var W=innerWidth,H=innerHeight,cx=W/2,cy=H/2,R=Math.hypot(W,H)/2/Math.cos(Math.PI/6)+6,started=false,T=performance.now();
  function set(t){var r=R*t,a=(-38+38*t)*Math.PI/180,p=[];for(var k=0;k<=6;k++){var q=a+k*Math.PI/3;p.push((cx+r*Math.cos(q)).toFixed(1)+'px '+(cy+r*Math.sin(q)).toFixed(1)+'px')}p.push('0 0');h.style.setProperty('--ir',p.join(','))}
- function end(){h.classList.remove('iris');h.style.removeProperty('--ir')}
- function go(){if(started)return;started=true;var t0=performance.now(),D=720;
+ function end(){h.classList.remove('iris','iris-go');h.style.removeProperty('--ir')}
+ function go(){if(started)return;var w=300-(performance.now()-T);if(w>0){setTimeout(go,w);return}started=true;h.classList.add('iris-go');var t0=performance.now(),D=640;
   (function f(now){var t=Math.min(1,(now-t0)/D),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;set(e);if(t<1&&h.classList.contains('iris'))requestAnimationFrame(f);else end()})(t0)}
  set(0);
  var im=document.querySelector('.stage .slide.on img');
- if(im&&!(im.complete&&im.naturalWidth)){im.addEventListener('load',function(){setTimeout(go,60)},{once:true});im.addEventListener('error',go,{once:true});setTimeout(go,520)}else setTimeout(go,120);
+ if(im&&!(im.complete&&im.naturalWidth)){im.addEventListener('load',function(){setTimeout(go,60)},{once:true});im.addEventListener('error',go,{once:true});setTimeout(go,520)}else setTimeout(go,300);
 })();
 
 /* r40 shake for a surprise photo (phones that allow motion without asking; iPhone asks for permission, so it's left out there) */
