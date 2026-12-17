@@ -428,7 +428,7 @@ select.inp option{background:#0d2430;color:var(--ink)}
   <div class="setrow"><span>Intro</span><button class="chip" id="replayOb">Show again</button></div>
  </div>
  <p class="note">Tide predictions and water temperature: NOAA CO-OPS. Weather: National Weather Service. Sun and moon positions are calculated on your phone. Not for navigation.</p>
- <p class="note links"><a href="https://thejacksonedit.co/golden-tide/support" target="_blank" rel="noopener">Help</a> · <a href="https://thejacksonedit.co/golden-tide/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="https://thejacksonedit.co/golden-tide/terms" target="_blank" rel="noopener">Terms</a> · Version 3.0</p>
+ <p class="note links"><a href="https://golden-tide.pages.dev/support" target="_blank" rel="noopener">Help</a> · <a href="https://golden-tide.pages.dev/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="https://golden-tide.pages.dev/terms" target="_blank" rel="noopener">Terms</a> · Version 3.0</p>
 </div></div>
 
 <div class="sheet" id="proSheet" hidden role="dialog" aria-modal="true" aria-labelledby="proH"><div class="in"><div class="grab"></div>
@@ -442,7 +442,7 @@ select.inp option{background:#0d2430;color:var(--ink)}
  <button class="pro-cta" id="proBuy">Start free trial</button>
  <p class="note" id="proNote">Preview build: purchases switch on once Golden Tide is in the App Store and Google Play.</p>
  <button class="btn2" id="restoreBtn2" hidden>Restore purchases</button>
- <p class="legal" id="legal">Subscriptions renew automatically at the price shown unless canceled at least 24 hours before the period ends. The free trial converts to a paid yearly subscription unless canceled before it ends. Manage or cancel any time in your account settings. <a href="https://thejacksonedit.co/golden-tide/terms" target="_blank" rel="noopener">Terms of use</a> · <a href="https://thejacksonedit.co/golden-tide/privacy" target="_blank" rel="noopener">Privacy policy</a></p>
+ <p class="legal" id="legal">Subscriptions renew automatically at the price shown unless canceled at least 24 hours before the period ends. The free trial converts to a paid yearly subscription unless canceled before it ends. Manage or cancel any time in your account settings. <a href="https://golden-tide.pages.dev/terms" target="_blank" rel="noopener">Terms of use</a> · <a href="https://golden-tide.pages.dev/privacy" target="_blank" rel="noopener">Privacy policy</a></p>
 </div></div>
 
 <div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-labelledby="obH">
@@ -865,7 +865,7 @@ function timelapse(){$$('#tlFps button').forEach(b=>{b.classList.toggle('on',b.d
 
 /* ---------- share card & calendar ---------- */
 async function shareBest(){tap();const b=BEST;if(!b)return;
- const title=`${b.kind==='pm'?'Sunset':'Sunrise'} golden hour, ${new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long',month:'short',day:'numeric'}).format(b.t0)} at ${fmt(b.t0)}`,url='https://thejacksonedit.co/golden-tide/';
+ const title=`${b.kind==='pm'?'Sunset':'Sunrise'} golden hour, ${new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long',month:'short',day:'numeric'}).format(b.t0)} at ${fmt(b.t0)}`,url='https://golden-tide.pages.dev/';
  const text=`${title} at ${DATA.st.name}. ${tideLine(b)}${b.skyTxt?', '+b.skyTxt.toLowerCase():''}. Score ${Math.round(b.score*100)}.`;
  try{await document.fonts.ready;const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
   let g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#1b4a5d');g.addColorStop(.55,'#0f2a36');g.addColorStop(1,'#0a1d26');x.fillStyle=g;x.fillRect(0,0,1080,1350);
@@ -878,7 +878,7 @@ async function shareBest(){tap();const b=BEST;if(!b)return;
   x.fillStyle='rgba(244,239,230,.82)';x.font='400 40px "Inter Tight"';x.fillText(`${b.kind==='pm'?'Sunset':'Sunrise'} golden hour until ${fmt(b.t1)}`,90,790);x.fillText(tideLine(b),90,850);if(b.skyTxt)x.fillText(b.skyTxt,90,910);
   x.strokeStyle='rgba(255,255,255,.15)';x.lineWidth=14;x.beginPath();x.arc(900,560,90,0,Math.PI*2);x.stroke();x.strokeStyle='#f2c36b';x.lineCap='round';x.beginPath();x.arc(900,560,90,-Math.PI/2,-Math.PI/2+Math.PI*2*b.score);x.stroke();
   x.fillStyle='#f4efe6';x.font='400 76px "Instrument Serif"';x.textAlign='center';x.fillText(String(Math.round(b.score*100)),900,585);x.textAlign='left';
-  x.fillStyle='rgba(244,239,230,.85)';x.font='500 30px "Inter Tight"';x.fillText('thejacksonedit.co/golden-tide',90,1270);
+  x.fillStyle='rgba(244,239,230,.85)';x.font='500 30px "Inter Tight"';x.fillText('golden-tide.pages.dev',90,1270);
   const blob=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([blob],'golden-tide.png',{type:'image/png'});
   if(CAP&&NP.Filesystem&&NP.Share){const data=c.toDataURL('image/png').split(',')[1],w=await NP.Filesystem.writeFile({path:'golden-tide.png',data,directory:'CACHE'});await NP.Share.share({title:'Golden Tide',text,files:[w.uri],dialogTitle:'Share golden hour'});return}
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Golden Tide',text});return}
@@ -887,7 +887,7 @@ async function shareBest(){tap();const b=BEST;if(!b)return;
  catch(e){if(e&&(e.name==='AbortError'||/cancel/i.test(e.message||'')))return;try{await navigator.clipboard.writeText(text+' '+url);toast('Copied to clipboard.')}catch(_){toast('Sharing is not available here.')}}}
 function calBest(){tap();const b=BEST;if(!b)return;if(CAP){remindMe(b);return}const z=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
  const lead=(S.travel||0)+15,txt=s=>s.replace(/[\\,;]/g,m=>'\\'+m);
- const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Golden Tide//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:gt-${b.t0}-${DATA.st.id}@thejacksonedit.co`,`DTSTAMP:${z(Date.now())}`,`DTSTART:${z(b.t0)}`,`DTEND:${z(b.t1)}`,
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Golden Tide//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:gt-${b.t0}-${DATA.st.id}@golden-tide.pages.dev`,`DTSTAMP:${z(Date.now())}`,`DTSTART:${z(b.t0)}`,`DTEND:${z(b.t1)}`,
   `SUMMARY:${txt(`Golden hour at ${DATA.st.name}`)}`,`DESCRIPTION:${txt(`${tideLine(b)}. ${b.skyTxt||''} Score ${Math.round(b.score*100)}. Planned with Golden Tide.`)}`,`LOCATION:${txt(DATA.st.name)}`,`GEO:${DATA.st.lat};${DATA.st.lon}`,
   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Golden hour soon',`TRIGGER:-PT${lead}M`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  const blob=new Blob([ics],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='golden-hour.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Opening your calendar…')}
