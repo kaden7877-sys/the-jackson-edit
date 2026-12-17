@@ -2,7 +2,7 @@
    Pages: try the network first, fall back to the saved copy when offline.
    Photos, styles and scripts: use the saved copy when there is one (their URLs change when they change).
    Photos are kept at full quality, exactly as served. */
-const V = 'je-1';
+const V = 'je-2';
 const CORE = ['/', '/offline', '/photos', '/colors', '/favicon.svg', '/icon-192.png', '/manifest.webmanifest'];
 const MAX_IMAGES = 80;
 
