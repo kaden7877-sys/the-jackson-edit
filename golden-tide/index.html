@@ -36,11 +36,10 @@ body{margin:0;min-height:100svh;color:var(--ink);font:400 16px/1.45 var(--sans);
 .skyfx .s-night{background:radial-gradient(90% 50% at 75% -10%,rgba(120,140,200,.16),rgba(120,140,200,0) 60%),linear-gradient(180deg,#0d1a2c 0%,#081320 50%,#050c15 100%)}
 .skyfx .grain{opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
 /* red light mode keeps your night vision at the tripod */
-.redfx{position:fixed;inset:0;z-index:9999;pointer-events:none;display:none}
+.redfx{position:fixed;inset:0;pointer-events:none;display:none}
 html.red .redfx{display:block}
-.redfx i{position:absolute;inset:0}
-.redfx .g{-webkit-backdrop-filter:grayscale(1) brightness(.75) contrast(1.1);backdrop-filter:grayscale(1) brightness(.75) contrast(1.1)}
-.redfx .r{background:#ff1e00;mix-blend-mode:multiply}
+.redfx.g{z-index:9998;-webkit-backdrop-filter:grayscale(1) brightness(.75) contrast(1.1);backdrop-filter:grayscale(1) brightness(.75) contrast(1.1)}
+.redfx.r{z-index:9999;background:#ff1e00;mix-blend-mode:multiply}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .rise>*{animation:rise .7s var(--ease) both}
 .rise>*:nth-child(2){animation-delay:.06s}.rise>*:nth-child(3){animation-delay:.12s}.rise>*:nth-child(4){animation-delay:.18s}.rise>*:nth-child(5){animation-delay:.24s}.rise>*:nth-child(n+6){animation-delay:.3s}
@@ -397,7 +396,7 @@ select.inp option{background:#0d2430;color:var(--ink)}
   <p class="note">Sharp stars uses the NPF rule (Frédéric Michaud, Société Astronomique de France), which accounts for pixel size and aperture and is stricter than the old 500 rule. Hyperfocal uses the circle of confusion for your sensor size.</p>
  </main>
 </div>
-<div class="redfx" aria-hidden="true"><i class="g"></i><i class="r"></i></div>
+<div class="redfx g" aria-hidden="true"></div><div class="redfx r" aria-hidden="true"></div>
 
 <nav class="tabbar glass" aria-label="Sections"><button class="on" data-v="vToday" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 15a5 5 0 0110 0M12 5v3M4.9 8.9l1.4 1.4m11.4-1.4l-1.4 1.4M3 18.5h18"/></svg>Today</button><button data-v="vWeek"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4m8-4v4M3.5 10h17M8 14h3"/></svg>Plan</button><button data-v="vNight"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/></svg>Night</button><button data-v="vKit"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5l3.5 6M20.5 12h-7M16.2 19.4L12.8 13.3M7.8 19.4l3.5-6.1M3.5 12h7M7.8 4.6l3.5 6"/></svg>Kit</button></nav>
 
@@ -566,7 +565,9 @@ function nowStrip(){if(!DATA)return;const now=Date.now();let html='';
 
 /* ---------- render: hero ---------- */
 let BEST=null;
-function tideLine(w){return w.rel<.25?`Low tide ${ht(w.low)} at ${fmt(w.lowT)}`:w.dir?`Tide ${w.dir}, ${ht(w.low)}`:`Tide ${ht(w.low)}`}
+function tideLine(w){if(w.rel<.25){const L=(DATA&&DATA.tide.hilo||[]).filter(h=>h.type==='L'&&Math.abs(h.t-w.lowT)<4*36e5).sort((a,b)=>Math.abs(a.t-w.lowT)-Math.abs(b.t-w.lowT))[0];
+  if(L&&Math.abs(L.t-w.lowT)>20*6e4)return L.t>w.lowT?`Tide ${ht(w.low)} at ${fmt(w.lowT)}, low at ${fmt(L.t)}`:`Tide ${ht(w.low)}, just past low`}
+ return w.rel<.25?`Low tide ${ht(w.low)} at ${fmt(w.lowT)}`:w.dir?`Tide ${w.dir}, ${ht(w.low)}`:`Tide ${ht(w.low)}`}
 function hero(W){W=W.filter(w=>w.i<FREE_DAYS);BEST=W.reduce((a,b)=>!a||b.score>a.score?b:a,null);
  if(!BEST){const L=light(0);return `<div class="err">${L.maxAlt<-4?'Polar night: the sun stays well below the horizon here, so there is no golden hour for now. The Night tab still works.':'No golden-hour windows in the next three days at this station.'}</div>`}
  const b=BEST,pct=Math.round(b.score*100),C=2*Math.PI*25,lab=b.kind==='am'?'Sunrise golden hour':b.kind==='pm'?'Sunset golden hour':'Low sun all day';
@@ -733,6 +734,7 @@ function finder(){if(!DATA)return;const n=S.pro?PRO_DAYS:FREE_DAYS,end=Math.min(
   if(ok){if(!cur)cur={t0:t,t1:t,lo:v,loT:t,gold:false};cur.t1=t;if(v<cur.lo){cur.lo=v;cur.loT=t}if(alt>=-4&&alt<6)cur.gold=true}
   else if(cur){spans.push(cur);cur=null}}
  if(cur)spans.push(cur);
+ for(const sp of spans){const L=DATA.tide.hilo.find(h=>h.type==='L'&&h.t>=sp.t0&&h.t<=sp.t1);if(L){sp.lo=L.v;sp.loT=L.t}}
  const rows=spans.filter(s=>s.t1-s.t0>=15*6e4).slice(0,40).map(s=>{const i=dayIndex(s.t0);return `<button class="trow" data-goto="${i}" data-t="${s.loT}" style="width:100%;text-align:left"><b>${dayName(i)} · ${fmt(s.t0)} – ${fmt(s.t1)}</b><span>${dur(s.t1-s.t0)} · lowest ${ht(s.lo)} at ${fmt(s.loT)}</span>${s.gold?'<em>✦ Golden hour</em>':''}</button>`});
  $('#finderList').innerHTML=rows.join('')||`<p class="note" style="margin:12px 4px">The tide doesn't drop to ${ht(FT)}${dl?' in daylight':''} in the next ${n} days. Try a higher level.</p>`;
  $('#finderLock').innerHTML=S.pro?'':'<button class="pro-cta" data-pro>Search 14 days with Pro</button>'}
@@ -754,12 +756,16 @@ function events(N){const st=DATA.st,key=st.id+':'+N+':'+dayStart(0);if(ECACHE.ha
   const ss=A.crossings(sunA,d0+10*36e5,d1,-.833,10*6e4).filter(c=>!c.up).map(c=>c.t)[0],sr=A.crossings(sunA,d0,d0+14*36e5,-.833,10*6e4).filter(c=>c.up).map(c=>c.t)[0];
   if(ss){const mr=A.crossings(moonA,ss-2*36e5,ss+2*36e5,-.833,10*6e4).filter(c=>c.up).map(c=>c.t)[0];
    if(mr&&Math.abs(mr-ss)<=45*6e4){const az=A.moon(mr,st.lat,st.lon).az,df=Math.round((mr-ss)/6e4);
-    out.push({t:mr,i,title:'Full moon rises at sunset',detail:`Moonrise ${fmt(mr)} at ${Math.round(az)}° ${A.compass(az)}, ${df===0?'right at sunset':Math.abs(df)+' min '+(df>0?'after':'before')+' sunset'}`,star:true})}}
+    out.push({t:mr,i,df,title:'Full moon rises at sunset',detail:`Moonrise ${fmt(mr)} at ${Math.round(az)}° ${A.compass(az)}, ${df===0?'right at sunset':Math.abs(df)+' min '+(df>0?'after':'before')+' sunset'}`,star:true})}}
   if(sr){const ms=A.crossings(moonA,sr-2*36e5,sr+2*36e5,-.833,10*6e4).filter(c=>!c.up).map(c=>c.t)[0];
    if(ms&&Math.abs(ms-sr)<=45*6e4){const az=A.moon(ms,st.lat,st.lon).az,df=Math.round((ms-sr)/6e4);
-    out.push({t:ms,i,title:'Full moon sets at sunrise',detail:`Moonset ${fmt(ms)} at ${Math.round(az)}° ${A.compass(az)}, ${df===0?'right at sunrise':Math.abs(df)+' min '+(df>0?'after':'before')+' sunrise'}`,star:true})}}}
- const lows=DATA.tide.hilo.filter(h=>h.type==='L'&&h.t>Date.now()&&h.t<dayStart(PRO_DAYS));
- if(lows.length){const lo=lows.reduce((a,b)=>b.v<a.v?b:a);out.push({t:lo.t,i:dayIndex(lo.t),title:'Lowest tide of the next two weeks',detail:`${ht(lo.v)} at ${fmt(lo.t)}`,star:true})}
+    out.push({t:ms,i,df,title:'Full moon sets at sunrise',detail:`Moonset ${fmt(ms)} at ${Math.round(az)}° ${A.compass(az)}, ${df===0?'right at sunrise':Math.abs(df)+' min '+(df>0?'after':'before')+' sunrise'}`,star:true})}}}
+ /* one moonrise and one moonset per full moon: keep the closest to the sun */
+ for(const ti of ['Full moon rises at sunset','Full moon sets at sunrise']){const g=out.filter(e=>e.title===ti);
+  for(const e of g)if(g.some(o=>o!==e&&Math.abs(o.t-e.t)<4*864e5&&(Math.abs(o.df)<Math.abs(e.df)||(Math.abs(o.df)===Math.abs(e.df)&&o.t<e.t))))e.drop=1}
+ for(let k=out.length-1;k>=0;k--)if(out[k].drop)out.splice(k,1);
+ const lows=DATA.tide.hilo.filter(h=>h.type==='L'&&h.t>Date.now()&&h.t<dayStart(PRO_DAYS)&&sunA(h.t)>-6);
+ if(lows.length){const lo=lows.reduce((a,b)=>b.v<a.v?b:a),sa=sunA(lo.t);out.push({t:lo.t,i:dayIndex(lo.t),title:'Lowest daylight tide in two weeks',detail:`${ht(lo.v).replace('-','−')} at ${fmt(lo.t)}${sa>=-4&&sa<6?', in golden hour':sa<-4?', in blue hour':''}`,star:true})}
  out.sort((x,y)=>x.t-y.t);ECACHE.set(key,out);return out}
 function evRow(e){const mo=new Intl.DateTimeFormat('en-US',{timeZone:TZ,month:'short'}).format(e.t),dd=new Intl.DateTimeFormat('en-US',{timeZone:TZ,day:'numeric'}).format(e.t),wd=new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long'}).format(e.t);
  const inner=`<div class="dt"><small>${mo}</small><b>${dd}</b></div><div class="tx"><b>${e.star?'✦ ':''}${e.title}</b><span>${e.i<=1?dayName(e.i):wd} · ${e.detail}</span></div>`;
