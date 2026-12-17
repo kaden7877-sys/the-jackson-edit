@@ -41,8 +41,11 @@ html.red .redfx{display:block}
 .redfx.g{z-index:9998;-webkit-backdrop-filter:grayscale(1) brightness(.75) contrast(1.1);backdrop-filter:grayscale(1) brightness(.75) contrast(1.1)}
 .redfx.r{z-index:9999;background:#ff1e00;mix-blend-mode:multiply}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
-.rise>*{animation:rise .7s var(--ease) both}
-.rise>*:nth-child(2){animation-delay:.06s}.rise>*:nth-child(3){animation-delay:.12s}.rise>*:nth-child(4){animation-delay:.18s}.rise>*:nth-child(5){animation-delay:.24s}.rise>*:nth-child(n+6){animation-delay:.3s}
+.col{display:contents}
+#vToday:not([hidden]){display:flex;flex-direction:column}#vToday>*,.col>*{min-width:0}
+#nowWrap{order:1}#heroWrap{order:2}#condSec{order:3}#secChart{order:4}#secLight{order:5}#secDome{order:6}#stale{order:7}
+.rise>:not(.col),.rise>.col>*{animation:rise .7s var(--ease) both}
+#heroWrap{animation-delay:.06s!important}#condSec,#secChart{animation-delay:.12s!important}#secLight{animation-delay:.18s!important}#secDome{animation-delay:.24s!important}
 button,select,input{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -276,9 +279,8 @@ select.inp option{background:#0d2430;color:var(--ink)}
 /* tablets and desktops: use the width */
 @media (min-width:760px){
  .app{max-width:1180px;padding-left:28px;padding-right:28px}
- #vToday:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;column-gap:24px;align-items:start}
- #nowWrap{grid-column:1;grid-row:1}#heroWrap{grid-column:1;grid-row:2}#condSec{grid-column:1;grid-row:3}#secLight{grid-column:1;grid-row:4}
- #secChart{grid-column:2;grid-row:1/3;margin-top:0}#secDome{grid-column:2;grid-row:3/6}#stale{grid-column:1/-1}
+ #vToday:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:24px;align-items:start}
+ .col{display:block}#colA{grid-column:1;grid-row:1}#colB{grid-column:2;grid-row:1}#secChart{margin-top:0}#stale{grid-column:1/-1}
  .cond{grid-template-columns:repeat(2,1fr)}.dome{grid-template-columns:minmax(0,1fr)}.domeinfo{grid-template-columns:1fr 1fr}
  #vNight:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
  #nightHero{grid-column:1;grid-row:1}#vNight>section{grid-column:2;grid-row:1/3;margin-top:0}#vNight>.note{grid-column:1;grid-row:2}
@@ -303,9 +305,13 @@ select.inp option{background:#0d2430;color:var(--ink)}
  </header>
 
  <main id="vToday" class="view">
+  <div class="col" id="colA">
   <div id="nowWrap"></div>
   <div id="heroWrap"><div class="skel"></div></div>
   <section class="sec" id="condSec" hidden><p class="eyebrow" id="condTitle">Conditions</p><div class="cond" id="cond"></div></section>
+  <section class="sec" id="secLight"><p class="eyebrow">The light</p><div class="light" id="light"></div></section>
+  </div>
+  <div class="col" id="colB">
   <section class="sec" id="secChart">
    <p class="eyebrow">Tide &amp; light</p>
    <div class="days" id="days" role="group" aria-label="Day"></div>
@@ -316,12 +322,12 @@ select.inp option{background:#0d2430;color:var(--ink)}
     <p class="hint"><svg viewBox="0 0 24 24"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>Drag across the chart to see any moment</p>
    </div>
   </section>
-  <section class="sec" id="secLight"><p class="eyebrow">The light</p><div class="light" id="light"></div></section>
   <section class="sec" id="secDome"><p class="eyebrow">Sun &amp; moon direction</p>
    <div class="card glass"><div class="dome"><div id="domeSvg"></div><div class="domeinfo" id="domeInfo"></div></div>
     <div class="btnrow"><button class="btn2" id="compassBtn" style="margin:0">Point with my phone</button></div>
    </div>
   </section>
+  </div>
   <p class="stale" id="stale"></p>
  </main>
 
