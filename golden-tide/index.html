@@ -276,7 +276,7 @@ select.inp option{background:#0d2430;color:var(--ink)}
 /* tablets and desktops: use the width */
 @media (min-width:760px){
  .app{max-width:1180px;padding-left:28px;padding-right:28px}
- #vToday:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:24px;align-items:start}
+ #vToday:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;column-gap:24px;align-items:start}
  #nowWrap{grid-column:1;grid-row:1}#heroWrap{grid-column:1;grid-row:2}#condSec{grid-column:1;grid-row:3}#secLight{grid-column:1;grid-row:4}
  #secChart{grid-column:2;grid-row:1/3;margin-top:0}#secDome{grid-column:2;grid-row:3/6}#stale{grid-column:1/-1}
  .cond{grid-template-columns:repeat(2,1fr)}.dome{grid-template-columns:minmax(0,1fr)}.domeinfo{grid-template-columns:1fr 1fr}
@@ -566,6 +566,7 @@ function nowStrip(){if(!DATA)return;const now=Date.now();let html='';
 /* ---------- render: hero ---------- */
 let BEST=null;
 function tideLine(w){if(w.rel<.25){const L=(DATA&&DATA.tide.hilo||[]).filter(h=>h.type==='L'&&Math.abs(h.t-w.lowT)<4*36e5).sort((a,b)=>Math.abs(a.t-w.lowT)-Math.abs(b.t-w.lowT))[0];
+  if(L&&L.t>=w.t0&&L.t<=w.t1)return `Low tide ${ht(L.v)} at ${fmt(L.t)}`;
   if(L&&Math.abs(L.t-w.lowT)>10*6e4)return L.t>w.lowT?`Tide ${ht(w.low)} at ${fmt(w.lowT)}, low at ${fmt(L.t)}`:`Tide ${ht(w.low)}, just past low`}
  return w.rel<.25?`Low tide ${ht(w.low)} at ${fmt(w.lowT)}`:w.dir?`Tide ${w.dir}, ${ht(w.low)}`:`Tide ${ht(w.low)}`}
 function hero(W){W=W.filter(w=>w.i<FREE_DAYS);BEST=W.reduce((a,b)=>!a||b.score>a.score?b:a,null);
