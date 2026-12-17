@@ -461,7 +461,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
    a.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}});
   });
   ab.parentNode.insertBefore(sec,ab);
-  [].forEach.call(t.querySelectorAll('.pol'),function(a,k){var W=t.clientWidth,H=t.clientHeight,fw=Math.max(0,W-a.offsetWidth),fh=Math.max(0,H-a.offsetHeight);a.style.left=(Math.min(1,P[k][2]/74)*fw/W*100)+'%';a.style.top=(Math.min(1,P[k][3]/60)*fh/H*100)+'%'});
+  [].forEach.call(t.querySelectorAll('.pol'),function(a,k){var W=t.clientWidth,H=t.clientHeight,fw=Math.max(0,W-a.offsetWidth),fh=Math.max(0,H-a.offsetHeight);a.style.left=(Math.min(1,P[k][2]/74)*fw*.94/W*100+1.5)+'%';a.style.top=(Math.min(1,P[k][3]/60)*fh*.94/H*100+1.5)+'%'});
  }
  function extras(on){var ab=d.getElementById('about'),f=d.getElementById('fi'),a=d.getElementById('ads');
   var pl=d.getElementById('pile');

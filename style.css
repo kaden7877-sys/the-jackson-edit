@@ -1094,7 +1094,7 @@ html.y90 .lost-ph{border-radius:0;border:3px solid #141414;box-shadow:6px 6px 0 
 .fi-sub{margin:0 0 6px;font-family:var(--hand);font-size:19px;color:#d6281f;transform:rotate(-1.5deg)}
 .fi .fold-ab,.fi .fold{max-width:560px}
 .fi .fold{filter:drop-shadow(5px 5px 0 #141414)}
-.fi .fq{background:#fffdf6;border-top:2px solid #141414;border-bottom:2px solid #141414}
+.fi .fq{min-width:0;background:#fffdf6;border-top:2px solid #141414;border-bottom:2px solid #141414}
 .fi .fq:nth-child(1){border-left:2px solid #141414;border-radius:0}.fi .fq:nth-child(4){border-right:2px solid #141414;border-radius:0}
 .fi .fq .fimg{aspect-ratio:1/3;background-size:200% 100%;background-position-y:50%}
 .fi .fq:nth-child(1) .fimg,.fi .fq:nth-child(4) .fimg{background-image:url(/img/tabby-cat-in-sunlight.jpg)}
@@ -1184,3 +1184,4 @@ html.iris.iris-go::before{opacity:0;transform:scale(.9);transition:opacity .22s,
  html.dispo-on img{transition:none}
  .fi .fold,.fi .fq{transition:none}
 }
+.fi.folded .fq:nth-child(2),.fi.folded .fq:nth-child(3){border-width:0}
