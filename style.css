@@ -1162,10 +1162,13 @@ html.y90 .odo{background:#141414;box-shadow:3px 3px 0 #d6281f}
  html.y90 .dispo{border-top:2px solid #141414;border-radius:0}
  html.y90 .dispo[aria-pressed=true] .dsw{background:#d6281f}
 }
+/* the look lives where its switch lives: phones and folds (menu at 760px and under) */
+@media (max-width:760px){
 html.dispo-on .stage .slide img,html.dispo-on .card .ph img,html.dispo-on .pd-hero img,html.dispo-on .lost-ph img,html.dispo-on .pol img,html.dispo-on .press-g .ph img{filter:sepia(.2) saturate(1.38) contrast(1.1) brightness(1.04) hue-rotate(-5deg);transition:filter .5s}
 html.dispo-on .card .ph,html.dispo-on .lost-ph{position:relative}
 html.dispo-on .card .ph::after,html.dispo-on .lost-ph::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse 70% 62% at 50% 44%,rgba(255,248,228,.2),rgba(255,248,228,0) 55%,rgba(40,18,0,.32) 100%),linear-gradient(118deg,rgba(255,128,40,.2),rgba(255,128,40,0) 28%);mix-blend-mode:soft-light}
 html.dispo-on .card .ph::before{content:var(--ds,"");position:absolute;right:9px;bottom:7px;z-index:1;pointer-events:none;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#ff8a2b;text-shadow:0 0 4px rgba(255,110,20,.75);opacity:.92}
+}
 @media (prefers-reduced-motion:reduce){html.dispo-on img{transition:none}}
 
 /* r42 JE monogram: footer sign-off (until his signature arrives) and the aperture's opening mark */
