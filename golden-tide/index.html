@@ -566,7 +566,7 @@ function nowStrip(){if(!DATA)return;const now=Date.now();let html='';
 /* ---------- render: hero ---------- */
 let BEST=null;
 function tideLine(w){if(w.rel<.25){const L=(DATA&&DATA.tide.hilo||[]).filter(h=>h.type==='L'&&Math.abs(h.t-w.lowT)<4*36e5).sort((a,b)=>Math.abs(a.t-w.lowT)-Math.abs(b.t-w.lowT))[0];
-  if(L&&Math.abs(L.t-w.lowT)>20*6e4)return L.t>w.lowT?`Tide ${ht(w.low)} at ${fmt(w.lowT)}, low at ${fmt(L.t)}`:`Tide ${ht(w.low)}, just past low`}
+  if(L&&Math.abs(L.t-w.lowT)>10*6e4)return L.t>w.lowT?`Tide ${ht(w.low)} at ${fmt(w.lowT)}, low at ${fmt(L.t)}`:`Tide ${ht(w.low)}, just past low`}
  return w.rel<.25?`Low tide ${ht(w.low)} at ${fmt(w.lowT)}`:w.dir?`Tide ${w.dir}, ${ht(w.low)}`:`Tide ${ht(w.low)}`}
 function hero(W){W=W.filter(w=>w.i<FREE_DAYS);BEST=W.reduce((a,b)=>!a||b.score>a.score?b:a,null);
  if(!BEST){const L=light(0);return `<div class="err">${L.maxAlt<-4?'Polar night: the sun stays well below the horizon here, so there is no golden hour for now. The Night tab still works.':'No golden-hour windows in the next three days at this station.'}</div>`}
