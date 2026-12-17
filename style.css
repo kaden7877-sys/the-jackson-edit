@@ -1075,7 +1075,7 @@ html.iris::after{content:"";position:fixed;inset:0;z-index:2147483000;background
 @media (prefers-reduced-motion:reduce){html.iris::after{display:none}}
 
 /* r40 404: lost at sea */
-.lost{max-width:1120px;margin:0 auto;padding:clamp(112px,13vw,150px) clamp(16px,4vw,40px) 90px}
+.lost{max-width:min(1120px,calc((100svh - 300px)*1.51));min-width:min(100%,560px);margin:0 auto;padding:clamp(112px,13vw,150px) clamp(16px,4vw,40px) 90px}
 .lost-ph{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:1331/882;background:#cfcfcf;box-shadow:0 30px 70px rgba(16,42,52,.18),0 0 0 1px rgba(255,255,255,.7)}
 .lost-ph img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.09) translateX(2.6%);animation:lostdrift 28s ease-in-out infinite alternate}
 @keyframes lostdrift{to{transform:scale(1.09) translateX(-2.6%)}}
@@ -1107,7 +1107,7 @@ html.y90 .lost-ph{border-radius:0;border:3px solid #141414;box-shadow:6px 6px 0 
 .ad{position:relative;display:grid;gap:6px;align-content:start;padding:16px 16px 14px;background:#fffdf6;border:2px solid #141414;box-shadow:4px 4px 0 #141414}
 .ad:nth-child(1){transform:rotate(-.8deg)}.ad:nth-child(3){transform:rotate(.7deg)}
 .ad b{font:400 17px/1.15 "Alfa Slab One",Georgia,serif;text-transform:uppercase;letter-spacing:.01em}
-.ad span{font-size:14.5px;line-height:1.4;color:#2a2722}
+.ad span{font-size:15px;line-height:1.4;color:#2a2722}
 .ad i{font-style:normal;justify-self:start;margin-top:4px;padding:2px 8px;border:1.5px dashed #d6281f;color:#d6281f;font:600 12px/1.5 var(--sans);letter-spacing:.04em;text-transform:uppercase}
 .ads-fine{margin:16px 0 0;font-size:12px;color:#4a463e}
 @media (max-width:760px){.ads-g{grid-template-columns:minmax(0,1fr);max-width:420px}.ad:nth-child(n){transform:none}}
@@ -1132,20 +1132,22 @@ html.y90 .odo{background:#141414;box-shadow:3px 3px 0 #d6281f}
 @media (prefers-reduced-motion:reduce){.pol{transition:none}.pol.up{transform:rotate(var(--r))}}
 
 /* r41 dial-up entrance into 90s mode */
-.dial{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;padding:20px;background:rgba(255,253,246,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s;cursor:pointer}
-.dial.go{opacity:1}.dial.out{opacity:0;transition:opacity .24s}
-.dial-box{width:min(380px,100%);background:#fffdf6;border:2px solid #141414;box-shadow:6px 6px 0 #141414;padding:18px 20px 14px;cursor:default;font:500 15px/1.35 var(--sans);color:#141414}
-.dial-k{margin:0 0 10px;font:400 21px/1 "Alfa Slab One",Rockwell,Georgia,serif;text-transform:uppercase;letter-spacing:.02em;color:#d6281f}
-.dial-k i{font:italic 400 22px/1 "Instrument Serif",Georgia,serif;text-transform:none;color:#141414;letter-spacing:0}
-.dial-s{margin:0 0 12px;min-height:1.35em}
-.dial-bar{height:18px;border:2px solid #141414;padding:2px;background:#fff}
-.dial-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#1b3fa6 0 10px,transparent 10px 12px);transition:width 1.85s steps(16,end)}
-.dial.go .dial-bar i{width:100%}
-.dial-f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;font-size:13px;color:#5b5750}
-.dial-f b{color:#141414}
-.dial-x{font:600 13px/1 var(--sans);padding:7px 14px;border:1.5px solid #141414;background:#fff;border-radius:3px;box-shadow:2px 2px 0 #141414;color:#141414;cursor:pointer}
-.dial-x:active{transform:translate(2px,2px);box-shadow:none}
-@media (prefers-reduced-motion:reduce){.dial{display:none}}
+
+.dun{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;padding:20px;background:rgba(255,253,246,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s;cursor:pointer}
+.dun.dun-go{opacity:1}.dun.dun-out{opacity:0;transition:opacity .24s}
+.dun-box{width:min(380px,100%);background:#fffdf6;border:2px solid #141414;box-shadow:6px 6px 0 #141414;padding:18px 20px 14px;cursor:default;font:500 15px/1.35 var(--sans);color:#141414}
+.dun-k{margin:0 0 10px;font:400 21px/1 "Alfa Slab One",Rockwell,Georgia,serif;text-transform:uppercase;letter-spacing:.02em;color:#d6281f}
+.dun-k i{font:italic 400 22px/1 "Instrument Serif",Georgia,serif;text-transform:none;color:#141414;letter-spacing:0}
+.dun-s{margin:0 0 12px;min-height:1.35em}
+.dun-bar{height:18px;border:2px solid #141414;padding:2px;background:#fff}
+.dun-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#1b3fa6 0 10px,transparent 10px 12px);transition:width 1.85s steps(16,end)}
+.dun.dun-go .dun-bar i{width:100%}
+.dun-f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;font-size:13px;color:#5b5750}
+.dun-f b{color:#141414}
+.dun-x{font:600 13px/1 var(--sans);padding:7px 14px;border:1.5px solid #141414;background:#fff;border-radius:3px;box-shadow:2px 2px 0 #141414;color:#141414;cursor:pointer}
+.dun-x:active{transform:translate(2px,2px);box-shadow:none}
+@media (prefers-reduced-motion:reduce){
+.dun{display:none}}
 
 /* r41 disposable camera look (only reachable from the three-line menu) */
 .dispo{display:none}
@@ -1153,12 +1155,12 @@ html.y90 .odo{background:#141414;box-shadow:3px 3px 0 #d6281f}
  .dispo{display:flex;align-items:center;gap:12px;width:100%;margin-top:6px;padding:14px 16px;border-top:1px solid rgba(0,0,0,.07);border-radius:0 0 18px 18px;font:500 17px/1.2 var(--sans);color:#2c2a27;text-align:left;background:none}
  .dispo svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
  .dispo span{flex:1}
- .dispo .sw{flex:none;width:44px;height:26px;border-radius:99px;background:rgba(0,0,0,.14);position:relative;transition:background .25s}
- .dispo .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
- .dispo[aria-pressed=true] .sw{background:#e0782a}
- .dispo[aria-pressed=true] .sw::after{transform:translateX(18px)}
+ .dispo .dsw{flex:none;width:44px;height:26px;border-radius:99px;background:rgba(0,0,0,.14);position:relative;transition:background .25s}
+ .dispo .dsw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
+ .dispo[aria-pressed=true] .dsw{background:#e0782a}
+ .dispo[aria-pressed=true] .dsw::after{transform:translateX(18px)}
  html.y90 .dispo{border-top:2px solid #141414;border-radius:0}
- html.y90 .dispo[aria-pressed=true] .sw{background:#d6281f}
+ html.y90 .dispo[aria-pressed=true] .dsw{background:#d6281f}
 }
 html.dispo-on .stage .slide img,html.dispo-on .card .ph img,html.dispo-on .pd-hero img,html.dispo-on .lost-ph img,html.dispo-on .pol img,html.dispo-on .press-g .ph img{filter:sepia(.2) saturate(1.38) contrast(1.1) brightness(1.04) hue-rotate(-5deg);transition:filter .5s}
 html.dispo-on .card .ph,html.dispo-on .lost-ph{position:relative}
@@ -1177,7 +1179,7 @@ html.iris.iris-go::before{opacity:0;transform:scale(.9);transition:opacity .22s,
 @media (prefers-reduced-motion:reduce){
  .pd-more .pd-chips{animation:none}
  .y90-run span{animation:none!important}
- .dispo .sw,.dispo .sw::after,.dial-bar i{transition:none}
+ .dispo .dsw,.dispo .dsw::after,.dun-bar i{transition:none}
  .pol,.pol.up{transition:none}
  html.dispo-on img{transition:none}
  .fi .fold,.fi .fq{transition:none}

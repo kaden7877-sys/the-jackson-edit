@@ -12,7 +12,7 @@
    var dt=new Date(),ds=(dt.getMonth()+1)+' '+dt.getDate()+" '"+String(dt.getFullYear()).slice(2);
    d.documentElement.style.setProperty('--ds','"'+ds+'"');
    var b=d.createElement('button');b.type='button';b.className='dispo';b.setAttribute('aria-pressed',on);
-   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="12" rx="2"/><circle cx="14" cy="12.5" r="3.3"/><rect x="4.8" y="8.6" width="4" height="2.4" rx=".6"/><path d="M17.5 6.5V5h2.4v1.5"/></svg><span>Disposable camera</span><i class="sw" aria-hidden="true"></i>';
+   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="12" rx="2"/><circle cx="14" cy="12.5" r="3.3"/><rect x="4.8" y="8.6" width="4" height="2.4" rx=".6"/><path d="M17.5 6.5V5h2.4v1.5"/></svg><span>Disposable camera</span><i class="dsw" aria-hidden="true"></i>';
    links.appendChild(b);
    function set(v,say){on=v;d.documentElement.classList.toggle('dispo-on',v);b.setAttribute('aria-pressed',v);try{v?localStorage.setItem(K,'1'):localStorage.removeItem(K)}catch(_){}
     if(say){var t=d.createElement('div');t.className='shk glass';t.setAttribute('role','status');t.textContent=v?'Disposable camera on. 27 exposures left.':'Back to the real camera.';d.body.appendChild(t);setTimeout(function(){t.remove()},1900)}}
@@ -491,15 +491,15 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
  /* r41 dial-up entrance: about two seconds of "connecting", skippable; the modem noise only plays after a tap */
  var dialing=null;
  function dial(sound,done){if(dialing||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!d.body)return false;
-  var o=d.createElement('div');o.className='dial';o.innerHTML='<div class="dial-box" role="status" aria-live="polite"><p class="dial-k">The Jackson Edit <i>Online</i></p><p class="dial-s">Dialing Atlantic Beach&hellip;</p><div class="dial-bar" aria-hidden="true"><i></i></div><p class="dial-f"><span>14.4K &middot; 28.8K &middot; <b>33.6K</b></span><button type="button" class="dial-x">Skip</button></p></div>';
-  d.body.appendChild(o);var st=o.querySelector('.dial-s'),tm=[],ac=null,over=false;
-  function fin(){if(over)return;over=true;tm.forEach(clearTimeout);d.removeEventListener('keydown',key);if(ac){try{ac.close()}catch(_){}}o.classList.add('out');setTimeout(function(){o.remove();dialing=null;done()},260)}
+  var o=d.createElement('div');o.className='dun';o.innerHTML='<div class="dun-box" role="status" aria-live="polite"><p class="dun-k">The Jackson Edit <i>Online</i></p><p class="dun-s">Dialing Atlantic Beach&hellip;</p><div class="dun-bar" aria-hidden="true"><i></i></div><p class="dun-f"><span>14.4K &middot; 28.8K &middot; <b>33.6K</b></span><button type="button" class="dun-x">Skip</button></p></div>';
+  d.body.appendChild(o);var st=o.querySelector('.dun-s'),tm=[],ac=null,over=false;
+  function fin(){if(over)return;over=true;tm.forEach(clearTimeout);d.removeEventListener('keydown',key);if(ac){try{ac.close()}catch(_){}}o.classList.add('dun-out');setTimeout(function(){o.remove();dialing=null;done()},260)}
   function key(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();fin()}}
   o.addEventListener('click',fin);d.addEventListener('keydown',key);
   [[620,'Shaking hands with the modem&hellip;'],[1250,'Checking the tide charts&hellip;'],[1720,'Connected at 33.6K.']].forEach(function(x){tm.push(setTimeout(function(){st.innerHTML=x[1]},x[0]))});
-  tm.push(setTimeout(fin,2150));requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('go')})});
+  tm.push(setTimeout(fin,2150));requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('dun-go')})});
   if(sound)try{ac=new(window.AudioContext||window.webkitAudioContext)();modem(ac)}catch(_){ac=null}
-  dialing=o;o.querySelector('.dial-x').focus({preventScroll:true});return true}
+  dialing=o;o.querySelector('.dun-x').focus({preventScroll:true});return true}
  /* an original, quiet modem-ish sketch made from plain tones; no recording */
  function modem(ac){var t=ac.currentTime+.03,g=ac.createGain();g.gain.value=.045;g.connect(ac.destination);
   function tone(f,a,b,v){var os=ac.createOscillator(),k=ac.createGain();os.type='sine';os.frequency.value=f;k.gain.setValueAtTime(0,t+a);k.gain.linearRampToValueAtTime(v||1,t+a+.01);k.gain.setValueAtTime(v||1,t+b-.01);k.gain.linearRampToValueAtTime(0,t+b);os.connect(k);k.connect(g);os.start(t+a);os.stop(t+b+.02)}
