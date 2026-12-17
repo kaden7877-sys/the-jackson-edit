@@ -25,8 +25,27 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--deeper);color-scheme:dark}
-body{margin:0;min-height:100svh;color:var(--ink);font:400 16px/1.45 var(--sans);-webkit-font-smoothing:antialiased;
- background:radial-gradient(120% 70% at 80% -10%,rgba(242,195,107,.26),rgba(242,195,107,0) 60%),radial-gradient(90% 60% at -10% 20%,rgba(111,179,199,.2),rgba(111,179,199,0) 60%),linear-gradient(180deg,#14394a 0%,var(--deep) 40%,var(--deeper) 100%);background-attachment:fixed;overflow-x:hidden}
+body{margin:0;min-height:100svh;color:var(--ink);font:400 16px/1.45 var(--sans);-webkit-font-smoothing:antialiased;background:transparent;overflow-x:hidden}
+/* live sky: the backdrop follows the real sun at the chosen beach */
+.skyfx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--deeper)}
+.skyfx i{position:absolute;inset:0;opacity:0;transition:opacity 2.4s var(--ease)}
+.skyfx i.on{opacity:1}
+.skyfx .s-day{background:radial-gradient(120% 70% at 80% -10%,rgba(242,195,107,.26),rgba(242,195,107,0) 60%),radial-gradient(90% 60% at -10% 20%,rgba(111,179,199,.24),rgba(111,179,199,0) 60%),linear-gradient(180deg,#174459 0%,var(--deep) 42%,var(--deeper) 100%)}
+.skyfx .s-gold{background:radial-gradient(110% 60% at 78% -6%,rgba(246,190,96,.5),rgba(246,190,96,0) 62%),radial-gradient(80% 50% at 0% 8%,rgba(232,128,79,.26),rgba(232,128,79,0) 60%),linear-gradient(180deg,#3a3f4f 0%,#1a3442 40%,var(--deeper) 100%)}
+.skyfx .s-blue{background:radial-gradient(110% 60% at 70% -10%,rgba(126,150,230,.42),rgba(126,150,230,0) 62%),radial-gradient(80% 50% at 0% 10%,rgba(214,140,170,.14),rgba(214,140,170,0) 60%),linear-gradient(180deg,#1d2c58 0%,#122340 45%,#0a1424 100%)}
+.skyfx .s-night{background:radial-gradient(90% 50% at 75% -10%,rgba(120,140,200,.16),rgba(120,140,200,0) 60%),linear-gradient(180deg,#0d1a2c 0%,#081320 50%,#050c15 100%)}
+.skyfx .grain{opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+/* red light mode keeps your night vision at the tripod */
+.redfx{position:fixed;inset:0;pointer-events:none;display:none}
+html.red .redfx{display:block}
+.redfx.g{z-index:9998;-webkit-backdrop-filter:grayscale(1) brightness(.75) contrast(1.1);backdrop-filter:grayscale(1) brightness(.75) contrast(1.1)}
+.redfx.r{z-index:9999;background:#ff1e00;mix-blend-mode:multiply}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.col{display:contents}
+#vToday:not([hidden]){display:flex;flex-direction:column}#vToday>*,.col>*{min-width:0}
+#nowWrap{order:1}#heroWrap{order:2}#condSec{order:3}#secChart{order:4}#secLight{order:5}#secDome{order:6}#stale{order:7}
+.rise>:not(.col),.rise>.col>*{animation:rise .7s var(--ease) both}
+#heroWrap{animation-delay:.06s!important}#condSec,#secChart{animation-delay:.12s!important}#secLight{animation-delay:.18s!important}#secDome{animation-delay:.24s!important}
 button,select,input{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -203,18 +222,71 @@ select.inp option{background:#0d2430;color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 76px);transform:translateX(-50%);z-index:50;padding:10px 16px;border-radius:99px;background:rgba(10,29,38,.92);border:1px solid var(--gbd);font-size:13.5px;max-width:calc(100vw - 32px);text-align:center;animation:up .3s var(--ease)}
 .stale{font-size:12px;color:var(--faint);text-align:center;margin:10px 0 0}
 
+/* scrubber: any moment of the day */
+.chart{touch-action:pan-y;cursor:ew-resize;border-radius:14px;outline-offset:6px}
+.chart .cur line{stroke:#ffe2a6;stroke-width:1.4}
+.chart .cur circle{fill:#ffe2a6;stroke:rgba(255,226,166,.35);stroke-width:7}
+.moment{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.moment .t{font-family:var(--serif);font-size:30px;line-height:1;grid-row:1/3;font-variant-numeric:tabular-nums;min-width:96px}
+.moment .ph{font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
+.moment .ph i{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+.moment .ph i.gold{background:var(--gold)}.moment .ph i.blue{background:var(--blue)}.moment .ph i.day{background:#cfe6ee}
+.moment .d{font-size:12.5px;color:var(--mute);line-height:1.4}
+.moment .d b{color:var(--ink);font-weight:500}
+.hint{font-size:11.5px;color:var(--faint);margin:8px 4px 0;display:flex;align-items:center;gap:6px}
+.hint svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.daysum{font-size:13px;color:var(--mute);margin:-4px 2px 12px;min-height:19px}
+.daysum b{color:var(--ink);font-weight:500}.daysum .sc{color:var(--gold);font-weight:600}
+.day.lockd{color:var(--gold);border-color:rgba(242,195,107,.4)}
+.day.pick{position:relative;display:inline-flex;align-items:center;gap:6px}
+.day.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;-webkit-appearance:none;appearance:none}
+.day.pick svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+/* plan tab */
+.finder .ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.finder .ctl span{font-size:14px}
+.trow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 4px;border-top:1px solid var(--line)}
+.trow:first-of-type{border-top:0}
+.trow b{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.2}
+.trow span{font-size:12.5px;color:var(--mute);grid-column:1}
+.trow em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(242,195,107,.13);color:#fbe3b4;border:1px solid rgba(242,195,107,.3);white-space:nowrap}
+.ev{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.ev .dt{text-align:center;line-height:1.05}
+.ev .dt small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ev .dt b{font-family:var(--serif);font-weight:400;font-size:26px}
+.ev .tx b{display:block;font-weight:600;font-size:14.5px}
+.ev .tx span{display:block;font-size:12.5px;color:var(--mute)}
+.ev .tx i{font-style:normal;color:#fbe3b4}
+.switch{position:relative;width:50px;height:30px;border-radius:99px;background:rgba(255,255,255,.14);flex:none;transition:background .25s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .25s var(--ease)}
+.switch[aria-checked=true]{background:var(--gold2)}.switch[aria-checked=true]::after{transform:translateX(20px)}
+.redbtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,90,70,.45);background:rgba(255,70,50,.12);color:#ffb3a6;font-size:13px;font-weight:500;margin-top:12px;position:relative}
+.redbtn i{width:9px;height:9px;border-radius:50%;background:#ff4b33}
+/* kit additions */
+.looks{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.looks button{height:32px;padding:0 12px;border-radius:99px;font-size:13px;color:var(--mute);border:1px solid var(--line)}
+.looks button.on{background:var(--ink);color:var(--deeper);border-color:var(--ink)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kv div{padding:10px 11px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);min-width:0}
+.kv b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.1;white-space:nowrap}
+.kv span{font-size:11.5px;color:var(--mute)}
+/* tab bar icons */
+.tabbar button{display:inline-flex;align-items:center;gap:7px}
+.tabbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:389px){.tabbar svg{display:none}}
+@media (max-width:300px){.tabbar button{padding:0 8px;font-size:12px}.moment{grid-template-columns:1fr}.moment .t{grid-row:auto}.kv{grid-template-columns:1fr 1fr}}
 @media (min-width:700px){.cond{grid-template-columns:repeat(4,1fr)}.dome{grid-template-columns:300px 1fr;align-items:center}.domeinfo{grid-template-columns:1fr}}
 /* tablets and desktops: use the width */
 @media (min-width:760px){
  .app{max-width:1180px;padding-left:28px;padding-right:28px}
  #vToday:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:24px;align-items:start}
- #nowWrap{grid-column:1;grid-row:1}#heroWrap{grid-column:1;grid-row:2}#condSec{grid-column:1;grid-row:3}#secLight{grid-column:1;grid-row:4}
- #secChart{grid-column:2;grid-row:1/3;margin-top:0}#secDome{grid-column:2;grid-row:3/6}#stale{grid-column:1/-1}
+ .col{display:block}#colA{grid-column:1;grid-row:1}#colB{grid-column:2;grid-row:1}#secChart{margin-top:0}#stale{grid-column:1/-1}
  .cond{grid-template-columns:repeat(2,1fr)}.dome{grid-template-columns:minmax(0,1fr)}.domeinfo{grid-template-columns:1fr 1fr}
- #vNight:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
+ #vNight:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:24px;align-items:start}
  #nightHero{grid-column:1;grid-row:1}#vNight>section{grid-column:2;grid-row:1/3;margin-top:0}#vNight>.note{grid-column:1;grid-row:2}
- #vKit:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:24px;align-items:start}
- #vKit>.sec{margin-top:0}#vKit>.note{grid-column:1/-1}
+ #vKit:not([hidden]){display:block;columns:2;column-gap:24px}
+ #vKit>.sec{margin-top:0;margin-bottom:24px;break-inside:avoid;-webkit-column-break-inside:avoid;display:flow-root}
+ #vKit>.sec:nth-of-type(3){break-after:column;-webkit-column-break-after:always}#vKit>.note{column-span:all;-webkit-column-span:all}
  #vWeek{max-width:760px;margin:0 auto}
  .tabbar button{padding:0 20px}
 }
@@ -225,6 +297,7 @@ select.inp option{background:#0d2430;color:var(--ink)}
 </style>
 </head>
 <body>
+<div class="skyfx" aria-hidden="true"><i class="s-night"></i><i class="s-blue"></i><i class="s-gold"></i><i class="s-day on"></i><i class="grain"></i></div>
 <div class="app">
  <header class="top">
   <h1 class="brand">Golden <i>Tide</i></h1>
@@ -233,30 +306,50 @@ select.inp option{background:#0d2430;color:var(--ink)}
  </header>
 
  <main id="vToday" class="view">
+  <div class="col" id="colA">
   <div id="nowWrap"></div>
   <div id="heroWrap"><div class="skel"></div></div>
   <section class="sec" id="condSec" hidden><p class="eyebrow" id="condTitle">Conditions</p><div class="cond" id="cond"></div></section>
+  <section class="sec" id="secLight"><p class="eyebrow">The light</p><div class="light" id="light"></div></section>
+  </div>
+  <div class="col" id="colB">
   <section class="sec" id="secChart">
    <p class="eyebrow">Tide &amp; light</p>
-   <div class="days" id="days"></div>
-   <div class="card glass"><div class="chart" id="chart"></div>
+   <div class="days" id="days" role="group" aria-label="Day"></div>
+   <p class="daysum" id="daysum" aria-live="polite"></p>
+   <div class="card glass"><div class="chart" id="chart" tabindex="0" role="slider" aria-label="Time of day. Drag or use the arrow keys to see the tide, sun and moon at any moment." aria-valuemin="0" aria-valuemax="1440" aria-valuenow="0"></div>
     <div class="legend"><span><i style="background:rgba(242,195,107,.6)"></i>Golden hour</span><span><i style="background:rgba(111,140,220,.5)"></i>Blue hour</span><span><i style="background:rgba(0,0,0,.4)"></i>Night</span></div>
+    <div class="moment" id="moment" aria-live="off"></div>
+    <p class="hint"><svg viewBox="0 0 24 24"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>Drag across the chart to see any moment</p>
    </div>
   </section>
-  <section class="sec" id="secLight"><p class="eyebrow">The light</p><div class="light" id="light"></div></section>
   <section class="sec" id="secDome"><p class="eyebrow">Sun &amp; moon direction</p>
    <div class="card glass"><div class="dome"><div id="domeSvg"></div><div class="domeinfo" id="domeInfo"></div></div>
     <div class="btnrow"><button class="btn2" id="compassBtn" style="margin:0">Point with my phone</button></div>
    </div>
   </section>
+  </div>
   <p class="stale" id="stale"></p>
  </main>
 
  <main id="vWeek" class="view" hidden>
-  <p class="eyebrow">Golden low tides ahead</p>
+  <section><p class="eyebrow">Golden low tides ahead</p>
   <div class="card glass" id="weekList"></div>
   <div id="weekLock"></div>
-  <p class="note">Rated on how low the tide is during golden hour and how likely the clouds are to catch color. Sky odds use the National Weather Service forecast, which reaches about a week out; after that, ratings are tide-only.</p>
+  <p class="note">Rated on how low the tide is during golden hour and how likely the clouds are to catch color. Sky odds use the National Weather Service forecast, which reaches about a week out; after that, ratings are tide-only.</p></section>
+  <section class="sec finder" id="secFinder"><p class="eyebrow">Tide finder</p>
+   <div class="card glass">
+    <div class="ctl"><span>Tide at or below</span><div class="step"><button id="fMinus" aria-label="Lower">−</button><output id="fOut"></output><button id="fPlus" aria-label="Higher">+</button></div></div>
+    <div class="ctl" style="border:0;padding-bottom:4px"><span id="fDayL">Daylight only</span><button class="switch" id="fDay" role="switch" aria-labelledby="fDayL" aria-checked="true"></button></div>
+    <div id="finderList"></div>
+   </div>
+   <div id="finderLock"></div>
+   <p class="note">For tide pools, sandbars and rocks that only show at low water. Daylight means from first light to last light.</p>
+  </section>
+  <section class="sec" id="secEvents"><p class="eyebrow">Coming up</p>
+   <div class="card glass" id="evList"></div><div id="evLock"></div>
+   <p class="note">King tides are the extra-low lows (and extra-high highs) when a new or full moon lines up with the moon's closest pass. Moonrise times are for a flat horizon.</p>
+  </section>
  </main>
 
  <main id="vNight" class="view" hidden>
@@ -284,17 +377,35 @@ select.inp option{background:#0d2430;color:var(--ink)}
     <button class="btn2" id="ndTimer">Start exposure timer</button>
    </div>
   </section>
+  <section class="sec"><p class="eyebrow">Water look</p>
+   <div class="card glass">
+    <label id="lookL" style="font-size:12px;color:var(--mute)">The look you want, from your meter reading above</label>
+    <div class="looks" id="looks" role="group" aria-labelledby="lookL"></div>
+    <div class="big" id="lookOut">—</div><div class="sub" id="lookSub"></div>
+   </div>
+  </section>
   <section class="sec"><p class="eyebrow">Sharp stars</p>
    <div class="card glass"><div class="big" id="npfOut">—</div><div class="sub" id="npfSub"></div></div>
   </section>
   <section class="sec"><p class="eyebrow">Hyperfocal distance</p>
    <div class="card glass"><div class="big" id="hfOut">—</div><div class="sub" id="hfSub"></div></div>
   </section>
+  <section class="sec"><p class="eyebrow">Time-lapse</p>
+   <div class="card glass">
+    <div class="field">
+     <div><label for="tlLen">Shoot for</label><select class="inp" id="tlLen"></select></div>
+     <div><label for="tlInt">One frame every</label><select class="inp" id="tlInt"></select></div>
+     <div class="wide"><label id="tlFpsL">Playback</label><div class="seg" id="tlFps" role="group" aria-labelledby="tlFpsL"><button data-v="24">24 fps</button><button data-v="25">25 fps</button><button data-v="30">30 fps</button></div></div>
+    </div>
+    <div class="kv" id="tlOut"></div><div class="sub" id="tlSub" style="margin-top:10px"></div>
+   </div>
+  </section>
   <p class="note">Sharp stars uses the NPF rule (Frédéric Michaud, Société Astronomique de France), which accounts for pixel size and aperture and is stricter than the old 500 rule. Hyperfocal uses the circle of confusion for your sensor size.</p>
  </main>
 </div>
+<div class="redfx g" aria-hidden="true"></div><div class="redfx r" aria-hidden="true"></div>
 
-<nav class="tabbar glass" aria-label="Sections"><button class="on" data-v="vToday">Today</button><button data-v="vWeek">Windows</button><button data-v="vNight">Night</button><button data-v="vKit">Kit</button></nav>
+<nav class="tabbar glass" aria-label="Sections"><button class="on" data-v="vToday" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 15a5 5 0 0110 0M12 5v3M4.9 8.9l1.4 1.4m11.4-1.4l-1.4 1.4M3 18.5h18"/></svg>Today</button><button data-v="vWeek"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4m8-4v4M3.5 10h17M8 14h3"/></svg>Plan</button><button data-v="vNight"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/></svg>Night</button><button data-v="vKit"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5l3.5 6M20.5 12h-7M16.2 19.4L12.8 13.3M7.8 19.4l3.5-6.1M3.5 12h7M7.8 4.6l3.5 6"/></svg>Kit</button></nav>
 
 <div class="sheet" id="locSheet" hidden role="dialog" aria-modal="true" aria-labelledby="locH"><div class="in"><div class="grab"></div>
  <p class="eyebrow">Choose a beach</p><h2 id="locH">Where are you shooting?</h2>
@@ -310,18 +421,19 @@ select.inp option{background:#0d2430;color:var(--ink)}
   <div class="setrow"><span>Golden hour</span><div class="seg" id="segWhen"><button data-v="both">Both</button><button data-v="am">Sunrise</button><button data-v="pm">Sunset</button></div></div>
   <div class="setrow"><span>Units</span><div class="seg" id="segUnits"><button data-v="ft">US</button><button data-v="m">Metric</button></div></div>
   <div class="setrow"><span>Time to get there<small style="display:block;color:var(--mute);font-size:12px">Shows when to leave</small></span><div class="step"><button id="trMinus" aria-label="Less time">−</button><output id="trOut"></output><button id="trPlus" aria-label="More time">+</button></div></div>
+  <div class="setrow"><span>Red light mode<small style="display:block;color:var(--mute);font-size:12px">Saves your night vision at the tripod</small></span><button class="switch" id="redBtn" role="switch" aria-checked="false" aria-label="Red light mode"></button></div>
   <div class="setrow"><span>Golden Tide Pro</span><button class="chip" data-pro id="proState">See Pro</button></div>
   <div class="setrow" id="alertRow" hidden><span>Golden-hour alerts<small style="display:block;color:var(--mute);font-size:12px">The evening before great light, and before you need to leave</small></span><button class="chip" id="alertBtn" role="switch" aria-checked="false">Off</button></div>
   <div class="setrow" id="restoreRow" hidden><span>Bought Pro before?</span><button class="chip" id="restoreBtn">Restore purchases</button></div>
   <div class="setrow"><span>Intro</span><button class="chip" id="replayOb">Show again</button></div>
  </div>
  <p class="note">Tide predictions and water temperature: NOAA CO-OPS. Weather: National Weather Service. Sun and moon positions are calculated on your phone. Not for navigation.</p>
- <p class="note links"><a href="https://thejacksonedit.co/golden-tide/support" target="_blank" rel="noopener">Help</a> · <a href="https://thejacksonedit.co/golden-tide/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="https://thejacksonedit.co/golden-tide/terms" target="_blank" rel="noopener">Terms</a> · Version 1.0</p>
+ <p class="note links"><a href="https://golden-tide.pages.dev/support" target="_blank" rel="noopener">Help</a> · <a href="https://golden-tide.pages.dev/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="https://golden-tide.pages.dev/terms" target="_blank" rel="noopener">Terms</a> · Version 3.0</p>
 </div></div>
 
 <div class="sheet" id="proSheet" hidden role="dialog" aria-modal="true" aria-labelledby="proH"><div class="in"><div class="grab"></div>
  <p class="eyebrow">Golden Tide Pro</p><h2 id="proH">Never miss the good light.</h2>
- <ul class="perks"><li>Golden low tides 14 days out, not 3</li><li>Dark-sky planner: 14 nights of moon-free darkness and Milky Way core times</li><li>Unlimited saved beaches</li><li>Golden-hour alerts the evening before great light</li><li>Apple Watch and Wear OS apps with watch-face complications</li></ul>
+ <ul class="perks"><li>Golden low tides 14 days out, not 3</li><li>Plan any date up to a year ahead: tide, light, sun and moon</li><li>Tide finder across 14 days for pools, sandbars and rocks</li><li>Four months of king tides and full-moon risings</li><li>Dark-sky planner: 14 nights of moon-free darkness and Milky Way core times</li><li>Unlimited saved beaches</li><li>Golden-hour alerts the evening before great light</li><li>Apple Watch and Wear OS apps with watch-face complications</li></ul>
  <div class="plans">
   <button class="plan best" data-p="year"><div><b>Yearly</b><small id="pYearS">7-day free trial, then $19.99/year</small></div><span id="pYear">$1.67<small>/mo</small></span></button>
   <button class="plan" data-p="month"><div><b>Monthly</b><small>Cancel anytime</small></div><span id="pMonth">$2.99</span></button>
@@ -330,7 +442,7 @@ select.inp option{background:#0d2430;color:var(--ink)}
  <button class="pro-cta" id="proBuy">Start free trial</button>
  <p class="note" id="proNote">Preview build: purchases switch on once Golden Tide is in the App Store and Google Play.</p>
  <button class="btn2" id="restoreBtn2" hidden>Restore purchases</button>
- <p class="legal" id="legal">Subscriptions renew automatically at the price shown unless canceled at least 24 hours before the period ends. The free trial converts to a paid yearly subscription unless canceled before it ends. Manage or cancel any time in your account settings. <a href="https://thejacksonedit.co/golden-tide/terms" target="_blank" rel="noopener">Terms of use</a> · <a href="https://thejacksonedit.co/golden-tide/privacy" target="_blank" rel="noopener">Privacy policy</a></p>
+ <p class="legal" id="legal">Subscriptions renew automatically at the price shown unless canceled at least 24 hours before the period ends. The free trial converts to a paid yearly subscription unless canceled before it ends. Manage or cancel any time in your account settings. <a href="https://golden-tide.pages.dev/terms" target="_blank" rel="noopener">Terms of use</a> · <a href="https://golden-tide.pages.dev/privacy" target="_blank" rel="noopener">Privacy policy</a></p>
 </div></div>
 
 <div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-labelledby="obH">
@@ -359,7 +471,7 @@ const CAP=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePla
 /* RevenueCat public SDK keys: from app.revenuecat.com › Project › API keys */
 const RC_KEYS={ios:'appl_REPLACE_WITH_REVENUECAT_APPLE_KEY',android:'goog_REPLACE_WITH_REVENUECAT_GOOGLE_KEY'};
 const tap=()=>{try{if(CAP&&NP.Haptics)NP.Haptics.impact({style:'LIGHT'});else navigator.vibrate&&navigator.vibrate(8)}catch(_){}};
-function toast(t){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function toast(t){$$('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
 /* ---------- time ---------- */
 const fmt=(t,o)=>t?new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit',...o}).format(t).replace(' AM',' am').replace(' PM',' pm'):'—';
@@ -373,7 +485,7 @@ const dayName=i=>{if(i===0)return 'Today';if(i===1)return 'Tomorrow';return new 
 const dayNameShort=i=>i===0?'Tonight':new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric'}).format(dayStart(i)+12*36e5);
 function dur(ms){const m=Math.max(0,Math.round(ms/6e4));if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return r?`${h}h ${r}m`:`${h}h`}
 const imperial=()=>S.units!=='m';
-const ht=v=>imperial()?v.toFixed(1)+' ft':(v*.3048).toFixed(2)+' m';
+const ht=v=>(imperial()?v.toFixed(1)+' ft':(v*.3048).toFixed(2)+' m').replace(/^-(?=[1-9]|0\.0*[1-9])/,'−').replace(/^-/,'');
 const tmp=c=>c==null?'—':imperial()?Math.round(c*9/5+32)+'°F':Math.round(c)+'°C';
 const spd=k=>k==null?'—':imperial()?Math.round(k/1.609)+' mph':Math.round(k)+' km/h';
 const len=m=>imperial()?(m/0.3048<10?(m/0.3048).toFixed(1):Math.round(m/0.3048))+' ft':(m<10?m.toFixed(1):Math.round(m))+' m';
@@ -383,7 +495,7 @@ async function loadStations(){if(STATIONS)return STATIONS;const r=await fetch('s
 function nearest(lat,lon){let b=null,bd=1e9;for(const s of STATIONS){const d=(s.lat-lat)**2+((s.lon-lon)*Math.cos(lat*Math.PI/180))**2;if(d<bd){bd=d;b=s}}return b}
 const ymd=t=>new Date(t).toISOString().slice(0,10).replace(/-/g,'');
 async function getJSON(u,h){const r=await fetch(u,h?{headers:h}:undefined);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
-async function tides(st,days){const b=Date.now()-2*864e5;
+async function tides(st,days,from){const b=from||Date.now()-2*864e5;
  const q=x=>`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=GoldenTide&begin_date=${ymd(b)}&range=${(days+3)*24}&datum=MLLW&station=${st.id}&time_zone=gmt&units=english&format=json${x}`;
  const [c,h]=await Promise.all([getJSON(q('&interval=30')).catch(()=>({})),getJSON(q('&interval=hilo')).catch(()=>({}))]);
  const P=s=>Date.parse(s.replace(' ','T')+':00Z'),hilo=(h.predictions||[]).map(p=>({t:P(p.t),v:+p.v,type:p.type}));
@@ -412,7 +524,7 @@ const NCACHE=new Map();
 function nightOf(i){const k=DATA.st.id+':n'+i+':'+dayStart(i);if(!NCACHE.has(k))NCACHE.set(k,A.night(dayStart(i)+12*36e5,dayStart(i+1)+12*36e5,DATA.st.lat,DATA.st.lon));return NCACHE.get(k)}
 
 /* ---------- scoring ---------- */
-function rate(t0,t1){const mid=(t0+t1)/2,{curve,hilo}=DATA.tide;
+function rate(t0,t1,T){const mid=(t0+t1)/2,{curve,hilo}=T||DATA.tide;
  const near=curve.filter(p=>Math.abs(p.t-mid)<13*36e5);if(near.length<4)return null;
  const lo=Math.min(...near.map(p=>p.v)),hi=Math.max(...near.map(p=>p.v));
  let low=Infinity,lowT=mid;for(let t=t0;t<=t1;t+=5*6e4){const v=tideAt(curve,t);if(v!=null&&v<low){low=v;lowT=t}}
@@ -460,7 +572,10 @@ function nowStrip(){if(!DATA)return;const now=Date.now();let html='';
 
 /* ---------- render: hero ---------- */
 let BEST=null;
-function tideLine(w){return w.rel<.25?`Low tide ${ht(w.low)} at ${fmt(w.lowT)}`:w.dir?`Tide ${w.dir}, ${ht(w.low)}`:`Tide ${ht(w.low)}`}
+function tideLine(w){if(w.rel<.25){const L=(DATA&&DATA.tide.hilo||[]).filter(h=>h.type==='L'&&Math.abs(h.t-w.lowT)<4*36e5).sort((a,b)=>Math.abs(a.t-w.lowT)-Math.abs(b.t-w.lowT))[0];
+  if(L&&L.t>=w.t0&&L.t<=w.t1)return `Low tide ${ht(L.v)} at ${fmt(L.t)}`;
+  if(L&&Math.abs(L.t-w.lowT)>10*6e4)return L.t>w.lowT?`Tide ${ht(w.low)} at ${fmt(w.lowT)}, low at ${fmt(L.t)}`:`Tide ${ht(w.low)}, just past low`}
+ return w.rel<.25?`Low tide ${ht(w.low)} at ${fmt(w.lowT)}`:w.dir?`Tide ${w.dir}, ${ht(w.low)}`:`Tide ${ht(w.low)}`}
 function hero(W){W=W.filter(w=>w.i<FREE_DAYS);BEST=W.reduce((a,b)=>!a||b.score>a.score?b:a,null);
  if(!BEST){const L=light(0);return `<div class="err">${L.maxAlt<-4?'Polar night: the sun stays well below the horizon here, so there is no golden hour for now. The Night tab still works.':'No golden-hour windows in the next three days at this station.'}</div>`}
  const b=BEST,pct=Math.round(b.score*100),C=2*Math.PI*25,lab=b.kind==='am'?'Sunrise golden hour':b.kind==='pm'?'Sunset golden hour':'Low sun all day';
@@ -492,46 +607,113 @@ function conditions(){const sk=DATA.sky,sec=$('#condSec');if(!BEST||!sk){sec.hid
  if(vis!=null&&vis<8000)out.push(`<div><b>${imperial()?(vis/1609).toFixed(vis<1609?1:0)+' mi':(vis/1000).toFixed(1)+' km'}</b><span>Visibility</span><em>${vis<1000?'Fog: moody, soft light':'Haze softens the sun'}</em></div>`);
  sec.hidden=!out.length;$('#cond').innerHTML=out.join('')}
 
+/* ---------- tides for any day: the 15 loaded days, or fetched on demand for a planned date ---------- */
+const EXTRA=new Map();
+function tideFor(i){const d0=dayStart(i),d1=dayStart(i+1),c=DATA.tide.curve;
+ if(c.length&&c[0].t<=d0-36e5&&c[c.length-1].t>=d1+36e5)return DATA.tide;
+ return EXTRA.get(DATA.st.id+':'+d0)||null}
+function fetchDay(i){const k=DATA.st.id+':'+dayStart(i);if(EXTRA.has(k))return Promise.resolve(EXTRA.get(k));
+ const st=DATA.st;return tides(st,0,dayStart(i)-864e5).then(T=>{EXTRA.set(st.id+':'+dayStart(i),T);return T})}
+const dayIndex=t=>Math.round((localMidnight(t)-dayStart(0))/864e5);
+function dayWindows(i,T){const out=[];for(const w of A.windowsForDay(light(i))){if(S.when==='am'&&w.kind==='pm'||S.when==='pm'&&w.kind==='am')continue;const r=T?rate(w.t0,w.t1,T):null;out.push({i,...w,...(r||{}),score:r?r.score:null})}return out}
+
 /* ---------- render: chart ---------- */
-function chart(i){const el=$('#chart'),d0=dayStart(i),d1=dayStart(i+1);
- const pts=DATA.tide.curve.filter(p=>p.t>=d0-36e5&&p.t<=d1+36e5);if(pts.length<3){el.innerHTML='<p class="note">No tide data for this day.</p>';return}
+let CH=null,SCRUB=null,LASTPH='';
+function chart(i){const el=$('#chart'),d0=dayStart(i),d1=dayStart(i+1),T=tideFor(i);
+ lightGrid(i);dome(i);daySum(i,T);
+ if(!T){CH=null;el.innerHTML='<div class="skel" style="height:200px"></div>';$('#moment').innerHTML='';
+  fetchDay(i).then(()=>{if(S.day===i&&DATA)chart(i)}).catch(e=>{if(S.day===i)el.innerHTML=`<p class="note">Couldn't load tides for this date. ${esc(e.message||'')}</p>`});return}
+ const pts=T.curve.filter(p=>p.t>=d0-36e5&&p.t<=d1+36e5);if(pts.length<3){CH=null;el.innerHTML='<p class="note">No tide data for this day.</p>';$('#moment').innerHTML='';return}
  const k=Math.min(1.6,Math.max(1,520/((el.clientWidth||520)+8))),fs=(11*k).toFixed(1),W=520,H=230,pad=26*k,lo=Math.min(...pts.map(p=>p.v)),hi=Math.max(...pts.map(p=>p.v)),X=t=>(t-d0)/(d1-d0)*W,Y=v=>pad+(1-(v-lo)/(hi-lo||1))*(H-pad*2-14);
  const L=light(i),band=(a,b,c)=>a&&b&&b>a?`<rect x="${X(a).toFixed(1)}" y="0" width="${Math.max(0,X(b)-X(a)).toFixed(1)}" height="${H-14}" fill="${c}"/>`:'';
  const path='M'+pts.map(p=>X(p.t).toFixed(1)+' '+Y(p.v).toFixed(1)).join('L'),area=path+`L${X(pts[pts.length-1].t).toFixed(1)} ${H-14}L${X(pts[0].t).toFixed(1)} ${H-14}Z`;
- const hl=DATA.tide.hilo.filter(p=>p.t>=d0&&p.t<d1).map(p=>{const x=Math.min(W-34*k,Math.max(34*k,X(p.t)));return `<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="3.5" fill="${p.type==='L'?'#f2c36b':'#cfe6ee'}"/><text x="${x.toFixed(1)}" y="${(p.type==='H'?Y(p.v)-10*k:Y(p.v)+18*k).toFixed(1)}" text-anchor="middle" font-size="${fs}" fill="rgba(244,239,230,.88)" font-family="Inter Tight,system-ui">${p.type==='H'?'High':'Low'} ${fmt(p.t)}</text>`}).join('');
- const now=Date.now(),nv=tideAt(DATA.tide.curve,now),nowL=now>d0&&now<d1&&nv!=null?`<line x1="${X(now)}" x2="${X(now)}" y1="0" y2="${H-14}" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="${X(now)}" cy="${Y(nv)}" r="5" fill="#fff"/>`:'';
+ const hl=T.hilo.filter(p=>p.t>=d0&&p.t<d1).map(p=>{const x=Math.min(W-34*k,Math.max(34*k,X(p.t)));return `<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="3.5" fill="${p.type==='L'?'#f2c36b':'#cfe6ee'}"/><text x="${x.toFixed(1)}" y="${(p.type==='H'?Y(p.v)-10*k:Y(p.v)+18*k).toFixed(1)}" text-anchor="middle" font-size="${fs}" fill="rgba(244,239,230,.88)" font-family="Inter Tight,system-ui">${p.type==='H'?'High':'Low'} ${fmt(p.t)}</text>`}).join('');
+ const now=Date.now(),nv=tideAt(T.curve,now),nowL=now>d0&&now<d1&&nv!=null?`<line x1="${X(now)}" x2="${X(now)}" y1="0" y2="${H-14}" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="${X(now)}" cy="${Y(nv)}" r="4" fill="#fff"/>`:'';
  const ticks=[0,6,12,18].map(h=>`<text x="${(X(d0+h*36e5)+2).toFixed(1)}" y="${H}" font-size="${(10*k).toFixed(1)}" fill="rgba(244,239,230,.5)" font-family="Inter Tight,system-ui">${h===0?'12a':h===12?'12p':h<12?h+'a':(h-12)+'p'}</text>`).join('');
  const dk='rgba(0,0,0,.34)',bl='rgba(111,140,220,.3)',gd='rgba(242,195,107,.5)',dawn=L.firstLight||(L.maxAlt<-6?d1:d0),dusk=L.lastLight||(L.maxAlt<-6?d0:d1);
- el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tide and light chart for ${dayName(i)}">
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
   <defs><clipPath id="cc"><rect x="0" y="-20" width="${W}" height="${H+20}"/></clipPath><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6fb3c7" stop-opacity=".55"/><stop offset="1" stop-color="#6fb3c7" stop-opacity=".04"/></linearGradient></defs>
   ${band(d0,dawn,dk)}${band(dusk,d1,dk)}${band(L.firstLight,L.blueEndAM,bl)}${band(L.blueStartPM,L.lastLight,bl)}
   ${band(L.blueEndAM,L.goldEndAM,gd)}${band(L.goldStartPM,L.blueStartPM,gd)}${L.maxAlt<6&&L.blueEndAM&&L.blueStartPM&&!L.goldEndAM?band(L.blueEndAM,L.blueStartPM,gd):''}
-  <g clip-path="url(#cc)"><path d="${area}" fill="url(#tg)"/><path d="${path}" fill="none" stroke="#9fd0de" stroke-width="2.2" stroke-linejoin="round"/></g>${hl}${nowL}${ticks}</svg>`+(DATA.tide.approx?'<p class="note" style="margin:8px 4px 0">NOAA predicts only the highs and lows here; the curve between them is estimated.</p>':'');
- $('#light').innerHTML=[['First light',L.firstLight],['Sunrise',L.sunrise],['Golden ends',L.goldEndAM],['Golden starts',L.goldStartPM],['Sunset',L.sunset],['Last light',L.lastLight]].map(([k,t])=>`<div><b>${fmt(t)}</b><span>${k}</span></div>`).join('');
- dome(i)}
-function days(){$('#days').innerHTML=[0,1,2].map(i=>`<button class="day${i===S.day?' on':''}" data-i="${i}" aria-pressed="${i===S.day}">${dayName(i)}</button>`).join('')}
+  <g clip-path="url(#cc)"><path d="${area}" fill="url(#tg)"/><path d="${path}" fill="none" stroke="#9fd0de" stroke-width="2.2" stroke-linejoin="round"/></g>${hl}${nowL}${ticks}<g class="cur" id="cur"></g></svg>`+(T.approx?'<p class="note" style="margin:8px 4px 0">NOAA predicts only the highs and lows here; the curve between them is estimated.</p>':'');
+ CH={i,d0,d1,W,H,X,Y,T};
+ let t=SCRUB!=null&&SCRUB>=d0&&SCRUB<d1?SCRUB:null;
+ if(t==null){if(i===0)t=now;else{const ws=dayWindows(i,T),b=ws.reduce((a,w)=>!a||(w.score||0)>(a.score||0)?w:a,null);t=b?Math.min(b.t0+12*6e4,(b.t0+b.t1)/2):(L.noon||d0+12*36e5)}}
+ scrubTo(t,false)}
+function lightGrid(i){const L=light(i);$('#light').innerHTML=[['First light',L.firstLight],['Sunrise',L.sunrise],['Golden ends',L.goldEndAM],['Golden starts',L.goldStartPM],['Sunset',L.sunset],['Last light',L.lastLight]].map(([k,t])=>`<div><b>${fmt(t)}</b><span>${k}</span></div>`).join('')}
+function daySum(i,T){const el=$('#daysum');if(!T){el.textContent='Loading tides for this date…';return}
+ const ws=dayWindows(i,T).filter(w=>w.score!=null),b=ws.reduce((a,w)=>!a||w.score>a.score?w:a,null);
+ if(!b){el.textContent=light(i).maxAlt<-4?'No golden hour this day.':'';return}
+ const pc=Math.round(b.score*100);
+ el.innerHTML=pc<15?`No strong golden low tide this day · ${tideLine(b)}`:`Best: <b>${b.kind==='pm'?'sunset':b.kind==='am'?'sunrise':'low sun'} ${fmt(b.t0)}</b> · <span class="sc">${pc}</span> · ${tideLine(b)}`}
+const PHASES=[[6,'Daylight','day'],[-4,'Golden hour','gold'],[-6,'Blue hour','blue'],[-12,'Nautical twilight','blue'],[-18,'Astronomical twilight',''],[-91,'Night','']];
+const phaseAt=alt=>PHASES.find(p=>alt>=p[0]);
+function scrubTo(t,user){if(!CH)return;t=Math.max(CH.d0,Math.min(CH.d1-6e4,t));if(user)SCRUB=t;
+ const {X,Y,H,T}=CH,x=X(t).toFixed(1),v=tideAt(T.curve,t),st=DATA.st;
+ $('#cur').innerHTML=`<line x1="${x}" x2="${x}" y1="0" y2="${H-14}"/>`+(v!=null?`<circle cx="${x}" cy="${Y(v).toFixed(1)}" r="5.5"/>`:'');
+ const s=A.sun(t,st.lat,st.lon),m=A.moon(t,st.lat,st.lon),ph=phaseAt(s.alt);
+ if(user&&ph[2]==='gold'&&LASTPH!=='gold')tap();LASTPH=ph[2];
+ const v2=tideAt(T.curve,t+20*6e4),dir=v==null||v2==null?'':v2>v+.03?'rising':v2<v-.03?'falling':'turning';
+ const sh=s.alt>.5&&s.alt<40?` · shadows ${(1/Math.tan(s.alt*Math.PI/180)).toFixed(1)}× your height`:'';
+ $('#moment').innerHTML=`<div class="t">${fmt(t)}</div><div class="ph"><i class="${ph[2]}"></i>${ph[1]}</div>
+  <div class="d">${v!=null?`Tide <b>${ht(v)}</b>${dir?' '+dir:''} · `:''}Sun <b>${s.alt.toFixed(1)}°</b> at ${Math.round(s.az)}° ${A.compass(s.az)}${sh}<br>${m.alt>-.8?`Moon <b>${m.alt.toFixed(0)}°</b> at ${Math.round(m.az)}° ${A.compass(m.az)}, ${Math.round(A.moonPhase(t).frac*100)}% lit`:'Moon below the horizon'}</div>`;
+ const el=$('#chart'),mins=Math.round((t-CH.d0)/6e4);el.setAttribute('aria-valuenow',mins);el.setAttribute('aria-valuetext',`${fmt(t)}, ${ph[1]}${v!=null?', tide '+ht(v):''}`);
+ domeAt(t)}
+(()=>{const el=$('#chart');let down=null;
+ const tX=cx=>{const svg=el.querySelector('svg');if(!svg||!CH)return null;const r=svg.getBoundingClientRect();return CH.d0+Math.max(0,Math.min(1,(cx-r.left)/r.width))*(CH.d1-CH.d0)};
+ el.addEventListener('pointerdown',e=>{if(!CH)return;down={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false};if(e.pointerType==='mouse'){const t=tX(e.clientX);if(t!=null)scrubTo(t,true)}});
+ el.addEventListener('pointermove',e=>{if(!CH)return;if(e.pointerType==='mouse'&&!down){const t=tX(e.clientX);if(t!=null)scrubTo(t,true);return}
+  if(!down||e.pointerId!==down.id)return;if(!down.moved&&Math.abs(e.clientX-down.x)>4){down.moved=true;try{el.setPointerCapture(e.pointerId)}catch(_){}}
+  if(down.moved){const t=tX(e.clientX);if(t!=null)scrubTo(t,true)}});
+ el.addEventListener('pointerup',e=>{if(down&&!down.moved&&e.pointerType!=='mouse'){const t=tX(e.clientX);if(t!=null)scrubTo(t,true)}down=null});
+ el.addEventListener('pointercancel',()=>{down=null});
+ el.addEventListener('keydown',e=>{if(!CH)return;const cur=SCRUB!=null&&SCRUB>=CH.d0&&SCRUB<CH.d1?SCRUB:+el.getAttribute('aria-valuenow')*6e4+CH.d0,st=(e.shiftKey?60:10)*6e4;
+  const nt=e.key==='ArrowRight'||e.key==='ArrowUp'?cur+st:e.key==='ArrowLeft'||e.key==='ArrowDown'?cur-st:e.key==='Home'?CH.d0:e.key==='End'?CH.d1:null;if(nt==null)return;e.preventDefault();scrubTo(nt,true)})})();
+
+/* day pills: free 3 days, Pro 14 and any date up to a year out */
+function days(){const n=S.pro?PRO_DAYS:FREE_DAYS,ids=[...Array(n).keys()];if(S.day>=n)ids.push(S.day);
+ let h=ids.map(i=>`<button class="day${i===S.day?' on':''}" data-i="${i}" aria-pressed="${i===S.day}">${dayName(i)}</button>`).join('');
+ const cal='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4m8-4v4M3.5 10h17"/></svg>';
+ if(S.pro){const iso=t=>{const p=parts(t);return `${p.year}-${p.month}-${p.day}`};h+=`<span class="day pick">${cal}Pick a date<input type="date" id="pickDate" aria-label="Plan a date" min="${iso(dayStart(0)+12*36e5)}" max="${iso(dayStart(365)+12*36e5)}"></span>`}
+ else h+=`<button class="day lockd" data-pro>${cal.replace('<svg','<svg style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:-2px;margin-right:5px"')}Plan any date</button>`;
+ $('#days').innerHTML=h}
+function setDay(i,t,scroll){S.day=i;SCRUB=t==null?null:t;days();chart(i);
+ const on=$('#days .on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+ if(scroll){const sec=$('#secChart');if(sec)sec.scrollIntoView({block:'start',behavior:'smooth'})}}
+$('#days').addEventListener('change',e=>{if(e.target.id!=='pickDate'||!e.target.value||!DATA)return;const [y,m,d]=e.target.value.split('-').map(Number),i=dayIndex(Date.UTC(y,m-1,d,12));if(i<0||i>366)return;tap();setDay(i)});
+$('#days').addEventListener('click',e=>{const p=e.target.closest('#pickDate');if(p&&p.showPicker){try{p.showPicker();e.preventDefault()}catch(_){}}});
+/* jump from any list to that moment on the chart */
+function goto(i,t){if(!DATA)return;if(!S.pro&&i>=FREE_DAYS){openSheet('#proSheet');return}tap();
+ const b=$('.tabbar button[data-v=vToday]');S.view='vToday';$$('.tabbar button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-current',x===b?'page':'false')});$$('.view').forEach(v=>v.hidden=v.id!=='vToday');
+ setDay(i,t,true)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g&&!g.closest('.lock'))goto(+g.dataset.goto,+g.dataset.t||null)});
 
 /* ---------- render: sky dome (sun and moon paths) ---------- */
 let HEADING=null;
-function dome(i){const L=light(i),Z=150,Rr=128,rad=alt=>Rr*(90-Math.max(-8,alt))/98,xy=(alt,az)=>{const r=rad(alt),a=az*Math.PI/180;return [Z+r*Math.sin(a),Z-r*Math.cos(a)]};
+let DXY=null;
+function dome(i){const L=light(i),Z=150,Rr=128,rad=alt=>Rr*(90-Math.max(-8,alt))/98,xy=(alt,az)=>{const r=rad(alt),a=az*Math.PI/180;return [Z+r*Math.sin(a),Z-r*Math.cos(a)]};DXY=xy;
  const seg=(pts,test,stroke,w,dash)=>{let d='',on=false;for(const [t,alt,az] of pts){if(test(alt)){const [x,y]=xy(alt,az);d+=(on?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);on=true}else on=false}return d?`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?` stroke-dasharray="${dash}"`:''}/>`:''};
  const p=L.path,mp=L.moonPath,hz=rad(0);
  const rings=[30,60].map(a=>`<circle cx="${Z}" cy="${Z}" r="${rad(a)}" fill="none" stroke="rgba(255,255,255,.07)"/>`).join('');
  const card=['N','E','S','W'].map((c,k)=>{const [x,y]=xy(-13,k*90);return `<text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="600" fill="${c==='N'?'#f2c36b':'rgba(244,239,230,.6)'}" font-family="Inter Tight,system-ui">${c}</text>`}).join('');
  const ticks=Array.from({length:36},(_,k)=>{const a=k*10,[x1,y1]=xy(-3,a),[x2,y2]=xy(k%9===0?-7:-5,a);return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(255,255,255,.25)"/>`}).join('');
  const dot=(alt,az,fill,r)=>{const [x,y]=xy(alt,az);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}"/>`};
- let now='';if(i===0){const t=Date.now(),s=A.sun(t,DATA.st.lat,DATA.st.lon),m=A.moon(t,DATA.st.lat,DATA.st.lon);if(m.alt>-1)now+=dot(m.alt,m.az,'#f1ead8',5);if(s.alt>-1)now+=`<circle cx="${xy(s.alt,s.az)[0].toFixed(1)}" cy="${xy(s.alt,s.az)[1].toFixed(1)}" r="8" fill="#ffd98a" stroke="rgba(255,217,138,.35)" stroke-width="6"/>`}
  const rays=(az,col)=>{if(az==null)return '';const [x,y]=xy(-1,az);return `<line x1="${Z}" y1="${Z}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 4"/>`};
  $('#domeSvg').innerHTML=`<svg viewBox="0 0 300 300" id="domeG" role="img" aria-label="Sun and moon paths across the sky for ${dayName(i)}"><circle cx="${Z}" cy="${Z}" r="${hz}" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.22)"/>${rings}${ticks}${card}
   ${rays(L.sunriseAz,'rgba(242,195,107,.7)')}${rays(L.sunsetAz,'rgba(232,154,79,.8)')}
   ${seg(mp,a=>a>=-.8,'rgba(241,234,216,.55)',1.6,'1 5')}${seg(p,a=>a>=6,'rgba(255,255,255,.75)',2)}${seg(p,a=>a>=-4&&a<6.5,'#f2c36b',4)}
-  ${L.moonriseAz!=null?dot(-.8,L.moonriseAz,'rgba(241,234,216,.8)',3.5):''}${L.sunriseAz!=null?dot(-.8,L.sunriseAz,'#f2c36b',4.5):''}${L.sunsetAz!=null?dot(-.8,L.sunsetAz,'#e89a4f',4.5):''}${now}
+  ${L.moonriseAz!=null?dot(-.8,L.moonriseAz,'rgba(241,234,216,.8)',3.5):''}${L.sunriseAz!=null?dot(-.8,L.sunriseAz,'#f2c36b',4.5):''}${L.sunsetAz!=null?dot(-.8,L.sunsetAz,'#e89a4f',4.5):''}<g id="domeNow"></g>
   <circle cx="${Z}" cy="${Z}" r="2" fill="rgba(255,255,255,.5)"/></svg>`;
  const az=v=>v==null?'—':`${Math.round(v)}° ${A.compass(v)}`;
  $('#domeInfo').innerHTML=`<div><b>Sunrise ${az(L.sunriseAz)}</b><span>${fmt(L.sunrise)}</span></div><div><b>Sunset ${az(L.sunsetAz)}</b><span>${fmt(L.sunset)}</span></div>
   <div><b>Moonrise ${az(L.moonriseAz)}</b><span>${L.moonrise?fmt(L.moonrise):'No moonrise this day'}</span></div><div><b>Moonset ${az(L.moonsetAz)}</b><span>${L.moonset?fmt(L.moonset):'No moonset this day'}</span></div>
   <div><b>${L.moon.name}</b><span>${Math.round(L.moon.frac*100)}% lit</span></div><div><b>Sun peaks at ${Math.round(L.maxAlt)}°</b><span>${fmt(L.noon)}</span></div>`;
- applyHeading()}
+ applyHeading();if(i===0)domeAt(Date.now())}
+/* sun and moon at the chosen moment */
+function domeAt(t){const g=$('#domeNow');if(!g||!DXY||!DATA)return;const xy=DXY,s=A.sun(t,DATA.st.lat,DATA.st.lon),m=A.moon(t,DATA.st.lat,DATA.st.lon);let h='';
+ if(m.alt>-1){const [x,y]=xy(m.alt,m.az);h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="#f1ead8" stroke="rgba(241,234,216,.3)" stroke-width="5"/>`}
+ if(s.alt>-1){const [x,y]=xy(s.alt,s.az);h+=`<line x1="150" y1="150" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(255,217,138,.55)" stroke-width="1.2"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="#ffd98a" stroke="rgba(255,217,138,.35)" stroke-width="6"/>`}
+ g.innerHTML=h}
 function applyHeading(){const g=$('#domeG');if(g)g.style.transform=HEADING==null?'':`rotate(${-HEADING}deg)`}
 function onOrient(e){let h=null;if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;if(h==null)return;
  const o=(screen.orientation&&screen.orientation.angle)||0;HEADING=(h+o+360)%360;applyHeading()}
@@ -545,10 +727,71 @@ $('#compassBtn').onclick=async()=>{tap();if(compassOn){compassOn=false;HEADING=n
  setTimeout(()=>{if(compassOn&&HEADING==null)toast('No compass reading yet. Try moving the phone in a figure 8.')},4000)};
 
 /* ---------- render: windows list ---------- */
-function row(w){return `<div class="win"><div class="ic ${w.kind}">${w.kind==='pm'?IC.set:IC.sun}</div><div class="what">${dayName(w.i)} · ${fmt(w.t0)}</div><div class="when">${tideLine(w)}${w.skyTxt?' · '+esc(w.skyTxt):''}</div>${w.tags.length?`<div class="tags">${w.tags.map(t=>`<i>${t}</i>`).join('')}</div>`:''}<div class="stars" aria-label="${w.stars} of 5">${'★'.repeat(w.stars)}<s>${'★'.repeat(5-w.stars)}</s></div></div>`}
+function row(w){return `<button class="win" data-goto="${w.i}" data-t="${w.t0}" aria-label="${dayName(w.i)} at ${fmt(w.t0)}, ${w.stars} of 5. Show on the chart"><div class="ic ${w.kind}">${w.kind==='pm'?IC.set:IC.sun}</div><div class="what">${dayName(w.i)} · ${fmt(w.t0)}</div><div class="when">${tideLine(w)}${w.skyTxt?' · '+esc(w.skyTxt):''}</div>${w.tags.length?`<div class="tags">${w.tags.map(t=>`<i>${t}</i>`).join('')}</div>`:''}<div class="stars" aria-label="${w.stars} of 5">${'★'.repeat(w.stars)}<s>${'★'.repeat(5-w.stars)}</s></div></button>`}
 function week(W){const free=S.pro?W:W.filter(w=>w.i<FREE_DAYS),lockd=S.pro?[]:W.filter(w=>w.i>=FREE_DAYS).slice(0,3);
  $('#weekList').innerHTML=free.map(row).join('')||'<p class="note">No golden-hour windows left in this range.</p>';
  $('#weekLock').innerHTML=lockd.length?`<div class="card glass lock" style="margin-top:10px" aria-hidden="true">${lockd.map(row).join('')}</div><button class="pro-cta" data-pro>See 14 days with Pro</button>`:''}
+
+/* ---------- plan: tide finder ---------- */
+const FSTEP=()=>imperial()?.5:.1/.3048;
+let FT=LS.get('ft',1);
+function finder(){if(!DATA)return;const n=S.pro?PRO_DAYS:FREE_DAYS,end=Math.min(dayStart(n),DATA.tide.curve[DATA.tide.curve.length-1].t),now=Date.now(),dl=LS.get('fday',true),st=DATA.st,step=5*6e4;
+ $('#fOut').textContent=ht(FT);$('#fDay').setAttribute('aria-checked',dl);
+ const spans=[];let cur=null;
+ for(let t=Math.ceil(now/step)*step;t<=end;t+=step){const v=tideAt(DATA.tide.curve,t);const alt=v!=null&&v<=FT?A.sun(t,st.lat,st.lon).alt:null;
+  const ok=alt!=null&&(!dl||alt>-6);
+  if(ok){if(!cur)cur={t0:t,t1:t,lo:v,loT:t,gold:false};cur.t1=t;if(v<cur.lo){cur.lo=v;cur.loT=t}if(alt>=-4&&alt<6)cur.gold=true}
+  else if(cur){spans.push(cur);cur=null}}
+ if(cur)spans.push(cur);
+ for(const sp of spans){const L=DATA.tide.hilo.find(h=>h.type==='L'&&h.t>=sp.t0&&h.t<=sp.t1);if(L){sp.lo=L.v;sp.loT=L.t}}
+ const rows=spans.filter(s=>s.t1-s.t0>=15*6e4).slice(0,40).map(s=>{const i=dayIndex(s.t0);return `<button class="trow" data-goto="${i}" data-t="${s.loT}" style="width:100%;text-align:left"><b>${dayName(i)} · ${fmt(s.t0)} – ${fmt(s.t1)}</b><span>${dur(s.t1-s.t0)} · lowest ${ht(s.lo)} at ${fmt(s.loT)}</span>${s.gold?'<em>✦ Golden hour</em>':''}</button>`});
+ $('#finderList').innerHTML=rows.join('')||`<p class="note" style="margin:12px 4px">The tide doesn't drop to ${ht(FT)}${dl?' in daylight':''} in the next ${n} days. Try a higher level.</p>`;
+ $('#finderLock').innerHTML=S.pro?'':'<button class="pro-cta" data-pro>Search 14 days with Pro</button>'}
+$('#fMinus').onclick=()=>{tap();FT=Math.round((FT-FSTEP())*100)/100;LS.set('ft',FT);finder()};
+$('#fPlus').onclick=()=>{tap();FT=Math.round((FT+FSTEP())*100)/100;LS.set('ft',FT);finder()};
+$('#fDay').onclick=()=>{tap();LS.set('fday',!LS.get('fday',true));finder()};
+
+/* ---------- plan: moon and king-tide events ---------- */
+const ECACHE=new Map();
+function firstTrue(f,a,b){for(let k=0;k<24;k++){const m=(a+b)/2;if(f(m))b=m;else a=m}return Math.round(b)}
+function events(N){const st=DATA.st,key=st.id+':'+N+':'+dayStart(0);if(ECACHE.has(key))return ECACHE.get(key);
+ const out=[],sunA=t=>A.sun(t,st.lat,st.lon).alt,moonA=t=>A.moon(t,st.lat,st.lon).alt;
+ for(let i=0;i<N;i++){const d0=dayStart(i),d1=dayStart(i+1),a=A.moonPhase(d0).phase,b=A.moonPhase(d1).phase;
+  const kind=a<.5&&b>=.5?'full':b<a-.5?'new':null;
+  if(kind){const t=kind==='full'?firstTrue(x=>A.moonPhase(x).phase>=.5,d0,d1):firstTrue(x=>A.moonPhase(x).phase<.5,d0,d1),m=A.moonPhase(t),peri=m.dist<362500;
+   out.push({t,i,title:kind==='full'?(m.dist<361900?'Supermoon':'Full moon'):'New moon',
+    detail:peri?'<i>King tide likely:</i> extra-low lows for a day or two after':'Spring tides: lower lows than usual for a few days',star:peri})}
+  const ph=A.moonPhase(d0+12*36e5);if(ph.frac<.88)continue;
+  const ss=A.crossings(sunA,d0+10*36e5,d1,-.833,10*6e4).filter(c=>!c.up).map(c=>c.t)[0],sr=A.crossings(sunA,d0,d0+14*36e5,-.833,10*6e4).filter(c=>c.up).map(c=>c.t)[0];
+  if(ss){const mr=A.crossings(moonA,ss-2*36e5,ss+2*36e5,-.833,10*6e4).filter(c=>c.up).map(c=>c.t)[0];
+   if(mr&&Math.abs(mr-ss)<=45*6e4){const az=A.moon(mr,st.lat,st.lon).az,df=Math.round((mr-ss)/6e4);
+    out.push({t:mr,i,df,title:'Full moon rises at sunset',detail:`Moonrise ${fmt(mr)} at ${Math.round(az)}° ${A.compass(az)}, ${df===0?'right at sunset':Math.abs(df)+' min '+(df>0?'after':'before')+' sunset'}`,star:true})}}
+  if(sr){const ms=A.crossings(moonA,sr-2*36e5,sr+2*36e5,-.833,10*6e4).filter(c=>!c.up).map(c=>c.t)[0];
+   if(ms&&Math.abs(ms-sr)<=45*6e4){const az=A.moon(ms,st.lat,st.lon).az,df=Math.round((ms-sr)/6e4);
+    out.push({t:ms,i,df,title:'Full moon sets at sunrise',detail:`Moonset ${fmt(ms)} at ${Math.round(az)}° ${A.compass(az)}, ${df===0?'right at sunrise':Math.abs(df)+' min '+(df>0?'after':'before')+' sunrise'}`,star:true})}}}
+ /* one moonrise and one moonset per full moon: keep the closest to the sun */
+ for(const ti of ['Full moon rises at sunset','Full moon sets at sunrise']){const g=out.filter(e=>e.title===ti);
+  for(const e of g)if(g.some(o=>o!==e&&Math.abs(o.t-e.t)<4*864e5&&(Math.abs(o.df)<Math.abs(e.df)||(Math.abs(o.df)===Math.abs(e.df)&&o.t<e.t))))e.drop=1}
+ for(let k=out.length-1;k>=0;k--)if(out[k].drop)out.splice(k,1);
+ const lows=DATA.tide.hilo.filter(h=>h.type==='L'&&h.t>Date.now()&&h.t<dayStart(PRO_DAYS)&&sunA(h.t)>-6);
+ if(lows.length){const lo=lows.reduce((a,b)=>b.v<a.v?b:a),sa=sunA(lo.t);out.push({t:lo.t,i:dayIndex(lo.t),title:'Lowest daylight tide in two weeks',detail:`${ht(lo.v).replace('-','−')} at ${fmt(lo.t)}${sa>=-4&&sa<6?', in golden hour':sa<-4?', in blue hour':''}`,star:true})}
+ out.sort((x,y)=>x.t-y.t);ECACHE.set(key,out);return out}
+function evRow(e){const mo=new Intl.DateTimeFormat('en-US',{timeZone:TZ,month:'short'}).format(e.t),dd=new Intl.DateTimeFormat('en-US',{timeZone:TZ,day:'numeric'}).format(e.t),wd=new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long'}).format(e.t);
+ const inner=`<div class="dt"><small>${mo}</small><b>${dd}</b></div><div class="tx"><b>${e.star?'✦ ':''}${e.title}</b><span>${e.i<=1?dayName(e.i):wd} · ${e.detail}</span></div>`;
+ return e.i<=PRO_DAYS?`<button class="ev" data-goto="${e.i}" data-t="${e.t}" style="width:100%;text-align:left">${inner}</button>`:`<div class="ev">${inner}</div>`}
+function eventsView(){if(!DATA)return;const all=events(S.pro?120:45),free=S.pro?all:all.filter(e=>e.i<30),more=S.pro?[]:all.filter(e=>e.i>=30).slice(0,2);
+ $('#evList').innerHTML=free.map(evRow).join('')||'<p class="note" style="margin:12px 4px">Nothing notable in this range.</p>';
+ $('#evLock').innerHTML=more.length?`<div class="card glass lock" style="margin-top:10px" aria-hidden="true">${more.map(evRow).join('')}</div><button class="pro-cta" data-pro>See four months with Pro</button>`:S.pro?'':'<button class="pro-cta" data-pro>See four months with Pro</button>'}
+
+/* ---------- live sky backdrop ---------- */
+function skyTick(){if(!DATA)return;const a=A.sun(Date.now(),DATA.st.lat,DATA.st.lon).alt,k=a>=6?'s-day':a>=-4?'s-gold':a>=-12?'s-blue':'s-night';
+ $$('.skyfx i:not(.grain)').forEach(x=>x.classList.toggle('on',x.classList.contains(k)));
+ const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=document.documentElement.classList.contains('red')?'#000000':k==='s-gold'?'#2a3542':k==='s-blue'?'#1a2850':k==='s-night'?'#0b1626':'#0f2a36'}
+
+/* ---------- red light mode ---------- */
+function setRed(on,quiet){document.documentElement.classList.toggle('red',on);LS.set('red',on);$('#redBtn').setAttribute('aria-checked',on);const b=$('#redNight');if(b)b.lastChild.textContent=on?'Turn off red light':'Red light mode';skyTick();if(!quiet)toast(on?'Red light on. Turn your screen brightness down too.':'Red light off.')}
+$('#redBtn').onclick=()=>{tap();setRed(!LS.get('red',false))};
+document.addEventListener('click',e=>{if(e.target.closest('#redNight')){tap();setRed(!LS.get('red',false))}});
 
 /* ---------- render: night ---------- */
 function nightText(N){if(N.polar)return {h:'No full darkness',s:'The sun never gets 18° below the horizon tonight.'};
@@ -558,7 +801,7 @@ function coreText(N){if(N.core)return `Milky Way core up ${fmt(N.core.t0)} – $
  return DATA.st.lat<-50||DATA.st.lat>62?'Milky Way core stays too low here':'Milky Way core not up in the dark tonight (season runs about Feb–Oct)'}
 function nightView(){const N=nightOf(0),t=nightText(N);
  $('#nightHero').innerHTML=`<div class="hero glass night"><p class="eyebrow">Tonight</p><div class="moonrow">${moonSVG(N.moon,64)}<div><h2>${t.h}</h2><p>${t.s}</p></div></div>
-  <div class="chips"><span class="chip">${N.moon.name}, ${Math.round(N.moon.frac*100)}% lit</span>${N.dark?`<span class="chip">Astro dark ${fmt(N.dark.t0)} – ${fmt(N.dark.t1)}</span>`:''}${N.moonrise?`<span class="chip">Moonrise ${fmt(N.moonrise)}</span>`:''}${N.moonset?`<span class="chip">Moonset ${fmt(N.moonset)}</span>`:''}<span class="chip${N.core?' g':''}">${N.core?'✦ ':''}${coreText(N)}</span></div></div>`;
+  <div class="chips"><span class="chip">${N.moon.name}, ${Math.round(N.moon.frac*100)}% lit</span>${N.dark?`<span class="chip">Astro dark ${fmt(N.dark.t0)} – ${fmt(N.dark.t1)}</span>`:''}${N.moonrise?`<span class="chip">Moonrise ${fmt(N.moonrise)}</span>`:''}${N.moonset?`<span class="chip">Moonset ${fmt(N.moonset)}</span>`:''}<span class="chip${N.core?' g':''}">${N.core?'✦ ':''}${coreText(N)}</span></div><button class="redbtn" id="redNight"><i></i>${LS.get('red',false)?'Turn off red light':'Red light mode'}</button></div>`;
  const n=S.pro?PRO_DAYS:4,rows=[];for(let i=1;i<n;i++){const M=nightOf(i),x=nightText(M);rows.push(`<div class="nrow">${moonSVG(M.moon,36)}<div><b>${dayNameShort(i)}</b><span>${M.longestFree?`Dark ${fmt(M.longestFree.t0)} – ${fmt(M.longestFree.t1)}`:x.h.replace(/<[^>]+>/g,'')}${M.core?` · core ${fmt(M.core.t0)} – ${fmt(M.core.t1)}`:''} · ${Math.round(M.moon.frac*100)}% moon</span></div></div>`)}
  $('#nightList').innerHTML=rows.join('');
  if(S.pro)$('#nightLock').innerHTML='';
@@ -589,16 +832,40 @@ function kit(){$$('#kND button').forEach(b=>b.classList.toggle('on',+b.dataset.v
  $('#npfSub').textContent=`At ${K.f} mm, f/${K.n}${crop>1?` on a ${crop}x crop sensor`:''}. ${npf<r500*.9?`The old 500 rule says ${Math.round(r500)} s, long enough to show trails on today's sensors.`:`The old 500 rule says ${Math.round(r500)} s.`} Stars near the pole move slower, so aiming north buys a little more time.`;
  const H=(K.f*K.f)/(K.n*coc)+K.f,Hm=H/1000;
  $('#hfOut').innerHTML=`${len(Hm)} <small>focus here</small>`;
- $('#hfSub').textContent=`Everything from ${len(Hm/2)} to the horizon will be acceptably sharp at ${K.f} mm, f/${K.n}.`}
+ $('#hfSub').textContent=`Everything from ${len(Hm/2)} to the horizon will be acceptably sharp at ${K.f} mm, f/${K.n}.`;looks();timelapse()}
 $('#ndTimer').onclick=()=>{tap();if(TIMER){clearInterval(TIMER.id);TIMER=null;$('#ndTimer').textContent='Start exposure timer';kit();return}
  const total=K.s*2**K.nd*1e3,end=Date.now()+total;let wl=null;try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{})}catch(_){}
  TIMER={id:setInterval(()=>{const left=end-Date.now();if(left<=0){clearInterval(TIMER.id);TIMER=null;$('#ndOut').textContent='Close the shutter';$('#ndTimer').textContent='Start exposure timer';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}try{wl&&wl.release()}catch(_){}return}
   const s=Math.ceil(left/1e3),h=Math.floor(s/3600);$('#ndOut').textContent=(h?h+':'+String(Math.floor(s/60)%60).padStart(2,'0'):Math.floor(s/60))+':'+String(s%60).padStart(2,'0')},200)};
  $('#ndTimer').textContent='Stop timer'};
 
+/* ---------- kit: water look → which filter ---------- */
+const LOOKS=[['Frozen spray',1/1000],['Wave texture',1/8],['Streaks',1],['Silky water',4],['Mist',20],['Glass',90]];
+const COMBOS=[[0,'no filter'],[3,'ND8'],[6,'ND64'],[9,'ND8 + ND64'],[10,'ND1000'],[13,'ND1000 + ND8'],[15,'ND32K'],[16,'ND1000 + ND64'],[18,'ND32K + ND8'],[21,'ND32K + ND64'],[25,'ND32K + ND1000']];
+let LOOK=LS.get('k.look',3);
+function looks(){$('#looks').innerHTML=LOOKS.map((l,i)=>`<button data-i="${i}" class="${i===LOOK?'on':''}" aria-pressed="${i===LOOK}">${l[0]}</button>`).join('');
+ const [name,target]=LOOKS[LOOK],need=Math.log2(target/K.s);
+ if(need<-.5){$('#lookOut').innerHTML=`${shTxt(target)} <small>needs ${Math.round(-need)} more stops of light</small>`;$('#lookSub').textContent=`Your meter says ${shTxt(K.s)}. Open the aperture, raise the ISO, or wait for brighter light to freeze the water.`;return}
+ const c=COMBOS.reduce((a,b)=>Math.abs(b[0]-need)<Math.abs(a[0]-need)?b:a),got=K.s*2**c[0];
+ $('#lookOut').innerHTML=c[0]?`${c[1]} <small>${c[0]} stops</small>`:`No filter <small>${shTxt(K.s)} works</small>`;
+ $('#lookSub').textContent=c[0]?`Gives ${shTxt(got)} from your ${shTxt(K.s)} reading, close to the ${shTxt(target)} that ${name.toLowerCase()} wants.${got>30?' Past 30 s, use Bulb and the timer above.':''}`:`Your ${shTxt(K.s)} reading already gives ${name.toLowerCase()}.`}
+$('#looks').onclick=e=>{const b=e.target.closest('button');if(!b)return;tap();LOOK=+b.dataset.i;LS.set('k.look',LOOK);looks()};
+
+/* ---------- kit: time-lapse ---------- */
+const TLL=[5,10,15,20,30,45,60,90,120,180,240],TLI=[1,2,3,4,5,8,10,15,20,30,60];
+const TL={len:LS.get('tl.len',45),int:LS.get('tl.int',5),fps:LS.get('tl.fps','24')};
+function tlInit(){$('#tlLen').innerHTML=TLL.map(m=>`<option value="${m}">${m<60?m+' min':m/60+(m===60?' hour':' hours')}</option>`).join('');$('#tlLen').value=TL.len;
+ $('#tlInt').innerHTML=TLI.map(s=>`<option value="${s}">${s} s</option>`).join('');$('#tlInt').value=TL.int;
+ const ch=()=>{TL.len=+$('#tlLen').value;TL.int=+$('#tlInt').value;LS.set('tl.len',TL.len);LS.set('tl.int',TL.int);timelapse()};$('#tlLen').onchange=ch;$('#tlInt').onchange=ch;
+ $('#tlFps').onclick=e=>{const b=e.target.closest('button');if(!b)return;tap();TL.fps=b.dataset.v;LS.set('tl.fps',TL.fps);timelapse()};timelapse()}
+function timelapse(){$$('#tlFps button').forEach(b=>{b.classList.toggle('on',b.dataset.v===TL.fps);b.setAttribute('aria-pressed',b.dataset.v===TL.fps)});
+ const frames=Math.floor(TL.len*60/TL.int),clip=frames/+TL.fps,gb=frames*30/1024;
+ $('#tlOut').innerHTML=`<div><b>${frames.toLocaleString('en-US')}</b><span>Frames</span></div><div><b>${clip<60?clip.toFixed(clip<10?1:0)+' s':Math.floor(clip/60)+':'+String(Math.round(clip%60)).padStart(2,'0')}</b><span>Clip length</span></div><div><b>${TL.int*+TL.fps}×</b><span>Speed-up</span></div>`;
+ $('#tlSub').textContent=`About ${gb<10?gb.toFixed(1):Math.round(gb)} GB of card space at 30 MB a RAW frame. ${K.s>=TL.int?`Your ${shTxt(K.s)} shutter from above is as long as the interval, so pick a longer interval.`:TL.int<=3?'Short intervals keep fast clouds and waves smooth.':'Good for slow clouds and the light changing through golden hour.'}`}
+
 /* ---------- share card & calendar ---------- */
 async function shareBest(){tap();const b=BEST;if(!b)return;
- const title=`${b.kind==='pm'?'Sunset':'Sunrise'} golden hour, ${new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long',month:'short',day:'numeric'}).format(b.t0)} at ${fmt(b.t0)}`,url='https://thejacksonedit.co/golden-tide/';
+ const title=`${b.kind==='pm'?'Sunset':'Sunrise'} golden hour, ${new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long',month:'short',day:'numeric'}).format(b.t0)} at ${fmt(b.t0)}`,url='https://golden-tide.pages.dev/';
  const text=`${title} at ${DATA.st.name}. ${tideLine(b)}${b.skyTxt?', '+b.skyTxt.toLowerCase():''}. Score ${Math.round(b.score*100)}.`;
  try{await document.fonts.ready;const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
   let g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#1b4a5d');g.addColorStop(.55,'#0f2a36');g.addColorStop(1,'#0a1d26');x.fillStyle=g;x.fillRect(0,0,1080,1350);
@@ -611,7 +878,7 @@ async function shareBest(){tap();const b=BEST;if(!b)return;
   x.fillStyle='rgba(244,239,230,.82)';x.font='400 40px "Inter Tight"';x.fillText(`${b.kind==='pm'?'Sunset':'Sunrise'} golden hour until ${fmt(b.t1)}`,90,790);x.fillText(tideLine(b),90,850);if(b.skyTxt)x.fillText(b.skyTxt,90,910);
   x.strokeStyle='rgba(255,255,255,.15)';x.lineWidth=14;x.beginPath();x.arc(900,560,90,0,Math.PI*2);x.stroke();x.strokeStyle='#f2c36b';x.lineCap='round';x.beginPath();x.arc(900,560,90,-Math.PI/2,-Math.PI/2+Math.PI*2*b.score);x.stroke();
   x.fillStyle='#f4efe6';x.font='400 76px "Instrument Serif"';x.textAlign='center';x.fillText(String(Math.round(b.score*100)),900,585);x.textAlign='left';
-  x.fillStyle='rgba(244,239,230,.85)';x.font='500 30px "Inter Tight"';x.fillText('thejacksonedit.co/golden-tide',90,1270);
+  x.fillStyle='rgba(244,239,230,.85)';x.font='500 30px "Inter Tight"';x.fillText('golden-tide.pages.dev',90,1270);
   const blob=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([blob],'golden-tide.png',{type:'image/png'});
   if(CAP&&NP.Filesystem&&NP.Share){const data=c.toDataURL('image/png').split(',')[1],w=await NP.Filesystem.writeFile({path:'golden-tide.png',data,directory:'CACHE'});await NP.Share.share({title:'Golden Tide',text,files:[w.uri],dialogTitle:'Share golden hour'});return}
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Golden Tide',text});return}
@@ -620,7 +887,7 @@ async function shareBest(){tap();const b=BEST;if(!b)return;
  catch(e){if(e&&(e.name==='AbortError'||/cancel/i.test(e.message||'')))return;try{await navigator.clipboard.writeText(text+' '+url);toast('Copied to clipboard.')}catch(_){toast('Sharing is not available here.')}}}
 function calBest(){tap();const b=BEST;if(!b)return;if(CAP){remindMe(b);return}const z=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
  const lead=(S.travel||0)+15,txt=s=>s.replace(/[\\,;]/g,m=>'\\'+m);
- const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Golden Tide//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:gt-${b.t0}-${DATA.st.id}@thejacksonedit.co`,`DTSTAMP:${z(Date.now())}`,`DTSTART:${z(b.t0)}`,`DTEND:${z(b.t1)}`,
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Golden Tide//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:gt-${b.t0}-${DATA.st.id}@golden-tide.pages.dev`,`DTSTAMP:${z(Date.now())}`,`DTSTART:${z(b.t0)}`,`DTEND:${z(b.t1)}`,
   `SUMMARY:${txt(`Golden hour at ${DATA.st.name}`)}`,`DESCRIPTION:${txt(`${tideLine(b)}. ${b.skyTxt||''} Score ${Math.round(b.score*100)}. Planned with Golden Tide.`)}`,`LOCATION:${txt(DATA.st.name)}`,`GEO:${DATA.st.lat};${DATA.st.lon}`,
   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Golden hour soon',`TRIGGER:-PT${lead}M`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  const blob=new Blob([ics],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='golden-hour.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Opening your calendar…')}
@@ -629,7 +896,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#shareBtn'))shareBest
 /* ---------- render all ---------- */
 let splashDone=false;
 function render(){if(!DATA)return;const W=windows(S.pro?PRO_DAYS:FREE_DAYS+3);if(CAP&&!splashDone){splashDone=true;try{NP.SplashScreen&&NP.SplashScreen.hide()}catch(_){}}clearTimeout(render.al);render.al=setTimeout(scheduleAlerts,1500);
- $('#heroWrap').innerHTML=hero(W);nowStrip();conditions();days();chart(S.day);week(W);nightView();stale();
+ $('#heroWrap').innerHTML=hero(W);nowStrip();conditions();if(!S.pro&&S.day>=FREE_DAYS)S.day=0;days();chart(S.day);week(W);finder();eventsView();nightView();stale();skyTick();if(!render.once){render.once=1;$('#vToday').classList.add('rise')}
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const fg=document.querySelector('.score .fg');if(fg)fg.style.strokeDashoffset=fg.dataset.off}))}
 function stale(){const a=DATA&&DATA.at;if(!a){$('#stale').textContent='';return}const m=(Date.now()-a)/6e4;
  const ago=m<1?'just now':dur(Date.now()-a)+' ago';$('#stale').textContent=navigator.onLine===false?`Offline · showing the forecast saved ${ago}`:m>90?`Tides updated ${ago}`:''}
@@ -661,7 +928,7 @@ function search(){const q=$('#q').value.trim().toLowerCase();if(q.length<2){$('#
  const words=q.split(/\s+/),hits=STATIONS.filter(s=>{const h=(s.name+' '+(s.state||'')+' '+s.id).toLowerCase();return words.every(w=>h.includes(w))});
  hits.sort((a,b)=>(a.name.toLowerCase().startsWith(q)?0:1)-(b.name.toLowerCase().startsWith(q)?0:1));
  $('#results').innerHTML=hits.slice(0,40).map(beachRow).join('')||'<p class="note">No stations match. Try a nearby town or bay.</p>'}
-function pick(s){if(!s)return;tap();S.station={id:s.id,name:s.name,state:s.state,lat:s.lat,lon:s.lon};LS.set('station',S.station);closeSheet('#locSheet');S.day=0;DATA=null;TZ=guessTZ(S.station);load(true)}
+function pick(s){if(!s)return;tap();S.station={id:s.id,name:s.name,state:s.state,lat:s.lat,lon:s.lon};LS.set('station',S.station);closeSheet('#locSheet');S.day=0;SCRUB=null;DATA=null;TZ=guessTZ(S.station);load(true)}
 
 /* ---------- sheets ---------- */
 let lastFocus=null;
@@ -690,7 +957,7 @@ $('#useGps').onclick=()=>{tap();gps($('#useGps'))};
 
 /* tabs */
 $$('.tabbar button').forEach(b=>b.onclick=()=>{tap();S.view=b.dataset.v;$$('.tabbar button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-current',x===b?'page':'false')});$$('.view').forEach(v=>v.hidden=v.id!==b.dataset.v);scrollTo(0,0)});
-$('#days').onclick=e=>{const b=e.target.closest('.day');if(!b||!DATA)return;tap();S.day=+b.dataset.i;days();chart(S.day)};
+$('#days').onclick=e=>{const b=e.target.closest('.day[data-i]');if(!b||!DATA)return;tap();setDay(+b.dataset.i)};
 
 /* pro */
 document.addEventListener('click',e=>{if(e.target.closest('[data-pro]')){tap();openSheet('#proSheet')}});
@@ -773,12 +1040,12 @@ $('#obSkip').onclick=async()=>{tap();if(obI<2){obI=2;obShow();return}obDone();sa
 
 /* ---------- live updates ---------- */
 let RZ=0,LW=innerWidth;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>{if(DATA&&Math.abs(innerWidth-LW)>40){LW=innerWidth;chart(S.day)}},250)});
-setInterval(()=>{if(!DATA||document.hidden)return;nowStrip();if(S.day===0&&S.view==='vToday'){const sec=$('#chart');if(sec)chart(0)}},60e3);
+setInterval(()=>{if(!DATA||document.hidden)return;nowStrip();skyTick();if(S.day===0&&S.view==='vToday'&&SCRUB==null)chart(0)},60e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DATA){if(Date.now()-DATA.at>30*6e4)load(true);else render()}});
 addEventListener('online',()=>{stale();if(DATA&&Date.now()-DATA.at>10*6e4)load(true)});addEventListener('offline',stale);
 
 /* ---------- start ---------- */
-kitInit();
+setRed(LS.get('red',false),true);kitInit();tlInit();
 if(S.station)TZ=guessTZ(S.station);
 (async()=>{if(!S.station){if(!LS.get('ob',0))onboarding();await loadStations();S.station=STATIONS.find(s=>s.id==='8720218')||STATIONS[0];LS.set('station',S.station);TZ=guessTZ(S.station)}
  load();if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
