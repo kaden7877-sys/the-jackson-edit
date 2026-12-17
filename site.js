@@ -7,6 +7,16 @@
  if(menu){
   menu.addEventListener('click',function(){var o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu')});
   links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+  /* r41 disposable camera look: a switch that only lives inside the three-line menu */
+  (function(){var K='je-dispo',on=false;try{on=localStorage.getItem(K)==='1'}catch(_){}
+   var dt=new Date(),ds=(dt.getMonth()+1)+' '+dt.getDate()+" '"+String(dt.getFullYear()).slice(2);
+   d.documentElement.style.setProperty('--ds','"'+ds+'"');
+   var b=d.createElement('button');b.type='button';b.className='dispo';b.setAttribute('aria-pressed',on);
+   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="12" rx="2"/><circle cx="14" cy="12.5" r="3.3"/><rect x="4.8" y="8.6" width="4" height="2.4" rx=".6"/><path d="M17.5 6.5V5h2.4v1.5"/></svg><span>Disposable camera</span><i class="sw" aria-hidden="true"></i>';
+   links.appendChild(b);
+   function set(v,say){on=v;d.documentElement.classList.toggle('dispo-on',v);b.setAttribute('aria-pressed',v);try{v?localStorage.setItem(K,'1'):localStorage.removeItem(K)}catch(_){}
+    if(say){var t=d.createElement('div');t.className='shk glass';t.setAttribute('role','status');t.textContent=v?'Disposable camera on. 27 exposures left.':'Back to the real camera.';d.body.appendChild(t);setTimeout(function(){t.remove()},1900)}}
+   if(on)set(true);b.addEventListener('click',function(){set(!on,true)})})();
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus()}});
  }
 
@@ -106,6 +116,7 @@
  var sx=0,sy=0;
  st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  st.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(dx<0?i+1:i-1)},{passive:true});
+ window.__jeReel={go:function(k){show(k)},n:n,at:function(){return i}};
  /* tap a slide to open its story */
  st.style.cursor='pointer';st.addEventListener('click',function(e){if(e.target.tagName!=='IMG')return;var p=sl[i].dataset.p;if(p)location.href=p});
  function setVis(v){if(v===vis)return;if(!v)left=left-(performance.now()-t0);else t0=performance.now();vis=v}
@@ -429,9 +440,74 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   b.innerHTML='<div class="y90-run" aria-hidden="true"><span>'+m+'</span><span>'+m+'</span></div><button type="button" class="y90-x">Back to 2026</button>';
   d.body.appendChild(b);b.querySelector('.y90-x').addEventListener('click',function(){set(false,true)});
 }
+
+ /* r40 polaroid pile: loose prints you can push around, by mouse or finger */
+ function pile(ab){
+  var P=[['two-pelicans-soaring','Pelicans',8,10,-7],['tabby-cat-in-sunlight','Equis',30,30,5],['iguana-by-the-rocky-shoreline','Iguana',55,6,-4],['duck-standing-in-clear-water','Duck',74,34,8],
+   ['vibrant-rooster-in-natural-setting','Rooster',16,52,6],['egret-with-catch-in-black-and-white','Egret',44,56,-9],['sunset-over-tranquil-ocean','Mirror sand',66,60,3]];
+  var U={'two-pelicans-soaring':'two-pelicans-soaring','tabby-cat-in-sunlight':'tabby-cat-in-sunlight','iguana-by-the-rocky-shoreline':'iguana-by-the-rocky-shoreline','duck-standing-in-clear-water':'duck-standing-in-clear-water','vibrant-rooster-in-natural-setting':'vibrant-rooster','egret-with-catch-in-black-and-white':'egret-with-catch','sunset-over-tranquil-ocean':'sunset-over-tranquil-ocean'};
+  var sec=d.createElement('section');sec.className='pile wrap';sec.id='pile';sec.setAttribute('aria-labelledby','pileh');
+  sec.innerHTML='<p class="fi-k">Loose prints</p><h2 id="pileh">Somebody left these on the coffee table.</h2><p class="fi-sub">Push them around. Tap one to see it.</p><div class="pile-t"></div>';
+  var t=sec.querySelector('.pile-t'),z=10;
+  P.forEach(function(p,k){var a=d.createElement('a');a.className='pol';a.href='/photo/'+U[p[0]];a.style.left=p[2]+'%';a.style.top=p[3]+'%';a.style.setProperty('--r',p[4]+'deg');a.style.zIndex=k+1;a.draggable=false;
+   a.innerHTML='<img src="/img/'+p[0]+'.jpg" alt="" loading="lazy" decoding="async" draggable="false"><b>'+p[1]+'</b>';a.setAttribute('aria-label',p[1]);t.appendChild(a);
+   var sx,sy,ox,oy,moved=false,id=null;
+   a.addEventListener('pointerdown',function(e){if(e.button>0)return;id=e.pointerId;moved=false;sx=e.clientX;sy=e.clientY;ox=a.offsetLeft;oy=a.offsetTop;a.style.zIndex=++z;try{a.setPointerCapture(id)}catch(_){}a.classList.add('up')});
+   a.addEventListener('pointermove',function(e){if(e.pointerId!==id)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.abs(dx)+Math.abs(dy)<6)return;moved=true;
+    var W=t.clientWidth-a.offsetWidth,H=t.clientHeight-a.offsetHeight,x=Math.max(-8,Math.min(W+8,ox+dx)),y=Math.max(-8,Math.min(H+8,oy+dy));
+    a.style.left=(x/t.clientWidth*100)+'%';a.style.top=(y/t.clientHeight*100)+'%'});
+   function up(e){if(e.pointerId!==id)return;id=null;a.classList.remove('up')}
+   a.addEventListener('pointerup',up);a.addEventListener('pointercancel',up);
+   a.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}});
+  });
+  ab.parentNode.insertBefore(sec,ab);
+  [].forEach.call(t.querySelectorAll('.pol'),function(a,k){var W=t.clientWidth,H=t.clientHeight,fw=Math.max(0,W-a.offsetWidth),fh=Math.max(0,H-a.offsetHeight);a.style.left=(Math.min(1,P[k][2]/74)*fw/W*100)+'%';a.style.top=(Math.min(1,P[k][3]/60)*fh/H*100)+'%'});
+ }
+ function extras(on){var ab=d.getElementById('about'),f=d.getElementById('fi'),a=d.getElementById('ads');
+  var pl=d.getElementById('pile');
+  if(!on){if(f)f.remove();if(a)a.remove();if(pl)pl.remove();return}
+  if(!home||!ab||f)return;
+  pile(ab);
+  f=d.createElement('section');f.className='fi fold-wrap wrap';f.id='fi';f.setAttribute('aria-labelledby','fih');
+  f.innerHTML='<p class="fi-k">Fold-in · Issue No. 96</p><h2 id="fih">What is every gull on this beach afraid of?</h2><p class="fi-sub">Fold the page so A meets B.</p>'+
+   '<p class="fold-ab" aria-hidden="true"><span>A ▸</span><span>◂ B</span></p>'+
+   '<div class="fold" role="img" aria-label="A gull walking on the beach, framed by two strips of another photo. The caption reads: Gulls fear nothing on this beach except one cat. Folded, the two strips make a photo of Equis the tabby cat, and it reads: Gulls fear one cat.">'+
+   ['Gulls fear','nothing on this','beach except','one cat.'].map(function(t){return '<div class="fq"><span class="fimg"></span><p>'+t+'</p></div>'}).join('')+'</div>'+
+   '<p class="fold-say" aria-live="polite"></p><button class="btn fold-btn" type="button" aria-pressed="false">Fold it in</button>';
+  a=d.createElement('section');a.className='ads wrap';a.id='ads';a.setAttribute('aria-label','Classifieds');
+  a.innerHTML='<p class="ads-k">Classifieds</p><div class="ads-g">'+
+   '<div class="ad"><b>Sunscreen for your lens</b><span>SPF 1/250. Now in coconut.</span><i>At no store near you</i></div>'+
+   '<div class="ad"><b>Extra golden hour</b><span>Bottled fresh on Atlantic Beach every evening.</span><i>Limit one a day</i></div>'+
+   '<div class="ad"><b>Pelican repellent</b><span>Does not work. Never has. Still sells out.</span><i>Act now. Or don\'t.</i></div>'+
+   '</div><p class="ads-fine">Not real products. Please don\'t try to order the golden hour.</p>';
+  ab.parentNode.insertBefore(f,ab);ab.parentNode.insertBefore(a,ab);
+  var bt=f.querySelector('.fold-btn'),sy=f.querySelector('.fold-say');
+  bt.addEventListener('click',function(){var o=f.classList.toggle('folded');bt.setAttribute('aria-pressed',o);bt.textContent=o?'Unfold':'Fold it in';sy.textContent=o?'Told you.':''})}
  function set(on,say){root.classList.toggle('y90',on);try{on?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY)}catch(_){}
-  if(on)bar();else{var b=d.getElementById('y90');if(b)b.remove()}
-  if(say){var t=d.createElement('div');t.className='y90-toast';t.setAttribute('role','status');t.textContent=on?'Welcome to 1996.':'Back to 2026.';d.body.appendChild(t);setTimeout(function(){t.remove()},2200)}}
+  if(on)bar();else{var b=d.getElementById('y90');if(b)b.remove()}extras(on);
+  if(on&&(say||/[?&]1996\b/.test(location.search))&&dial(say,function(){toast(on)}))return;
+  if(say)toast(on)}
+ function toast(on){{var t=d.createElement('div');t.className='y90-toast';t.setAttribute('role','status');t.textContent=on?'Welcome to 1996.':'Back to 2026.';d.body.appendChild(t);setTimeout(function(){t.remove()},2200)}}
+ /* r41 dial-up entrance: about two seconds of "connecting", skippable; the modem noise only plays after a tap */
+ var dialing=null;
+ function dial(sound,done){if(dialing||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!d.body)return false;
+  var o=d.createElement('div');o.className='dial';o.innerHTML='<div class="dial-box" role="status" aria-live="polite"><p class="dial-k">The Jackson Edit <i>Online</i></p><p class="dial-s">Dialing Atlantic Beach&hellip;</p><div class="dial-bar" aria-hidden="true"><i></i></div><p class="dial-f"><span>14.4K &middot; 28.8K &middot; <b>33.6K</b></span><button type="button" class="dial-x">Skip</button></p></div>';
+  d.body.appendChild(o);var st=o.querySelector('.dial-s'),tm=[],ac=null,over=false;
+  function fin(){if(over)return;over=true;tm.forEach(clearTimeout);d.removeEventListener('keydown',key);if(ac){try{ac.close()}catch(_){}}o.classList.add('out');setTimeout(function(){o.remove();dialing=null;done()},260)}
+  function key(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();fin()}}
+  o.addEventListener('click',fin);d.addEventListener('keydown',key);
+  [[620,'Shaking hands with the modem&hellip;'],[1250,'Checking the tide charts&hellip;'],[1720,'Connected at 33.6K.']].forEach(function(x){tm.push(setTimeout(function(){st.innerHTML=x[1]},x[0]))});
+  tm.push(setTimeout(fin,2150));requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('go')})});
+  if(sound)try{ac=new(window.AudioContext||window.webkitAudioContext)();modem(ac)}catch(_){ac=null}
+  dialing=o;o.querySelector('.dial-x').focus({preventScroll:true});return true}
+ /* an original, quiet modem-ish sketch made from plain tones; no recording */
+ function modem(ac){var t=ac.currentTime+.03,g=ac.createGain();g.gain.value=.045;g.connect(ac.destination);
+  function tone(f,a,b,v){var os=ac.createOscillator(),k=ac.createGain();os.type='sine';os.frequency.value=f;k.gain.setValueAtTime(0,t+a);k.gain.linearRampToValueAtTime(v||1,t+a+.01);k.gain.setValueAtTime(v||1,t+b-.01);k.gain.linearRampToValueAtTime(0,t+b);os.connect(k);k.connect(g);os.start(t+a);os.stop(t+b+.02)}
+  [[697,1336],[770,1209],[852,1477],[697,1209],[941,1336]].forEach(function(p,k){var a=k*.12;tone(p[0],a,a+.08,.5);tone(p[1],a,a+.08,.5)});
+  tone(2100,.72,1.12,.55);
+  var n=ac.createBufferSource(),len=ac.sampleRate*.8,buf=ac.createBuffer(1,len,ac.sampleRate),c=buf.getChannelData(0);for(var k=0;k<len;k++)c[k]=Math.random()*2-1;
+  n.buffer=buf;var bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=1.2;var nk=ac.createGain();nk.gain.setValueAtTime(0,t+1.18);nk.gain.linearRampToValueAtTime(.55,t+1.24);nk.gain.setValueAtTime(.55,t+1.86);nk.gain.linearRampToValueAtTime(0,t+1.98);n.connect(bp);bp.connect(nk);nk.connect(g);n.start(t+1.18);n.stop(t+2);
+  [1200,2400,1650,980,2250,1400].forEach(function(f,k){var a=1.2+k*.11;tone(f,a,a+.09,.35)})}
  var was='';try{was=localStorage.getItem(KEY)||''}catch(_){}
  if(/[?&]1996\b/.test(location.search))was='1';
  if(was==='1'){if(d.body)set(true);else d.addEventListener('DOMContentLoaded',function(){set(true)})}
@@ -473,4 +549,40 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   var bk=e.target.closest('.bk');if(bk&&bk.closest('.card.flipped')){e.preventDefault();e.stopPropagation();flip(bk.closest('.card'),false)}},true);
  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){[].forEach.call(grid.querySelectorAll('.card.flipped'),function(li){flip(li,false)})},150)});
  grid.addEventListener('mouseenter',function(){get()},{once:true});
+})();
+
+/* r40 aperture: on a first visit to the home page the site opens like a lens, once. The class is set by a tiny script in the page head. */
+(function(){
+ var h=document.documentElement;if(!h.classList.contains('iris'))return;
+ var W=innerWidth,H=innerHeight,cx=W/2,cy=H/2,R=Math.hypot(W,H)/2/Math.cos(Math.PI/6)+6,started=false;
+ function set(t){var r=R*t,a=(-38+38*t)*Math.PI/180,p=[];for(var k=0;k<=6;k++){var q=a+k*Math.PI/3;p.push((cx+r*Math.cos(q)).toFixed(1)+'px '+(cy+r*Math.sin(q)).toFixed(1)+'px')}p.push('0 0');h.style.setProperty('--ir',p.join(','))}
+ function end(){h.classList.remove('iris');h.style.removeProperty('--ir')}
+ function go(){if(started)return;started=true;var t0=performance.now(),D=720;
+  (function f(now){var t=Math.min(1,(now-t0)/D),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;set(e);if(t<1&&h.classList.contains('iris'))requestAnimationFrame(f);else end()})(t0)}
+ set(0);
+ var im=document.querySelector('.stage .slide.on img');
+ if(im&&!(im.complete&&im.naturalWidth)){im.addEventListener('load',function(){setTimeout(go,60)},{once:true});im.addEventListener('error',go,{once:true});setTimeout(go,520)}else setTimeout(go,120);
+})();
+
+/* r40 shake for a surprise photo (phones that allow motion without asking; iPhone asks for permission, so it's left out there) */
+(function(){
+ var w=window,d=document;if(!('DeviceMotionEvent' in w)||!w.matchMedia('(pointer: coarse)').matches)return;
+ if(typeof DeviceMotionEvent.requestPermission==='function')return;
+ var path=location.pathname,home=/^\/(index(\.html)?)?$/.test(path),photo=/^\/photo\//.test(path);if(!home&&!photo)return;
+ var peaks=[],quiet=0,rm=w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function note(t){var o=d.querySelector('.shk');if(o)o.remove();var n=d.createElement('div');n.className='shk glass';n.setAttribute('role','status');n.textContent=t;d.body.appendChild(n);setTimeout(function(){n.remove()},1900)}
+ function surprise(){
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
+  var r=w.__jeReel;
+  if(home&&r){var k=r.at();if(r.n>1)while(k===r.at())k=Math.floor(Math.random()*r.n);r.go(k);if(w.scrollY>120)w.scrollTo({top:0,behavior:rm?'auto':'smooth'});note('Surprise.');return}
+  if(photo)fetch('/backs.json').then(function(x){return x.json()}).then(function(j){var ks=Object.keys(j).filter(function(u){return u!==path.replace(/\.html$/,'')});if(ks.length)location.href=ks[Math.floor(Math.random()*ks.length)]}).catch(function(){})}
+ w.addEventListener('devicemotion',function(e){
+  var a=e.acceleration,m;
+  if(a&&a.x!=null)m=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);
+  else{a=e.accelerationIncludingGravity;if(!a||a.x==null)return;m=Math.abs(Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z)-9.81)}
+  var now=Date.now();if(now<quiet||m<13)return;
+  if(peaks.length&&now-peaks[peaks.length-1]<90)return;
+  peaks.push(now);peaks=peaks.filter(function(t){return now-t<900});
+  if(peaks.length>=3){peaks=[];quiet=now+2500;surprise()}
+ },{passive:true});
 })();

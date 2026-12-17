@@ -1064,3 +1064,104 @@ html.y90 .bk-s{border-color:#d6281f;color:#d6281f}
 html.y90 .mk-hint{font-family:var(--hand);font-style:normal;color:#d6281f;font-size:11px}
 @media (max-width:760px){.mk-hint{font-size:10px}}
 @media (prefers-reduced-motion:reduce){.mk-hint{animation:none}}
+
+/* r40 viewfinder cursor over photos, mouse only */
+@media (hover:hover) and (pointer:fine){.stage .slide img,.card .ph,.pd-hero img,.lost-ph img{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12V6h6M20 6h6v6M26 20v6h-6M12 26H6v-6' stroke='rgba(0,0,0,.42)' stroke-width='3.4'/%3E%3Cpath d='M6 12V6h6M20 6h6v6M26 20v6h-6M12 26H6v-6' stroke='%23fff' stroke-width='1.6'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%23fff' stroke='rgba(0,0,0,.42)' stroke-width='.9'/%3E%3C/svg%3E") 16 16,pointer}
+ html.y90 .stage .slide img,html.y90 .card .ph,html.y90 .pd-hero img,html.y90 .lost-ph img{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12V6h6M20 6h6v6M26 20v6h-6M12 26H6v-6' stroke='%23fffdf6' stroke-width='3.4'/%3E%3Cpath d='M6 12V6h6M20 6h6v6M26 20v6h-6M12 26H6v-6' stroke='%23d6281f' stroke-width='1.6'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%23d6281f' stroke='%23fffdf6' stroke-width='.9'/%3E%3C/svg%3E") 16 16,pointer}}
+
+/* r40 aperture: opens once, on a first visit to the home page */
+html.iris::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#0d0d0e;pointer-events:none;
+ -webkit-clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--ir,50% 50%));clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--ir,50% 50%))}
+@media (prefers-reduced-motion:reduce){html.iris::after{display:none}}
+
+/* r40 404: lost at sea */
+.lost{max-width:1120px;margin:0 auto;padding:clamp(112px,13vw,150px) clamp(16px,4vw,40px) 90px}
+.lost-ph{position:relative;margin:0;border-radius:26px;overflow:hidden;aspect-ratio:1331/882;background:#cfcfcf;box-shadow:0 30px 70px rgba(16,42,52,.18),0 0 0 1px rgba(255,255,255,.7)}
+.lost-ph img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.09) translateX(2.6%);animation:lostdrift 28s ease-in-out infinite alternate}
+@keyframes lostdrift{to{transform:scale(1.09) translateX(-2.6%)}}
+.lost-txt{position:relative;z-index:1;margin:-96px 0 0 clamp(16px,4vw,48px);max-width:540px;padding:28px 32px 30px;border-radius:24px}
+.lost-txt h1{font-size:clamp(42px,5.6vw,70px);margin:10px 0 12px}
+.lost-txt p{color:#3b3934;font-size:17px;margin:0}
+.lost-txt .btns{margin-top:22px}
+@media (max-width:760px){.lost{padding-top:104px}.lost-ph{border-radius:20px;aspect-ratio:4/3.4}.lost-txt{margin:-44px 10px 0;padding:22px 22px 24px;border-radius:20px}}
+@media (prefers-reduced-motion:reduce){.lost-ph img{animation:none;transform:scale(1.04)}}
+html.y90 .lost-ph{border-radius:0;border:3px solid #141414;box-shadow:6px 6px 0 #141414}
+
+/* r40 90s mode extras on the home page: a fold-in and the classifieds */
+.fi{padding-top:clamp(56px,8vw,100px);text-align:center}
+.fi-k,.ads-k{display:inline-block;margin:0 0 12px;padding:3px 10px;background:#d6281f;color:#fffdf6;font:400 13px/1.4 "Alfa Slab One",Georgia,serif;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-2deg)}
+.fi h2{font-size:clamp(30px,4.4vw,52px);margin:0 auto 6px;max-width:16ch}
+.fi-sub{margin:0 0 6px;font-family:var(--hand);font-size:19px;color:#d6281f;transform:rotate(-1.5deg)}
+.fi .fold-ab,.fi .fold{max-width:560px}
+.fi .fold{filter:drop-shadow(5px 5px 0 #141414)}
+.fi .fq{background:#fffdf6;border-top:2px solid #141414;border-bottom:2px solid #141414}
+.fi .fq:nth-child(1){border-left:2px solid #141414;border-radius:0}.fi .fq:nth-child(4){border-right:2px solid #141414;border-radius:0}
+.fi .fq .fimg{aspect-ratio:1/3;background-size:200% 100%;background-position-y:50%}
+.fi .fq:nth-child(1) .fimg,.fi .fq:nth-child(4) .fimg{background-image:url(/img/tabby-cat-in-sunlight.jpg)}
+.fi .fq:nth-child(2) .fimg,.fi .fq:nth-child(3) .fimg{background-image:url(/img/seagull-strolling-on-sandy-beach.jpg)}
+.fi .fq:nth-child(1) .fimg,.fi .fq:nth-child(2) .fimg{background-position-x:0}.fi .fq:nth-child(3) .fimg,.fi .fq:nth-child(4) .fimg{background-position-x:100%}
+.fi .fq p{font:400 clamp(11px,2.3vw,16px)/1.2 "Alfa Slab One",Georgia,serif;text-transform:uppercase;letter-spacing:.01em;min-height:5.2em;padding:12px 8px 14px;color:#141414}
+.fi .fold-say{color:#d6281f;font-family:var(--hand);font-style:normal}
+.ads{padding-top:clamp(48px,7vw,84px);text-align:center}
+.ads-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:900px;margin:4px auto 0;text-align:left}
+.ad{position:relative;display:grid;gap:6px;align-content:start;padding:16px 16px 14px;background:#fffdf6;border:2px solid #141414;box-shadow:4px 4px 0 #141414}
+.ad:nth-child(1){transform:rotate(-.8deg)}.ad:nth-child(3){transform:rotate(.7deg)}
+.ad b{font:400 17px/1.15 "Alfa Slab One",Georgia,serif;text-transform:uppercase;letter-spacing:.01em}
+.ad span{font-size:14.5px;line-height:1.4;color:#2a2722}
+.ad i{font-style:normal;justify-self:start;margin-top:4px;padding:2px 8px;border:1.5px dashed #d6281f;color:#d6281f;font:600 12px/1.5 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.ads-fine{margin:16px 0 0;font-size:12px;color:#4a463e}
+@media (max-width:760px){.ads-g{grid-template-columns:minmax(0,1fr);max-width:420px}.ad:nth-child(n){transform:none}}
+html.y90 .hits{font-family:var(--hand);font-size:17px!important;color:#141414}
+html.y90 .odo{background:#141414;box-shadow:3px 3px 0 #d6281f}
+
+/* r40 shake for a surprise: a small note when the reel jumps */
+.shk{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));z-index:130;transform:translateX(-50%);padding:9px 16px;border-radius:99px;font:500 14px/1 var(--sans);color:var(--ink);pointer-events:none;animation:shk 1.8s var(--ease) both}
+@keyframes shk{0%{opacity:0;transform:translate(-50%,-8px)}15%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
+@media (prefers-reduced-motion:reduce){.shk{animation-duration:1.8s;animation-name:shkr}@keyframes shkr{0%,100%{opacity:0}10%,85%{opacity:1}}}
+
+/* r40 polaroid pile (90s mode, home page) */
+.pile{padding-top:clamp(56px,8vw,100px);text-align:center}
+.pile h2{font-size:clamp(30px,4.4vw,52px);margin:0 auto 6px;max-width:18ch}
+.pile-t{position:relative;height:clamp(420px,46vw,560px);max-width:980px;margin:18px auto 0}
+.pol{position:absolute;display:block;width:clamp(124px,19vw,190px);padding:9px 9px 0;background:#fffdf6;border:1.5px solid #141414;box-shadow:3px 3px 0 #141414;transform:rotate(var(--r));
+ touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;text-decoration:none!important;color:#141414!important;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd;pointer-events:none}
+.pol b{display:block;padding:8px 2px 10px;font:400 clamp(14px,1.6vw,18px)/1 var(--hand);text-align:center;color:#141414}
+.pol.up{cursor:grabbing;transform:rotate(calc(var(--r) * .4)) scale(1.04);box-shadow:8px 10px 0 #141414}
+@media (max-width:560px){.pile-t{height:500px;margin-left:12%;margin-right:12%}.pol{width:118px;padding:7px 7px 0}.pol b{font-size:13px;padding:6px 2px 8px}}
+@media (prefers-reduced-motion:reduce){.pol{transition:none}.pol.up{transform:rotate(var(--r))}}
+
+/* r41 dial-up entrance into 90s mode */
+.dial{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;padding:20px;background:rgba(255,253,246,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s;cursor:pointer}
+.dial.go{opacity:1}.dial.out{opacity:0;transition:opacity .24s}
+.dial-box{width:min(380px,100%);background:#fffdf6;border:2px solid #141414;box-shadow:6px 6px 0 #141414;padding:18px 20px 14px;cursor:default;font:500 15px/1.35 var(--sans);color:#141414}
+.dial-k{margin:0 0 10px;font:400 21px/1 "Alfa Slab One",Rockwell,Georgia,serif;text-transform:uppercase;letter-spacing:.02em;color:#d6281f}
+.dial-k i{font:italic 400 22px/1 "Instrument Serif",Georgia,serif;text-transform:none;color:#141414;letter-spacing:0}
+.dial-s{margin:0 0 12px;min-height:1.35em}
+.dial-bar{height:18px;border:2px solid #141414;padding:2px;background:#fff}
+.dial-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#1b3fa6 0 10px,transparent 10px 12px);transition:width 1.85s steps(16,end)}
+.dial.go .dial-bar i{width:100%}
+.dial-f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;font-size:12.5px;color:#5b5750}
+.dial-f b{color:#141414}
+.dial-x{font:600 13px/1 var(--sans);padding:7px 14px;border:1.5px solid #141414;background:#fff;border-radius:3px;box-shadow:2px 2px 0 #141414;color:#141414;cursor:pointer}
+.dial-x:active{transform:translate(2px,2px);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.dial{display:none}}
+
+/* r41 disposable camera look (only reachable from the three-line menu) */
+.dispo{display:none}
+@media (max-width:760px){
+ .dispo{display:flex;align-items:center;gap:12px;width:100%;margin-top:6px;padding:14px 16px;border-top:1px solid rgba(0,0,0,.07);border-radius:0 0 14px 14px;font:500 17px/1.2 var(--sans);color:#2c2a27;text-align:left;background:none}
+ .dispo svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+ .dispo span{flex:1}
+ .dispo .sw{flex:none;width:44px;height:26px;border-radius:99px;background:rgba(0,0,0,.14);position:relative;transition:background .25s}
+ .dispo .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
+ .dispo[aria-pressed=true] .sw{background:#e0782a}
+ .dispo[aria-pressed=true] .sw::after{transform:translateX(18px)}
+ html.y90 .dispo{border-top:2px solid #141414;border-radius:0}
+ html.y90 .dispo[aria-pressed=true] .sw{background:#d6281f}
+}
+html.dispo-on .stage .slide img,html.dispo-on .card .ph img,html.dispo-on .pd-hero img,html.dispo-on .lost-ph img,html.dispo-on .pol img,html.dispo-on .press-g .ph img{filter:sepia(.2) saturate(1.38) contrast(1.1) brightness(1.04) hue-rotate(-5deg);transition:filter .5s}
+html.dispo-on .card .ph,html.dispo-on .lost-ph{position:relative}
+html.dispo-on .card .ph::after,html.dispo-on .lost-ph::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse 70% 62% at 50% 44%,rgba(255,248,228,.2),rgba(255,248,228,0) 55%,rgba(40,18,0,.32) 100%),linear-gradient(118deg,rgba(255,128,40,.2),rgba(255,128,40,0) 28%);mix-blend-mode:soft-light}
+html.dispo-on .card .ph::before{content:var(--ds,"");position:absolute;right:9px;bottom:7px;z-index:1;pointer-events:none;font:700 11.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#ff8a2b;text-shadow:0 0 4px rgba(255,110,20,.75);opacity:.92}
+@media (prefers-reduced-motion:reduce){html.dispo-on img{transition:none}}
