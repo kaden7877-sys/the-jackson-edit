@@ -274,6 +274,8 @@ select.inp option{background:#0d2430;color:var(--ink)}
 .tabbar button{display:inline-flex;align-items:center;gap:7px}
 .tabbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media (max-width:389px){.tabbar svg{display:none}}
+@media (max-width:400px){.win .what{font-size:19px}}
+@media (max-width:360px){.win .what{font-size:17px}}
 @media (max-width:300px){.tabbar button{padding:0 8px;font-size:12px}.moment{grid-template-columns:1fr}.moment .t{grid-row:auto}.kv{grid-template-columns:1fr 1fr}}
 @media (min-width:700px){.cond{grid-template-columns:repeat(4,1fr)}.dome{grid-template-columns:300px 1fr;align-items:center}.domeinfo{grid-template-columns:1fr}}
 /* tablets and desktops: use the width */
@@ -474,7 +476,7 @@ const tap=()=>{try{if(CAP&&NP.Haptics)NP.Haptics.impact({style:'LIGHT'});else na
 function toast(t){$$('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
 /* ---------- time ---------- */
-const fmt=(t,o)=>t?new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit',...o}).format(t).replace(' AM',' am').replace(' PM',' pm'):'—';
+const fmt=(t,o)=>t?new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit',...o}).format(t).replace(/[\s\u202f]*([AP])M/,(m,x)=>'\u00a0'+x.toLowerCase()+'m'):'—';
 function parts(t){return new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(t).reduce((o,x)=>(o[x.type]=x.value,o),{})}
 const offsetAt=t=>{const s=Math.floor(t/1e3)*1e3,p=parts(s);return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-s};
 /* local midnight of the day containing t; re-checks the offset at midnight itself so DST changes land right */
@@ -656,7 +658,7 @@ function scrubTo(t,user){if(!CH)return;t=Math.max(CH.d0,Math.min(CH.d1-6e4,t));i
  const v2=tideAt(T.curve,t+20*6e4),dir=v==null||v2==null?'':v2>v+.03?'rising':v2<v-.03?'falling':'turning';
  const sh=s.alt>.5&&s.alt<40?` · shadows ${(1/Math.tan(s.alt*Math.PI/180)).toFixed(1)}× your height`:'';
  $('#moment').innerHTML=`<div class="t">${fmt(t)}</div><div class="ph"><i class="${ph[2]}"></i>${ph[1]}</div>
-  <div class="d">${v!=null?`Tide <b>${ht(v)}</b>${dir?' '+dir:''} · `:''}Sun <b>${s.alt.toFixed(1)}°</b> at ${Math.round(s.az)}° ${A.compass(s.az)}${sh}<br>${m.alt>-.8?`Moon <b>${m.alt.toFixed(0)}°</b> at ${Math.round(m.az)}° ${A.compass(m.az)}, ${Math.round(A.moonPhase(t).frac*100)}% lit`:'Moon below the horizon'}</div>`;
+  <div class="d">${v!=null?`Tide <b>${ht(v)}</b>${dir?' '+dir:''} · `:''}Sun <b>${s.alt.toFixed(1).replace(/^-/,'−')}°</b> at ${Math.round(s.az)}° ${A.compass(s.az)}${sh}<br>${m.alt>-.8?`Moon <b>${m.alt.toFixed(0).replace(/^-/,'−')}°</b> at ${Math.round(m.az)}° ${A.compass(m.az)}, ${Math.round(A.moonPhase(t).frac*100)}% lit`:'Moon below the horizon'}</div>`;
  const el=$('#chart'),mins=Math.round((t-CH.d0)/6e4);el.setAttribute('aria-valuenow',mins);el.setAttribute('aria-valuetext',`${fmt(t)}, ${ph[1]}${v!=null?', tide '+ht(v):''}`);
  domeAt(t)}
 (()=>{const el=$('#chart');let down=null;
@@ -805,7 +807,7 @@ function nightView(){const N=nightOf(0),t=nightText(N);
  const n=S.pro?PRO_DAYS:4,rows=[];for(let i=1;i<n;i++){const M=nightOf(i),x=nightText(M);rows.push(`<div class="nrow">${moonSVG(M.moon,36)}<div><b>${dayNameShort(i)}</b><span>${M.longestFree?`Dark ${fmt(M.longestFree.t0)} – ${fmt(M.longestFree.t1)}`:x.h.replace(/<[^>]+>/g,'')}${M.core?` · core ${fmt(M.core.t0)} – ${fmt(M.core.t1)}`:''} · ${Math.round(M.moon.frac*100)}% moon</span></div></div>`)}
  $('#nightList').innerHTML=rows.join('');
  if(S.pro)$('#nightLock').innerHTML='';
- else{const lr=[];for(let i=4;i<7;i++){const M=nightOf(i);lr.push(`<div class="nrow">${moonSVG(M.moon,36)}<div><b>${dayNameShort(i)}</b><span>Dark ${M.longestFree?fmt(M.longestFree.t0):'—'} · ${Math.round(M.moon.frac*100)}% moon</span></div></div>`)}
+ else{const lr=[];for(let i=4;i<7;i++){const M=nightOf(i);lr.push(`<div class="nrow">${moonSVG(M.moon,36)}<div><b>${dayNameShort(i)}</b><span>${M.longestFree?`Dark ${fmt(M.longestFree.t0)} – ${fmt(M.longestFree.t1)}`:nightText(M).h.replace(/<[^>]+>/g,'')} · ${Math.round(M.moon.frac*100)}% moon</span></div></div>`)}
   $('#nightLock').innerHTML=`<div class="card glass lock" style="margin-top:10px" aria-hidden="true">${lr.join('')}</div><button class="pro-cta" data-pro>Plan 14 nights with Pro</button>`}}
 
 /* ---------- kit: lens tools ---------- */
