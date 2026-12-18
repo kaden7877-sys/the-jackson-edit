@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Golden Tide phone check</title>
+<style>body{margin:0;background:#222;font:12px system-ui;color:#ccc}.row{display:flex;gap:14px;padding:10px;align-items:flex-start}figure{margin:0}figcaption{padding:4px 0}iframe{border:0;background:#000;display:block}</style></head><body>
+<div class="row" id="row"></div>
+<script>
+localStorage.setItem('gt.station',JSON.stringify({id:'8720218',name:'Mayport (Bar Pilot Dock)',state:'FL',lat:30.3982,lon:-81.4279}));
+localStorage.setItem('gt.ob','1');
+const q=new URLSearchParams(location.search),ws=(q.get('w')||'375,390,430').split(',').map(Number),h=+(q.get('h')||2400),tab=q.get('tab')||'';
+if(q.has('pro'))localStorage.setItem('gt.pro',q.get('pro')==='1'?'true':'false');
+if(q.has('red'))localStorage.setItem('gt.red',q.get('red')==='1'?'true':'false');
+for(const w of ws){const f=document.createElement('figure');f.innerHTML=`<figcaption>${w} px</figcaption>`;const i=document.createElement('iframe');i.width=w;i.height=h;i.src='./?qa='+w;
+ i.onload=()=>{if(tab)setTimeout(()=>{const b=i.contentDocument.querySelector('.tabbar button[data-v="'+tab+'"]');b&&b.click()},2500)};f.appendChild(i);document.getElementById('row').appendChild(f)}
+</script></body></html>
