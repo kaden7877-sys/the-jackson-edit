@@ -586,3 +586,61 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   if(peaks.length>=3){peaks=[];quiet=now+2500;surprise()}
  },{passive:true});
 })();
+
+/* r80 ask about a print: /contact?print=photo-slug&t=Title starts the note for them */
+(function(){
+ var f=document.getElementById('cform');if(!f||!window.URLSearchParams)return;
+ var sp=new URLSearchParams(location.search),pr=sp.get('print'),ta=f.elements.message;
+ if(!pr||!/^[a-z0-9-]{1,80}$/.test(pr)||!ta||ta.value)return;
+ var t=(sp.get('t')||pr.replace(/-/g,' ')).replace(/[\r\n]+/g,' ').trim().slice(0,80);
+ ta.value='Hi Kaden, I\u2019d love a print of \u201c'+t+'\u201d ('+location.origin+'/photo/'+pr+'). What sizes and options can you do?\n\n';
+ var m=document.getElementById('cmsg');if(m){m.textContent='Asking about a print of \u201c'+t+'\u201d. Add your name and email and send it over.';m.className='form-msg'}
+})();
+
+/* r80 the Index, filtered to one camera or lens: /photos?camera=canon-eos-10d or /photos?lens=... */
+(function(){
+ var d=document,ix=d.querySelector('ol.ix'),bar=d.getElementById('ixf');if(!ix||!bar||!window.URLSearchParams)return;
+ var names={};try{names=JSON.parse(d.getElementById('ixgear').textContent)}catch(_){}
+ var sp=new URLSearchParams(location.search),k=sp.get('camera')?'camera':sp.get('lens')?'lens':null;if(!k)return;
+ var v=String(sp.get(k)).toLowerCase(),attr=k==='camera'?'data-cam':'data-lens',n=0,name=(names[k]||{})[v];
+ [].forEach.call(ix.children,function(li){var on=li.getAttribute(attr)===v;li.hidden=!on;if(on){n++;li.classList.add('in')}});
+ bar.textContent='';
+ var p=d.createElement('span');
+ if(n&&name){p.appendChild(d.createTextNode('Shot on the '));var b=d.createElement('b');b.textContent=name;p.appendChild(b);p.appendChild(d.createTextNode(' \u00b7 '+n+' photo'+(n>1?'s':'')));
+  d.title='Shot on the '+name+' \u00b7 The Jackson Edit'}
+ else{p.textContent='Nothing on the site was shot with that one.';[].forEach.call(ix.children,function(li){li.hidden=false})}
+ var a=d.createElement('a');a.className='u';a.href='/photos';a.textContent='Show all';
+ bar.appendChild(p);bar.appendChild(a);bar.hidden=false;
+})();
+
+/* r80 tomorrow morning in Atlantic Beach (on /about): first light and sunrise worked out here, low and high tide from NOAA */
+(function(){
+ var d=document,box=d.getElementById('mc'),out=d.getElementById('mci');if(!box||!out||!window.Intl)return;
+ var LAT=30.335,LON=-81.395,TZ='America/New_York',R=Math.PI/180,sin=Math.sin,cos=Math.cos;
+ function alt(t){var n=t/864e5-10957.5,g=(357.529+.98560028*n)*R,q=280.459+.98564736*n,L=(q+1.915*sin(g)+.02*sin(2*g))*R,ep=(23.439-3.6e-7*n)*R,
+  ra=Math.atan2(cos(ep)*sin(L),cos(L)),dec=Math.asin(sin(ep)*sin(L)),H=((18.697374558+24.06570982441908*n)*15+LON)*R-ra,p=LAT*R;
+  return Math.asin(sin(p)*sin(dec)+cos(p)*cos(dec)*cos(H))/R}
+ var ymdF=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'});
+ function ymd(t){return ymdF.format(t)}
+ var now=Date.now(),today=ymd(now),tom=today,k=1;while(tom===today&&k<40){tom=ymd(now+k*36e5);k++}
+ /* the first time tomorrow that the sun climbs past th degrees */
+ function rise(th){for(var t=now,step=5*6e4;t<now+60*36e5;t+=step){var a=alt(t)-th,b=alt(t+step)-th;
+   if(a<0&&b>=0&&ymd(t+step)===tom){var lo=t,hi=t+step;for(var i=0;i<16;i++){var m=(lo+hi)/2;if(alt(m)<th)lo=m;else hi=m}return hi}}return null}
+ function clock(t){return new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).format(t).replace(/\s*([AP])M$/,'\u00a0$1m').replace('Am','am').replace('Pm','pm')}
+ function item(lbl,val,cls){var s=d.createElement('span');s.className='mc-x'+(cls?' '+cls:'');var i=d.createElement('i');i.textContent=lbl;s.appendChild(i);s.appendChild(d.createTextNode(' '+val));out.appendChild(s)}
+ var fl=rise(-6),sr=rise(-.833);if(!fl||!sr)return;
+ item('First light',clock(fl));item('Sunrise',clock(sr));box.hidden=false;
+ function hm(s){var m=/ (\d\d):(\d\d)$/.exec(s||'');if(!m)return null;var h=+m[1];return((h%12)||12)+':'+m[2]+'\u00a0'+(h<12?'am':'pm')}
+ function show(list){var lo=null,hi=null;list.forEach(function(p){if(p.type==='L'&&!lo)lo=p;if(p.type==='H'&&!hi)hi=p});
+  [lo,hi].filter(Boolean).sort(function(a,b){return a.t<b.t?-1:1}).forEach(function(p){var c=hm(p.t);if(c)item(p.type==='L'?'Low tide':'High tide',c,'mc-t')});
+  box.title='Tides: NOAA predictions for Atlantic Beach, FL'}
+ var key='je-mc-'+tom;
+ try{var c=JSON.parse(localStorage.getItem(key)||'null');if(c&&c.length){show(c);return}}catch(_){}
+ if(!window.fetch)return;
+ function get(st){var ctl=window.AbortController?new AbortController():null;if(ctl)setTimeout(function(){ctl.abort()},7000);
+  return fetch('https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&interval=hilo&datum=MLLW&time_zone=lst_ldt&units=english&format=json&application=TheJacksonEdit&range=24&begin_date='+tom.replace(/-/g,'')+'&station='+st,ctl?{signal:ctl.signal}:{})
+   .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var p=(j.predictions||[]).filter(function(x){return x.t&&x.t.slice(0,10)===tom});if(!p.length)throw 0;return p})}
+ get('8720259').catch(function(){return get('8720218')}).then(function(p){p=p.map(function(x){return{t:x.t,type:x.type}});
+  try{for(var i=localStorage.length-1;i>=0;i--){var kk=localStorage.key(i);if(kk&&kk.indexOf('je-mc-')===0&&kk!==key)localStorage.removeItem(kk)}localStorage.setItem(key,JSON.stringify(p))}catch(_){}
+  show(p)}).catch(function(){});
+})();
