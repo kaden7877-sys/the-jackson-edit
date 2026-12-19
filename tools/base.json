@@ -1977,92 +1977,92 @@
 "set": "portfolio",
 "title": "Red berries",
 "src": "/img/pf/red-berries-full.jpg",
-"w": 3456,
-"h": 5184,
-"alt": "A few shiny red berries among dark green leaves, with more berries blurred behind",
+"w": 1717,
+"h": 2576,
+"alt": "A few red berries on a branch of small green leaves against a dark, soft background",
 "palette": [
 [
 "#222223",
-26
+52
+],
+[
+"#322923",
+29
 ],
 [
 "#622128",
-2
-],
-[
-"#1c4220",
-7
-],
-[
-"#4b3d2a",
-4
-],
-[
-"#3d441e",
-8
-],
-[
-"#5f4029",
-8
-],
-[
-"#555025",
-4
-],
-[
-"#4b5e23",
-6
-],
-[
-"#af231c",
-2
-],
-[
-"#6f5d58",
-8
-],
-[
-"#716135",
-2
-],
-[
-"#526e3e",
-6
-],
-[
-"#686f12",
-2
-],
-[
-"#ac7052",
-2
-],
-[
-"#6b9560",
-10
-],
-[
-"#ffa3b5",
 1
+],
+[
+"#3e4827",
+1
+],
+[
+"#802f2d",
+1
+],
+[
+"#36573b",
+2
+],
+[
+"#4e5b31",
+1
+],
+[
+"#7c4d3a",
+1
+],
+[
+"#a4343a",
+1
+],
+[
+"#737b4c",
+1
+],
+[
+"#837a58",
+1
+],
+[
+"#d05a57",
+1
+],
+[
+"#899064",
+1
+],
+[
+"#96a480",
+3
+],
+[
+"#d6938a",
+1
+],
+[
+"#d1ccbd",
+5
 ]
 ],
 "pms": [
 "PANTONE Neutral Black C",
+"PANTONE 4259 C",
 "PANTONE 4101 C",
-"PANTONE 2411 C",
-"PANTONE 7554 C",
-"PANTONE 5747 C",
-"PANTONE 2472 C",
-"PANTONE 5815 C",
-"PANTONE 4217 C",
-"PANTONE 2350 C",
-"PANTONE 4258 C",
-"PANTONE 7769 C",
-"PANTONE 4215 C",
-"PANTONE 2307 C",
-"PANTONE 4264 C",
-"PANTONE 2264 C",
-"PANTONE 1765 C"
+"PANTONE 5743 C",
+"PANTONE 7624 C",
+"PANTONE 7735 C",
+"PANTONE 574 C",
+"PANTONE 4705 C",
+"PANTONE 1807 C",
+"PANTONE 5763 C",
+"PANTONE 2327 C",
+"PANTONE 2032 C",
+"PANTONE 5773 C",
+"PANTONE 4179 C",
+"PANTONE 7606 C",
+"PANTONE 7534 C"
 ]
 },
 {
