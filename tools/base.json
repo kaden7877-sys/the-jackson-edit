@@ -165,6 +165,98 @@
 },
 {
 "set": "portfolio",
+"title": "Surf fisherman",
+"src": "/img/pf/surf-fisherman-full.jpg",
+"w": 2560,
+"h": 1707,
+"alt": "Silhouette of a man surf fishing at first light beside a folding chair and cooler, with a tall golden cloud over the ocean",
+"palette": [
+[
+"#222223",
+13
+],
+[
+"#505250",
+7
+],
+[
+"#6e6259",
+15
+],
+[
+"#727563",
+9
+],
+[
+"#8b7c5e",
+21
+],
+[
+"#94795d",
+4
+],
+[
+"#859587",
+8
+],
+[
+"#919388",
+10
+],
+[
+"#a09074",
+2
+],
+[
+"#af8c62",
+5
+],
+[
+"#a89968",
+1
+],
+[
+"#c39367",
+1
+],
+[
+"#b2a384",
+2
+],
+[
+"#d6a461",
+1
+],
+[
+"#ceb47e",
+1
+],
+[
+"#efbe7d",
+1
+]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 6216 C",
+"PANTONE Warm Gray 11 C",
+"PANTONE 4222 C",
+"PANTONE 2326 C",
+"PANTONE 7504 C",
+"PANTONE 4192 C",
+"PANTONE 415 C",
+"PANTONE 2325 C",
+"PANTONE 6009 C",
+"PANTONE 7503 C",
+"PANTONE 2313 C",
+"PANTONE 2324 C",
+"PANTONE 7509 C",
+"PANTONE 4022 C",
+"PANTONE 156 C"
+]
+},
+{
+"set": "portfolio",
 "title": "Yellow mums",
 "src": "/img/pf/mums-full.jpg",
 "w": 1993,
@@ -349,6 +441,98 @@
 },
 {
 "set": "portfolio",
+"title": "Dune sunflower",
+"src": "/img/pf/dune-sunflower-full.jpg",
+"w": 1512,
+"h": 2016,
+"alt": "A yellow flower growing low in the sand dunes under a clear blue sky",
+"palette": [
+[
+"#041c2c",
+18
+],
+[
+"#212322",
+23
+],
+[
+"#003b5c",
+13
+],
+[
+"#3d441e",
+1
+],
+[
+"#4a412a",
+6
+],
+[
+"#5f4029",
+8
+],
+[
+"#165c7d",
+8
+],
+[
+"#914910",
+1
+],
+[
+"#816040",
+5
+],
+[
+"#736635",
+3
+],
+[
+"#b97000",
+1
+],
+[
+"#9a7f62",
+5
+],
+[
+"#83909b",
+5
+],
+[
+"#c69214",
+1
+],
+[
+"#d1b249",
+2
+],
+[
+"#dcc681",
+1
+]
+],
+"pms": [
+"PANTONE 296 C",
+"PANTONE 419 C",
+"PANTONE 302 C",
+"PANTONE 5747 C",
+"PANTONE 448 C",
+"PANTONE 2472 C",
+"PANTONE 7700 C",
+"PANTONE 2315 C",
+"PANTONE 7505 C",
+"PANTONE 7756 C",
+"PANTONE 2014 C",
+"PANTONE 2470 C",
+"PANTONE 6219 C",
+"PANTONE 1245 C",
+"PANTONE 4018 C",
+"PANTONE 4002 C"
+]
+},
+{
+"set": "portfolio",
 "title": "The red ferry",
 "src": "/img/pf/ferry-full.jpg",
 "w": 1830,
@@ -437,6 +621,73 @@
 "PANTONE 4034 C",
 "PANTONE 5295 C",
 "PANTONE 2473 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Fire escapes",
+"src": "/img/pf/fire-escapes-full.jpg",
+"w": 1717,
+"h": 2576,
+"alt": "Sepia photo of an old brick apartment building with arched windows and black iron fire escapes",
+"palette": [
+[
+"#2d2926",
+18
+],
+[
+"#3d3935",
+15
+],
+[
+"#5e5047",
+3
+],
+[
+"#58534b",
+12
+],
+[
+"#696158",
+9
+],
+[
+"#776e64",
+11
+],
+[
+"#83786f",
+9
+],
+[
+"#9d968d",
+10
+],
+[
+"#b7a99a",
+4
+],
+[
+"#c5b9ac",
+2
+],
+[
+"#d7d2cb",
+6
+]
+],
+"pms": [
+"PANTONE Black C",
+"PANTONE Black 7 C",
+"PANTONE 2335 C",
+"PANTONE 4230 C",
+"PANTONE 405 C",
+"PANTONE 404 C",
+"PANTONE Warm Gray 9 C",
+"PANTONE 402 C",
+"PANTONE 7529 C",
+"PANTONE 7528 C",
+"PANTONE Warm Gray 1 C"
 ]
 },
 {
@@ -533,6 +784,277 @@
 },
 {
 "set": "portfolio",
+"title": "Heron on the rail",
+"src": "/img/pf/heron-on-the-rail-full.jpg",
+"w": 2450,
+"h": 3685,
+"alt": "A dark heron standing on a sunlit wooden boardwalk railing",
+"palette": [
+[
+"#222223",
+22
+],
+[
+"#0c2340",
+4
+],
+[
+"#252a36",
+13
+],
+[
+"#51284f",
+1
+],
+[
+"#01426a",
+1
+],
+[
+"#3d441e",
+9
+],
+[
+"#454142",
+6
+],
+[
+"#5a4522",
+1
+],
+[
+"#5d4777",
+1
+],
+[
+"#585c3b",
+1
+],
+[
+"#63666a",
+4
+],
+[
+"#816040",
+1
+],
+[
+"#865991",
+1
+],
+[
+"#9873ac",
+1
+],
+[
+"#8f8b90",
+4
+],
+[
+"#d9d9d6",
+36
+]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 289 C",
+"PANTONE 4280 C",
+"PANTONE 262 C",
+"PANTONE 7694 C",
+"PANTONE 5747 C",
+"PANTONE 4287 C",
+"PANTONE 7553 C",
+"PANTONE 7447 C",
+"PANTONE 7763 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE 7505 C",
+"PANTONE 4083 C",
+"PANTONE 2080 C",
+"PANTONE 4277 C",
+"PANTONE Cool Gray 1 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Vacancy",
+"src": "/img/pf/motel-full.jpg",
+"w": 1764,
+"h": 2646,
+"alt": "Black and white photo of a vintage neon motel sign with a marquee board in front of small cabins",
+"palette": [
+[
+"#101820",
+14
+],
+[
+"#222223",
+34
+],
+[
+"#3d3935",
+7
+],
+[
+"#454142",
+3
+],
+[
+"#4e4b48",
+3
+],
+[
+"#54585a",
+5
+],
+[
+"#646566",
+13
+],
+[
+"#716d6e",
+2
+],
+[
+"#707372",
+2
+],
+[
+"#7e7e82",
+1
+],
+[
+"#888b8d",
+1
+],
+[
+"#999998",
+1
+],
+[
+"#bbbcbc",
+2
+],
+[
+"#d9d9d6",
+10
+],
+[
+"#e5e1e6",
+1
+]
+],
+"pms": [
+"PANTONE Black 6 C",
+"PANTONE Neutral Black C",
+"PANTONE Black 7 C",
+"PANTONE 4287 C",
+"PANTONE 2336 C",
+"PANTONE 425 C",
+"PANTONE 4195 C",
+"PANTONE 4292 C",
+"PANTONE 424 C",
+"PANTONE 4278 C",
+"PANTONE Cool Gray 8 C",
+"PANTONE 4289 C",
+"PANTONE Cool Gray 4 C",
+"PANTONE Cool Gray 1 C",
+"PANTONE 663 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Palm in the wind",
+"src": "/img/pf/palm-in-the-wind-full.jpg",
+"w": 3584,
+"h": 4779,
+"alt": "A lone palm tree blowing in the wind on a rocky shore, with rough water and islands under a stormy purple sky",
+"palette": [
+[
+"#222223",
+10
+],
+[
+"#26213f",
+1
+],
+[
+"#3f2021",
+15
+],
+[
+"#332f21",
+2
+],
+[
+"#4f2c1d",
+8
+],
+[
+"#01426a",
+2
+],
+[
+"#3b4559",
+6
+],
+[
+"#524727",
+1
+],
+[
+"#3e6991",
+3
+],
+[
+"#6b74ac",
+3
+],
+[
+"#758cc0",
+11
+],
+[
+"#8094dd",
+4
+],
+[
+"#90a5db",
+13
+],
+[
+"#a5b0e3",
+3
+],
+[
+"#a7c6ed",
+5
+],
+[
+"#becae9",
+13
+]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 4147 C",
+"PANTONE 4975 C",
+"PANTONE Black 2 C",
+"PANTONE 4625 C",
+"PANTONE 7694 C",
+"PANTONE 2379 C",
+"PANTONE 449 C",
+"PANTONE 2160 C",
+"PANTONE 6090 C",
+"PANTONE 2135 C",
+"PANTONE 7452 C",
+"PANTONE 6099 C",
+"PANTONE 2113 C",
+"PANTONE 2717 C",
+"PANTONE 2120 C"
+]
+},
+{
+"set": "portfolio",
 "title": "Egret in the pines",
 "src": "/img/pf/egret-full.jpg",
 "w": 1869,
@@ -625,71 +1147,55 @@
 },
 {
 "set": "portfolio",
-"title": "Vacancy",
-"src": "/img/pf/motel-full.jpg",
-"w": 1764,
-"h": 2646,
-"alt": "Black and white photo of a vintage neon motel sign with a marquee board in front of small cabins",
+"title": "Tabby in the light",
+"src": "/img/pf/tabby-in-the-light-full.jpg",
+"w": 3456,
+"h": 5184,
+"alt": "Black and white photo of a tabby cat lying down and looking up into a patch of sunlight",
 "palette": [
 [
 "#101820",
-14
+55
 ],
 [
 "#222223",
-34
+24
 ],
 [
 "#3d3935",
-7
+2
 ],
 [
 "#454142",
-3
+2
 ],
 [
-"#4e4b48",
-3
-],
-[
-"#54585a",
+"#505250",
 5
 ],
 [
 "#646566",
-13
-],
-[
-"#716d6e",
-2
+3
 ],
 [
 "#707372",
-2
-],
-[
-"#7e7e82",
-1
+3
 ],
 [
 "#888b8d",
-1
+3
 ],
 [
 "#999998",
 1
 ],
 [
-"#bbbcbc",
+"#a7a8aa",
 2
 ],
 [
-"#d9d9d6",
-10
-],
-[
-"#e5e1e6",
-1
+"#bbbcbc",
+2
 ]
 ],
 "pms": [
@@ -697,17 +1203,13 @@
 "PANTONE Neutral Black C",
 "PANTONE Black 7 C",
 "PANTONE 4287 C",
-"PANTONE 2336 C",
-"PANTONE 425 C",
+"PANTONE 6216 C",
 "PANTONE 4195 C",
-"PANTONE 4292 C",
 "PANTONE 424 C",
-"PANTONE 4278 C",
 "PANTONE Cool Gray 8 C",
 "PANTONE 4289 C",
-"PANTONE Cool Gray 4 C",
-"PANTONE Cool Gray 1 C",
-"PANTONE 663 C"
+"PANTONE Cool Gray 6 C",
+"PANTONE Cool Gray 4 C"
 ]
 },
 {
@@ -896,6 +1398,98 @@
 },
 {
 "set": "portfolio",
+"title": "Sea oats",
+"src": "/img/pf/sea-oats-full.jpg",
+"w": 2016,
+"h": 1512,
+"alt": "Sea oats against a deep blue sky, with beach houses on the left and the ocean on the right",
+"palette": [
+[
+"#041c2c",
+13
+],
+[
+"#00263e",
+20
+],
+[
+"#31261d",
+5
+],
+[
+"#003b5c",
+10
+],
+[
+"#004860",
+3
+],
+[
+"#4e4544",
+5
+],
+[
+"#004f71",
+4
+],
+[
+"#674230",
+1
+],
+[
+"#165c7d",
+6
+],
+[
+"#6f5138",
+2
+],
+[
+"#816040",
+4
+],
+[
+"#506d85",
+7
+],
+[
+"#986a4c",
+1
+],
+[
+"#a18269",
+2
+],
+[
+"#978c87",
+8
+],
+[
+"#869cae",
+9
+]
+],
+"pms": [
+"PANTONE 296 C",
+"PANTONE 2965 C",
+"PANTONE Black 4 C",
+"PANTONE 302 C",
+"PANTONE 4160 C",
+"PANTONE 4273 C",
+"PANTONE 3025 C",
+"PANTONE 7603 C",
+"PANTONE 7700 C",
+"PANTONE 2321 C",
+"PANTONE 7505 C",
+"PANTONE 2167 C",
+"PANTONE 2468 C",
+"PANTONE 4048 C",
+"PANTONE 408 C",
+"PANTONE 2163 C"
+]
+},
+{
+"set": "portfolio",
 "title": "Storm over the marsh",
 "src": "/img/pf/marsh-full.jpg",
 "w": 3072,
@@ -984,6 +1578,98 @@
 "PANTONE 155 C",
 "PANTONE 7499 C",
 "PANTONE 6190 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Red berries",
+"src": "/img/pf/red-berries-full.jpg",
+"w": 1717,
+"h": 2576,
+"alt": "A few red berries on a branch of small green leaves against a dark, soft background",
+"palette": [
+[
+"#222223",
+52
+],
+[
+"#322923",
+29
+],
+[
+"#622128",
+1
+],
+[
+"#3e4827",
+1
+],
+[
+"#802f2d",
+1
+],
+[
+"#36573b",
+2
+],
+[
+"#4e5b31",
+1
+],
+[
+"#7c4d3a",
+1
+],
+[
+"#a4343a",
+1
+],
+[
+"#737b4c",
+1
+],
+[
+"#837a58",
+1
+],
+[
+"#d05a57",
+1
+],
+[
+"#899064",
+1
+],
+[
+"#96a480",
+3
+],
+[
+"#d6938a",
+1
+],
+[
+"#d1ccbd",
+5
+]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 4259 C",
+"PANTONE 4101 C",
+"PANTONE 5743 C",
+"PANTONE 7624 C",
+"PANTONE 7735 C",
+"PANTONE 574 C",
+"PANTONE 4705 C",
+"PANTONE 1807 C",
+"PANTONE 5763 C",
+"PANTONE 2327 C",
+"PANTONE 2032 C",
+"PANTONE 5773 C",
+"PANTONE 4179 C",
+"PANTONE 7606 C",
+"PANTONE 7534 C"
 ]
 },
 {
@@ -1147,6 +1833,98 @@
 },
 {
 "set": "portfolio",
+"title": "From the pier",
+"src": "/img/pf/from-the-pier-full.jpg",
+"w": 2576,
+"h": 1717,
+"alt": "Looking down the beach from a pier under a torn teal shade cloth, with a kite line, people on the sand and tall buildings in the distance",
+"palette": [
+[
+"#222223",
+17
+],
+[
+"#003a40",
+6
+],
+[
+"#653024",
+1
+],
+[
+"#5a4522",
+2
+],
+[
+"#006269",
+5
+],
+[
+"#385e9d",
+4
+],
+[
+"#7d622e",
+1
+],
+[
+"#426da9",
+5
+],
+[
+"#7e6a5d",
+21
+],
+[
+"#007a99",
+1
+],
+[
+"#ad6433",
+2
+],
+[
+"#517db9",
+8
+],
+[
+"#7e7e82",
+6
+],
+[
+"#7d9bc1",
+11
+],
+[
+"#bd9b60",
+1
+],
+[
+"#98a4ae",
+12
+]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 2217 C",
+"PANTONE 483 C",
+"PANTONE 7553 C",
+"PANTONE 7715 C",
+"PANTONE 7684 C",
+"PANTONE 7560 C",
+"PANTONE 7683 C",
+"PANTONE 4272 C",
+"PANTONE 6132 C",
+"PANTONE 7566 C",
+"PANTONE 4150 C",
+"PANTONE 4278 C",
+"PANTONE 652 C",
+"PANTONE 7562 C",
+"PANTONE 7543 C"
+]
+},
+{
+"set": "portfolio",
 "title": "Light over the islands",
 "src": "/img/pf/islands-full.jpg",
 "w": 2692,
@@ -1235,6 +2013,98 @@
 "PANTONE 452 C",
 "PANTONE 4525 C",
 "PANTONE 4240 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Dinner outside",
+"src": "/img/pf/dinner-outside-full.jpg",
+"w": 3316,
+"h": 4422,
+"alt": "A plate of fried rice topped with grilled fish, sesame seeds and sauce, with a lime wedge and two drinks in the evening sun",
+"palette": [
+[
+"#212322",
+20
+],
+[
+"#3d441e",
+14
+],
+[
+"#623b2a",
+10
+],
+[
+"#555025",
+3
+],
+[
+"#963821",
+1
+],
+[
+"#59621d",
+2
+],
+[
+"#946037",
+5
+],
+[
+"#7e6a5d",
+12
+],
+[
+"#8f7e35",
+3
+],
+[
+"#b67233",
+3
+],
+[
+"#e35205",
+1
+],
+[
+"#4c9fc8",
+1
+],
+[
+"#dc8633",
+1
+],
+[
+"#bc9e7a",
+6
+],
+[
+"#c1c6c8",
+15
+],
+[
+"#efd19f",
+4
+]
+],
+"pms": [
+"PANTONE 419 C",
+"PANTONE 5747 C",
+"PANTONE 477 C",
+"PANTONE 5815 C",
+"PANTONE 174 C",
+"PANTONE 378 C",
+"PANTONE 4635 C",
+"PANTONE 4272 C",
+"PANTONE 7768 C",
+"PANTONE 7572 C",
+"PANTONE 166 C",
+"PANTONE 2389 C",
+"PANTONE 7413 C",
+"PANTONE 6008 C",
+"PANTONE 428 C",
+"PANTONE 155 C"
 ]
 },
 {
@@ -1423,6 +2293,98 @@
 },
 {
 "set": "portfolio",
+"title": "Palm and the blue house",
+"src": "/img/pf/palm-and-the-blue-house-full.jpg",
+"w": 1512,
+"h": 2016,
+"alt": "A tall palm tree in front of a pale blue three-story house under a clear sky",
+"palette": [
+[
+"#101820",
+8
+],
+[
+"#212322",
+21
+],
+[
+"#3a3a59",
+1
+],
+[
+"#3d441e",
+1
+],
+[
+"#5a4522",
+1
+],
+[
+"#4b4f54",
+2
+],
+[
+"#3b5c7f",
+1
+],
+[
+"#675e33",
+1
+],
+[
+"#3e6991",
+10
+],
+[
+"#4e769b",
+10
+],
+[
+"#6c8797",
+7
+],
+[
+"#5e8ab4",
+6
+],
+[
+"#8d8b53",
+1
+],
+[
+"#7594b3",
+7
+],
+[
+"#7da1c4",
+14
+],
+[
+"#9bb8d3",
+8
+]
+],
+"pms": [
+"PANTONE Black 6 C",
+"PANTONE 419 C",
+"PANTONE 4144 C",
+"PANTONE 5747 C",
+"PANTONE 7553 C",
+"PANTONE 7540 C",
+"PANTONE 6112 C",
+"PANTONE 7757 C",
+"PANTONE 2160 C",
+"PANTONE 2159 C",
+"PANTONE 6113 C",
+"PANTONE 646 C",
+"PANTONE 4238 C",
+"PANTONE 2157 C",
+"PANTONE 645 C",
+"PANTONE 644 C"
+]
+},
+{
+"set": "portfolio",
 "title": "Channel marker",
 "src": "/img/pf/marker-full.jpg",
 "w": 2849,
@@ -1511,6 +2473,98 @@
 "PANTONE 2141 C",
 "PANTONE 2905 C",
 "PANTONE 551 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Sea oats and clouds",
+"src": "/img/pf/sea-oats-and-clouds-full.jpg",
+"w": 1512,
+"h": 2016,
+"alt": "Sea oats seen from below, bending against a deep blue sky with streaks of white cloud",
+"palette": [
+[
+"#222223",
+10
+],
+[
+"#00205b",
+9
+],
+[
+"#4f2c1d",
+7
+],
+[
+"#1c3775",
+17
+],
+[
+"#4a412a",
+6
+],
+[
+"#555025",
+3
+],
+[
+"#1d4f91",
+8
+],
+[
+"#8b4720",
+1
+],
+[
+"#7d622e",
+3
+],
+[
+"#4d6995",
+13
+],
+[
+"#6787b7",
+5
+],
+[
+"#b4875e",
+2
+],
+[
+"#7ba4db",
+7
+],
+[
+"#9bcbeb",
+3
+],
+[
+"#e9cda5",
+1
+],
+[
+"#e5e1e6",
+5
+]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 281 C",
+"PANTONE 4625 C",
+"PANTONE 3597 C",
+"PANTONE 448 C",
+"PANTONE 5815 C",
+"PANTONE 7686 C",
+"PANTONE 1615 C",
+"PANTONE 7560 C",
+"PANTONE 2139 C",
+"PANTONE 7682 C",
+"PANTONE 2317 C",
+"PANTONE 659 C",
+"PANTONE 291 C",
+"PANTONE 4029 C",
+"PANTONE 663 C"
 ]
 },
 {
@@ -1695,1060 +2749,6 @@
 "PANTONE 1355 C",
 "PANTONE 2005 C",
 "PANTONE 7499 C"
-]
-},
-{
-"set": "portfolio",
-"title": "Surf fisherman",
-"src": "/img/pf/surf-fisherman-full.jpg",
-"w": 2560,
-"h": 1707,
-"alt": "Silhouette of a man surf fishing at first light beside a folding chair and cooler, with a tall golden cloud over the ocean",
-"palette": [
-[
-"#222223",
-13
-],
-[
-"#505250",
-7
-],
-[
-"#6e6259",
-15
-],
-[
-"#727563",
-9
-],
-[
-"#8b7c5e",
-21
-],
-[
-"#94795d",
-4
-],
-[
-"#859587",
-8
-],
-[
-"#919388",
-10
-],
-[
-"#a09074",
-2
-],
-[
-"#af8c62",
-5
-],
-[
-"#a89968",
-1
-],
-[
-"#c39367",
-1
-],
-[
-"#b2a384",
-2
-],
-[
-"#d6a461",
-1
-],
-[
-"#ceb47e",
-1
-],
-[
-"#efbe7d",
-1
-]
-],
-"pms": [
-"PANTONE Neutral Black C",
-"PANTONE 6216 C",
-"PANTONE Warm Gray 11 C",
-"PANTONE 4222 C",
-"PANTONE 2326 C",
-"PANTONE 7504 C",
-"PANTONE 4192 C",
-"PANTONE 415 C",
-"PANTONE 2325 C",
-"PANTONE 6009 C",
-"PANTONE 7503 C",
-"PANTONE 2313 C",
-"PANTONE 2324 C",
-"PANTONE 7509 C",
-"PANTONE 4022 C",
-"PANTONE 156 C"
-]
-},
-{
-"set": "portfolio",
-"title": "Dinner outside",
-"src": "/img/pf/dinner-outside-full.jpg",
-"w": 3316,
-"h": 4422,
-"alt": "A plate of fried rice topped with grilled fish, sesame seeds and sauce, with a lime wedge and two drinks in the evening sun",
-"palette": [
-[
-"#212322",
-20
-],
-[
-"#3d441e",
-14
-],
-[
-"#623b2a",
-10
-],
-[
-"#555025",
-3
-],
-[
-"#963821",
-1
-],
-[
-"#59621d",
-2
-],
-[
-"#946037",
-5
-],
-[
-"#7e6a5d",
-12
-],
-[
-"#8f7e35",
-3
-],
-[
-"#b67233",
-3
-],
-[
-"#e35205",
-1
-],
-[
-"#4c9fc8",
-1
-],
-[
-"#dc8633",
-1
-],
-[
-"#bc9e7a",
-6
-],
-[
-"#c1c6c8",
-15
-],
-[
-"#efd19f",
-4
-]
-],
-"pms": [
-"PANTONE 419 C",
-"PANTONE 5747 C",
-"PANTONE 477 C",
-"PANTONE 5815 C",
-"PANTONE 174 C",
-"PANTONE 378 C",
-"PANTONE 4635 C",
-"PANTONE 4272 C",
-"PANTONE 7768 C",
-"PANTONE 7572 C",
-"PANTONE 166 C",
-"PANTONE 2389 C",
-"PANTONE 7413 C",
-"PANTONE 6008 C",
-"PANTONE 428 C",
-"PANTONE 155 C"
-]
-},
-{
-"set": "portfolio",
-"title": "Heron on the rail",
-"src": "/img/pf/heron-on-the-rail-full.jpg",
-"w": 2450,
-"h": 3685,
-"alt": "A dark heron standing on a sunlit wooden boardwalk railing",
-"palette": [
-[
-"#222223",
-22
-],
-[
-"#0c2340",
-4
-],
-[
-"#252a36",
-13
-],
-[
-"#51284f",
-1
-],
-[
-"#01426a",
-1
-],
-[
-"#3d441e",
-9
-],
-[
-"#454142",
-6
-],
-[
-"#5a4522",
-1
-],
-[
-"#5d4777",
-1
-],
-[
-"#585c3b",
-1
-],
-[
-"#63666a",
-4
-],
-[
-"#816040",
-1
-],
-[
-"#865991",
-1
-],
-[
-"#9873ac",
-1
-],
-[
-"#8f8b90",
-4
-],
-[
-"#d9d9d6",
-36
-]
-],
-"pms": [
-"PANTONE Neutral Black C",
-"PANTONE 289 C",
-"PANTONE 4280 C",
-"PANTONE 262 C",
-"PANTONE 7694 C",
-"PANTONE 5747 C",
-"PANTONE 4287 C",
-"PANTONE 7553 C",
-"PANTONE 7447 C",
-"PANTONE 7763 C",
-"PANTONE Cool Gray 10 C",
-"PANTONE 7505 C",
-"PANTONE 4083 C",
-"PANTONE 2080 C",
-"PANTONE 4277 C",
-"PANTONE Cool Gray 1 C"
-]
-},
-{
-"set": "portfolio",
-"title": "Red berries",
-"src": "/img/pf/red-berries-full.jpg",
-"w": 1717,
-"h": 2576,
-"alt": "A few red berries on a branch of small green leaves against a dark, soft background",
-"palette": [
-[
-"#222223",
-52
-],
-[
-"#322923",
-29
-],
-[
-"#622128",
-1
-],
-[
-"#3e4827",
-1
-],
-[
-"#802f2d",
-1
-],
-[
-"#36573b",
-2
-],
-[
-"#4e5b31",
-1
-],
-[
-"#7c4d3a",
-1
-],
-[
-"#a4343a",
-1
-],
-[
-"#737b4c",
-1
-],
-[
-"#837a58",
-1
-],
-[
-"#d05a57",
-1
-],
-[
-"#899064",
-1
-],
-[
-"#96a480",
-3
-],
-[
-"#d6938a",
-1
-],
-[
-"#d1ccbd",
-5
-]
-],
-"pms": [
-"PANTONE Neutral Black C",
-"PANTONE 4259 C",
-"PANTONE 4101 C",
-"PANTONE 5743 C",
-"PANTONE 7624 C",
-"PANTONE 7735 C",
-"PANTONE 574 C",
-"PANTONE 4705 C",
-"PANTONE 1807 C",
-"PANTONE 5763 C",
-"PANTONE 2327 C",
-"PANTONE 2032 C",
-"PANTONE 5773 C",
-"PANTONE 4179 C",
-"PANTONE 7606 C",
-"PANTONE 7534 C"
-]
-},
-{
-"set": "portfolio",
-"title": "Tabby in the light",
-"src": "/img/pf/tabby-in-the-light-full.jpg",
-"w": 3456,
-"h": 5184,
-"alt": "Black and white photo of a tabby cat lying down and looking up into a patch of sunlight",
-"palette": [
-[
-"#101820",
-55
-],
-[
-"#222223",
-24
-],
-[
-"#3d3935",
-2
-],
-[
-"#454142",
-2
-],
-[
-"#505250",
-5
-],
-[
-"#646566",
-3
-],
-[
-"#707372",
-3
-],
-[
-"#888b8d",
-3
-],
-[
-"#999998",
-1
-],
-[
-"#a7a8aa",
-2
-],
-[
-"#bbbcbc",
-2
-]
-],
-"pms": [
-"PANTONE Black 6 C",
-"PANTONE Neutral Black C",
-"PANTONE Black 7 C",
-"PANTONE 4287 C",
-"PANTONE 6216 C",
-"PANTONE 4195 C",
-"PANTONE 424 C",
-"PANTONE Cool Gray 8 C",
-"PANTONE 4289 C",
-"PANTONE Cool Gray 6 C",
-"PANTONE Cool Gray 4 C"
-]
-},
-{
-"set": "portfolio",
-"title": "Dune sunflower",
-"src": "/img/pf/dune-sunflower-full.jpg",
-"w": 1512,
-"h": 2016,
-"alt": "A yellow flower growing low in the sand dunes under a clear blue sky",
-"palette": [
-[
-"#041c2c",
-18
-],
-[
-"#212322",
-23
-],
-[
-"#003b5c",
-13
-],
-[
-"#3d441e",
-1
-],
-[
-"#4a412a",
-6
-],
-[
-"#5f4029",
-8
-],
-[
-"#165c7d",
-8
-],
-[
-"#914910",
-1
-],
-[
-"#816040",
-5
-],
-[
-"#736635",
-3
-],
-[
-"#b97000",
-1
-],
-[
-"#9a7f62",
-5
-],
-[
-"#83909b",
-5
-],
-[
-"#c69214",
-1
-],
-[
-"#d1b249",
-2
-],
-[
-"#dcc681",
-1
-]
-],
-"pms": [
-"PANTONE 296 C",
-"PANTONE 419 C",
-"PANTONE 302 C",
-"PANTONE 5747 C",
-"PANTONE 448 C",
-"PANTONE 2472 C",
-"PANTONE 7700 C",
-"PANTONE 2315 C",
-"PANTONE 7505 C",
-"PANTONE 7756 C",
-"PANTONE 2014 C",
-"PANTONE 2470 C",
-"PANTONE 6219 C",
-"PANTONE 1245 C",
-"PANTONE 4018 C",
-"PANTONE 4002 C"
-]
-},
-{
-"set": "portfolio",
-"title": "Sea oats",
-"src": "/img/pf/sea-oats-full.jpg",
-"w": 2016,
-"h": 1512,
-"alt": "Sea oats against a deep blue sky, with beach houses on the left and the ocean on the right",
-"palette": [
-[
-"#041c2c",
-13
-],
-[
-"#00263e",
-20
-],
-[
-"#31261d",
-5
-],
-[
-"#003b5c",
-10
-],
-[
-"#004860",
-3
-],
-[
-"#4e4544",
-5
-],
-[
-"#004f71",
-4
-],
-[
-"#674230",
-1
-],
-[
-"#165c7d",
-6
-],
-[
-"#6f5138",
-2
-],
-[
-"#816040",
-4
-],
-[
-"#506d85",
-7
-],
-[
-"#986a4c",
-1
-],
-[
-"#a18269",
-2
-],
-[
-"#978c87",
-8
-],
-[
-"#869cae",
-9
-]
-],
-"pms": [
-"PANTONE 296 C",
-"PANTONE 2965 C",
-"PANTONE Black 4 C",
-"PANTONE 302 C",
-"PANTONE 4160 C",
-"PANTONE 4273 C",
-"PANTONE 3025 C",
-"PANTONE 7603 C",
-"PANTONE 7700 C",
-"PANTONE 2321 C",
-"PANTONE 7505 C",
-"PANTONE 2167 C",
-"PANTONE 2468 C",
-"PANTONE 4048 C",
-"PANTONE 408 C",
-"PANTONE 2163 C"
-]
-},
-{
-"set": "portfolio",
-"title": "Palm and the blue house",
-"src": "/img/pf/palm-and-the-blue-house-full.jpg",
-"w": 1512,
-"h": 2016,
-"alt": "A tall palm tree in front of a pale blue three-story house under a clear sky",
-"palette": [
-[
-"#101820",
-8
-],
-[
-"#212322",
-21
-],
-[
-"#3a3a59",
-1
-],
-[
-"#3d441e",
-1
-],
-[
-"#5a4522",
-1
-],
-[
-"#4b4f54",
-2
-],
-[
-"#3b5c7f",
-1
-],
-[
-"#675e33",
-1
-],
-[
-"#3e6991",
-10
-],
-[
-"#4e769b",
-10
-],
-[
-"#6c8797",
-7
-],
-[
-"#5e8ab4",
-6
-],
-[
-"#8d8b53",
-1
-],
-[
-"#7594b3",
-7
-],
-[
-"#7da1c4",
-14
-],
-[
-"#9bb8d3",
-8
-]
-],
-"pms": [
-"PANTONE Black 6 C",
-"PANTONE 419 C",
-"PANTONE 4144 C",
-"PANTONE 5747 C",
-"PANTONE 7553 C",
-"PANTONE 7540 C",
-"PANTONE 6112 C",
-"PANTONE 7757 C",
-"PANTONE 2160 C",
-"PANTONE 2159 C",
-"PANTONE 6113 C",
-"PANTONE 646 C",
-"PANTONE 4238 C",
-"PANTONE 2157 C",
-"PANTONE 645 C",
-"PANTONE 644 C"
-]
-},
-{
-"set": "portfolio",
-"title": "Palm in the wind",
-"src": "/img/pf/palm-in-the-wind-full.jpg",
-"w": 3584,
-"h": 4779,
-"alt": "A lone palm tree blowing in the wind on a rocky shore, with rough water and islands under a stormy purple sky",
-"palette": [
-[
-"#222223",
-10
-],
-[
-"#26213f",
-1
-],
-[
-"#3f2021",
-15
-],
-[
-"#332f21",
-2
-],
-[
-"#4f2c1d",
-8
-],
-[
-"#01426a",
-2
-],
-[
-"#3b4559",
-6
-],
-[
-"#524727",
-1
-],
-[
-"#3e6991",
-3
-],
-[
-"#6b74ac",
-3
-],
-[
-"#758cc0",
-11
-],
-[
-"#8094dd",
-4
-],
-[
-"#90a5db",
-13
-],
-[
-"#a5b0e3",
-3
-],
-[
-"#a7c6ed",
-5
-],
-[
-"#becae9",
-13
-]
-],
-"pms": [
-"PANTONE Neutral Black C",
-"PANTONE 4147 C",
-"PANTONE 4975 C",
-"PANTONE Black 2 C",
-"PANTONE 4625 C",
-"PANTONE 7694 C",
-"PANTONE 2379 C",
-"PANTONE 449 C",
-"PANTONE 2160 C",
-"PANTONE 6090 C",
-"PANTONE 2135 C",
-"PANTONE 7452 C",
-"PANTONE 6099 C",
-"PANTONE 2113 C",
-"PANTONE 2717 C",
-"PANTONE 2120 C"
-]
-},
-{
-"set": "portfolio",
-"title": "From the pier",
-"src": "/img/pf/from-the-pier-full.jpg",
-"w": 2576,
-"h": 1717,
-"alt": "Looking down the beach from a pier under a torn teal shade cloth, with a kite line, people on the sand and tall buildings in the distance",
-"palette": [
-[
-"#222223",
-17
-],
-[
-"#003a40",
-6
-],
-[
-"#653024",
-1
-],
-[
-"#5a4522",
-2
-],
-[
-"#006269",
-5
-],
-[
-"#385e9d",
-4
-],
-[
-"#7d622e",
-1
-],
-[
-"#426da9",
-5
-],
-[
-"#7e6a5d",
-21
-],
-[
-"#007a99",
-1
-],
-[
-"#ad6433",
-2
-],
-[
-"#517db9",
-8
-],
-[
-"#7e7e82",
-6
-],
-[
-"#7d9bc1",
-11
-],
-[
-"#bd9b60",
-1
-],
-[
-"#98a4ae",
-12
-]
-],
-"pms": [
-"PANTONE Neutral Black C",
-"PANTONE 2217 C",
-"PANTONE 483 C",
-"PANTONE 7553 C",
-"PANTONE 7715 C",
-"PANTONE 7684 C",
-"PANTONE 7560 C",
-"PANTONE 7683 C",
-"PANTONE 4272 C",
-"PANTONE 6132 C",
-"PANTONE 7566 C",
-"PANTONE 4150 C",
-"PANTONE 4278 C",
-"PANTONE 652 C",
-"PANTONE 7562 C",
-"PANTONE 7543 C"
-]
-},
-{
-"set": "portfolio",
-"title": "Fire escapes",
-"src": "/img/pf/fire-escapes-full.jpg",
-"w": 1717,
-"h": 2576,
-"alt": "Sepia photo of an old brick apartment building with arched windows and black iron fire escapes",
-"palette": [
-[
-"#2d2926",
-18
-],
-[
-"#3d3935",
-15
-],
-[
-"#5e5047",
-3
-],
-[
-"#58534b",
-12
-],
-[
-"#696158",
-9
-],
-[
-"#776e64",
-11
-],
-[
-"#83786f",
-9
-],
-[
-"#9d968d",
-10
-],
-[
-"#b7a99a",
-4
-],
-[
-"#c5b9ac",
-2
-],
-[
-"#d7d2cb",
-6
-]
-],
-"pms": [
-"PANTONE Black C",
-"PANTONE Black 7 C",
-"PANTONE 2335 C",
-"PANTONE 4230 C",
-"PANTONE 405 C",
-"PANTONE 404 C",
-"PANTONE Warm Gray 9 C",
-"PANTONE 402 C",
-"PANTONE 7529 C",
-"PANTONE 7528 C",
-"PANTONE Warm Gray 1 C"
-]
-},
-{
-"set": "portfolio",
-"title": "Sea oats and clouds",
-"src": "/img/pf/sea-oats-and-clouds-full.jpg",
-"w": 1512,
-"h": 2016,
-"alt": "Sea oats seen from below, bending against a deep blue sky with streaks of white cloud",
-"palette": [
-[
-"#222223",
-10
-],
-[
-"#00205b",
-9
-],
-[
-"#4f2c1d",
-7
-],
-[
-"#1c3775",
-17
-],
-[
-"#4a412a",
-6
-],
-[
-"#555025",
-3
-],
-[
-"#1d4f91",
-8
-],
-[
-"#8b4720",
-1
-],
-[
-"#7d622e",
-3
-],
-[
-"#4d6995",
-13
-],
-[
-"#6787b7",
-5
-],
-[
-"#b4875e",
-2
-],
-[
-"#7ba4db",
-7
-],
-[
-"#9bcbeb",
-3
-],
-[
-"#e9cda5",
-1
-],
-[
-"#e5e1e6",
-5
-]
-],
-"pms": [
-"PANTONE Neutral Black C",
-"PANTONE 281 C",
-"PANTONE 4625 C",
-"PANTONE 3597 C",
-"PANTONE 448 C",
-"PANTONE 5815 C",
-"PANTONE 7686 C",
-"PANTONE 1615 C",
-"PANTONE 7560 C",
-"PANTONE 2139 C",
-"PANTONE 7682 C",
-"PANTONE 2317 C",
-"PANTONE 659 C",
-"PANTONE 291 C",
-"PANTONE 4029 C",
-"PANTONE 663 C"
 ]
 },
 {
