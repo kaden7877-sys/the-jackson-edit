@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>map render</title>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>html,body{margin:0;background:#fff}#m{position:absolute;left:0;top:0}#out{position:absolute;left:0;top:1010px;font:12px monospace;white-space:pre-wrap;width:1500px}</style></head>
+<body><div id="m"></div><pre id="out">rendering…</pre>
+<script>
+const C = { land: '#f3eee5', res: '#efe8dc', water: '#9fc4d2', waterDeep: '#8fb9c9', wet: '#dfe5cf', green: '#d8e4c6', wood: '#cfdcbc',
+            sand: '#f5ead0', bld: '#ebe4d8', bldTop: '#f6f1e8', road: '#ffffff', roadCase: '#d8ccb6', minor: '#fdfbf7', path: '#e6dccb' };
+const lw = (a, b) => ['interpolate', ['exponential', 1.5], ['zoom'], 9, a, 16, b];
+const style = {
+  version: 8,
+  light: { anchor: 'viewport', color: '#fff8ee', intensity: .28, position: [1.2, 210, 40] },
+  sources: { omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } },
+  layers: [
+    { id: 'bg', type: 'background', paint: { 'background-color': C.land } },
+    { id: 'res', type: 'fill', source: 'omt', 'source-layer': 'landuse', filter: ['in', ['get', 'class'], ['literal', ['residential', 'suburb', 'neighbourhood']]], paint: { 'fill-color': C.res } },
+    { id: 'wood', type: 'fill', source: 'omt', 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'wood'], paint: { 'fill-color': C.wood, 'fill-opacity': .85 } },
+    { id: 'green', type: 'fill', source: 'omt', 'source-layer': 'landcover', filter: ['in', ['get', 'class'], ['literal', ['grass', 'farmland', 'scrub']]], paint: { 'fill-color': C.green, 'fill-opacity': .75 } },
+    { id: 'wet', type: 'fill', source: 'omt', 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'wetland'], paint: { 'fill-color': C.wet } },
+    { id: 'sand', type: 'fill', source: 'omt', 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'sand'], paint: { 'fill-color': C.sand } },
+    { id: 'park', type: 'fill', source: 'omt', 'source-layer': 'park', paint: { 'fill-color': C.green, 'fill-opacity': .8 } },
+    { id: 'water-edge', type: 'line', source: 'omt', 'source-layer': 'water', paint: { 'line-color': '#c3dbe3', 'line-width': lw(1, 6), 'line-blur': lw(1, 5) } },
+    { id: 'water', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': C.water, 'fill-antialias': true } },
+    { id: 'waterway', type: 'line', source: 'omt', 'source-layer': 'waterway', layout: { 'line-cap': 'round' }, paint: { 'line-color': C.water, 'line-width': lw(.6, 4) } },
+    { id: 'path', type: 'line', source: 'omt', 'source-layer': 'transportation', minzoom: 13, filter: ['in', ['get', 'class'], ['literal', ['path', 'track']]], paint: { 'line-color': C.path, 'line-width': lw(.3, 1.2), 'line-dasharray': [2, 1.5] } },
+    { id: 'minor-case', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['minor', 'service', 'tertiary']]],
+      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#e9e0d0', 'line-width': lw(.4, 7) } },
+    { id: 'minor', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['minor', 'service', 'tertiary']]],
+      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.minor, 'line-width': lw(.25, 5.5) } },
+    { id: 'major-case', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary']]],
+      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.roadCase, 'line-width': lw(1.2, 13) } },
+    { id: 'major', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary']]],
+      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.road, 'line-width': lw(.7, 10) } },
+    { id: 'bld', type: 'fill-extrusion', source: 'omt', 'source-layer': 'building', minzoom: 12.5,
+      paint: { 'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 6], 0, C.bld, 60, C.bldTop],
+               'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': .92 } },
+  ],
+};
+
+
+const VIEWS={
+ nyc:{c:[-74.0045,40.7478],z:14.1,pitch:52,bearing:29,spot:[-74.0048,40.7480]},
+ 'atlantic-beach':{c:[-81.405,30.333],z:14.1,pitch:52,bearing:-18},
+ nefl:{c:[-81.52,30.3],z:10.2,pitch:35,bearing:0}};
+const PTS={nyc:[['Chelsea',-73.9975,40.7445,'town'],['Hudson River',-74.0145,40.7505,'water'],['Hudson Yards',-74.0005,40.7540,'town'],['Meatpacking District',-74.0068,40.7405,'town']],
+ 'atlantic-beach':[['Dutton Island',-81.4135,30.3398,'x'],['Atlantic Beach',-81.3987,30.3344,'x']],
+ nefl:[['Pier',-81.3857,30.2858,'x']]};
+const q=new URLSearchParams(location.search),key=q.get('v')||'nyc',s=+(q.get('s')||1),v=VIEWS[key];
+const m=document.getElementById('m');m.style.width=800*s+'px';m.style.height=500*s+'px';
+const map=new maplibregl.Map({container:'m',style,center:v.c,zoom:v.z+Math.log2(s),pitch:v.pitch,bearing:v.bearing,maxPitch:70,interactive:false,attributionControl:false,fadeDuration:0,preserveDrawingBuffer:true});
+map.once('idle',()=>setTimeout(()=>{const b=map.getBounds();const pr=p=>{const x=map.project(p);return[+(x.x/s).toFixed(1),+(x.y/s).toFixed(1)]};
+const o={key,bounds:[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],spot:v.spot?pr(v.spot):null,labels:(PTS[key]||[]).map(([n,lo,la,k])=>{const p=pr([lo,la]);return[n,p[0],p[1],k,lo,la]}),center:v.c,zoom:v.z,pitch:v.pitch,w:800,h:500};
+document.getElementById('out').textContent='READY '+JSON.stringify(o)},600));
+</script></body></html>
