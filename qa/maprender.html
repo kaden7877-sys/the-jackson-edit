@@ -6,7 +6,7 @@ const O=document.getElementById('out');
 try{
 const {default:Pbf}=await import('https://esm.sh/pbf@3.2.1');
 const {VectorTile}=await import('https://esm.sh/@mapbox/vector-tile@1.3.1');
-const V={c:[-74.0045,40.7478],z:14.1,pitch:52,bearing:29};
+const V={c:[-74.0045,40.7478],z:+(new URLSearchParams(location.search).get('z')||14.1),pitch:+(new URLSearchParams(location.search).get('p')||0),bearing:29};
 const S=2,W=800*S,H=500*S,Z=V.z+Math.log2(S),ws=512*2**Z;
 const mx=lo=>(lo+180)/360*ws, my=la=>(1-Math.log(Math.tan(Math.PI/4+la*Math.PI/360))/Math.PI)/2*ws;
 const cx=mx(V.c[0]),cy=my(V.c[1]),a=-V.bearing*Math.PI/180,th=V.pitch*Math.PI/180,d=0.5/Math.tan(0.6435011087932844/2)*H;
