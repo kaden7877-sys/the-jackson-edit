@@ -1236,7 +1236,7 @@ html.y90 .mc,html.y90 .ixf{border-radius:0!important}
  .ix .sw{grid-column:3}
 }
 .ag{columns:3}
-@media (max-width:900px){.ag{columns:2}}
-@media (max-width:380px){.ag{columns:1}}
+@media (max-width:900px){.ag{columns:3;column-gap:14px}.ag .card{margin-bottom:14px}}
+@media (max-width:600px){.ag{columns:1}.ag .card{margin-bottom:18px}}
 html.y90 .ix-th{border-radius:0!important;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.ix-th img{transition:none}}
