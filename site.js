@@ -648,3 +648,10 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   try{for(var i=localStorage.length-1;i>=0;i--){var kk=localStorage.key(i);if(kk&&kk.indexOf('je-mc-')===0&&kk!==key)localStorage.removeItem(kk)}localStorage.setItem(key,JSON.stringify(p))}catch(_){}
   show(p)}).catch(function(){});
 })();
+
+/* r85 the home page is the portfolio now; old links to its sections go to /work */
+(function(){
+ if(!document.getElementById('stage'))return;
+ var h=location.hash.slice(1);
+ if(/^(prints|about|all|coastal-wildlife|marina|pet-portraits|black-and-white|horizons|archive)$/.test(h))location.replace('/work#'+h);
+})();
