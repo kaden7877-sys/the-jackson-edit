@@ -101,7 +101,7 @@ def mp(w, h): return f"{w*h/1e6:.1f}"
 
 NAV = '''<header class="nav" id="nav"><div class="nav-in glass">
  <a class="mark" href="/" aria-label="The Jackson Edit, home">The Jackson Edit</a>
- <nav class="links" id="links" aria-label="Main"><a href="/">Portfolio</a><a href="/work">Work</a><a href="/archive">Archive</a><a href="/photos">Index</a><a href="/postcard">Postcards</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+ <nav class="links" id="links" aria-label="Main"><a href="/">Portfolio</a><a href="/#prints">Work</a><a href="/archive">Archive</a><a href="/photos">Index</a><a href="/postcard">Postcards</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
  <a class="btn btn-glass sm" href="/contact">Say hello</a>
  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
 </div></header>'''
@@ -109,7 +109,7 @@ NAV = '''<header class="nav" id="nav"><div class="nav-in glass">
 FOOT = f'''<footer class="foot"><div class="wrap foot-in">
  <a class="mark" href="/"><span class="je" aria-hidden="true"></span>The Jackson Edit</a>
  <p>Fine art photography by Kaden Jackson · Atlantic Beach, Florida</p>
- <p class="foot-links"><a href="/">Portfolio</a><a href="/work">Work</a><a href="/archive">Archive</a><a href="/photos">Index</a><a href="/colors">Colors</a><a href="/postcard">Postcards</a><a href="/screensaver">Screensaver</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a><a class="quiet" href="{FAA}" target="_blank" rel="noopener">Prints ↗</a></p>
+ <p class="foot-links"><a href="/#prints">Work</a><a href="/archive">Archive</a><a href="/photos">Index</a><a href="/colors">Colors</a><a href="/postcard">Postcards</a><a href="/screensaver">Screensaver</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a><a class="quiet" href="{FAA}" target="_blank" rel="noopener">Prints ↗</a></p>
  <p class="sky" id="sky" hidden><i aria-hidden="true"></i><span></span></p>
  <p class="hits" id="hits" hidden>You are visitor <span class="odo" id="odo" aria-hidden="true"></span><span class="vh" id="hitn"></span></p>
  <p class="small">© Kaden Jackson. All photographs are protected by copyright. <a class="u" href="/licensing">Using a photo</a> · <a class="u" href="/faq">FAQ</a> · <a class="u" href="/press">Press</a></p>
@@ -541,7 +541,7 @@ sspage = head('Screensaver', 'Turn any screen into a slow show of photos from th
 write('screensaver.html', sspage)
 
 # ---------- sitemap ----------
-urls = [('/', '1.0', 'monthly'), ('/work', '0.9', 'monthly'), ('/postcard', '0.7', 'monthly'), ('/screensaver', '0.5', 'monthly'), ('/photos', '0.8', 'monthly'), ('/archive', '0.6', 'monthly'), ('/colors', '0.6', 'monthly'),('/notes/', '0.7', 'monthly'), ('/about', '0.7', 'yearly'),
+urls = [('/', '1.0', 'monthly'), ('/postcard', '0.7', 'monthly'), ('/screensaver', '0.5', 'monthly'), ('/photos', '0.8', 'monthly'), ('/archive', '0.6', 'monthly'), ('/colors', '0.6', 'monthly'),('/notes/', '0.7', 'monthly'), ('/about', '0.7', 'yearly'),
         ('/faq', '0.5', 'yearly'), ('/licensing', '0.4', 'yearly'), ('/press', '0.4', 'yearly'), ('/contact', '0.5', 'yearly')]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
 for u, pr, cf in urls: sm.append(f'  <url><loc>{SITE}{u}</loc><changefreq>{cf}</changefreq><priority>{pr}</priority></url>')
@@ -553,25 +553,23 @@ write('sitemap.xml', '\n'.join(sm) + '\n')
 
 # ---------- links from the home page and shared nav/footer ----------
 s = V
-wk = open(os.path.join(ROOT, 'work.html')).read()
 for r in order:
     if r['set'] == 'portfolio':
         s, k = re.subn(r'(<figure class="slide[^"]*"(?: data-mstart)? data-t=")(?:' + re.escape(e(r['orig_title'], quote=True)) + '|' + re.escape(e(r['title'], quote=True)) + r')("[^>]*?)(?: data-p="[^"]*")?(?: data-s="[^"]*")?( aria-hidden)', lambda m: m.group(1) + e(r['title'], quote=True) + m.group(2) + f' data-p="{r["url"]}" data-s="{e(r["story"], quote=True)}"' + m.group(3), s, count=1)
         assert k == 1, r['title']
         s = s.replace(f'alt="{e(r["orig_alt"], quote=True)}"', f'alt="{e(r["alt"], quote=True)}"', 1)
     else:
-        wk, k = re.subn(r'(<li class="card" data-tags="[^"]+")(?: data-p="[^"]*")?><a href="(?:' + re.escape(e(r['faa'], quote=True)) + '|' + re.escape(r['url']) + r')"[^>]*>',
-                       lambda m: f'{m.group(1)} data-p="{r["url"]}"><a href="{r["url"]}" aria-label="{e(r["title"])}: story and details">', wk, count=1)
+        s, k = re.subn(r'(<li class="card" data-tags="[^"]+")(?: data-p="[^"]*")?><a href="(?:' + re.escape(e(r['faa'], quote=True)) + '|' + re.escape(r['url']) + r')"[^>]*>',
+                       lambda m: f'{m.group(1)} data-p="{r["url"]}"><a href="{r["url"]}" aria-label="{e(r["title"])}: story and details">', s, count=1)
         assert k == 1, r['title']
-        wk = wk.replace(f'alt="{e(r["orig_alt"], quote=True)}"', f'alt="{e(r["alt"], quote=True)}"', 1)
-        wk = re.sub(r'(data-p="' + re.escape(r['url']) + r'"><a [^>]*>\s*<span class="ph[^"]*"[^>]*><img [^>]*?alt=")[^"]*(")', lambda m: m.group(1) + e(r['alt'], quote=True) + m.group(2), wk, count=1)
-        wk = re.sub(r'(data-p="' + re.escape(r['url']) + r'">.*?<span class="cap"><span><b>)[^<]*(</b>)', lambda m: m.group(1) + e(r['title'], quote=False) + m.group(2), wk, count=1, flags=re.S)
+        s = s.replace(f'alt="{e(r["orig_alt"], quote=True)}"', f'alt="{e(r["alt"], quote=True)}"', 1)
+        s = re.sub(r'(data-p="' + re.escape(r['url']) + r'"><a [^>]*>\s*<span class="ph[^"]*"[^>]*><img [^>]*?alt=")[^"]*(")', lambda m: m.group(1) + e(r['alt'], quote=True) + m.group(2), s, count=1)
+        s = re.sub(r'(data-p="' + re.escape(r['url']) + r'">.*?<span class="cap"><span><b>)[^<]*(</b>)', lambda m: m.group(1) + e(r['title'], quote=False) + m.group(2), s, count=1, flags=re.S)
 s = s.replace('<p id="rt" class="title"', '<p id="rt" class="title"')
 s = re.sub(r'<p class="title" id="rt" aria-live="polite">(?:<a[^>]*>)?([^<]*)(?:</a>)?</p>', lambda m: f'<p class="title" id="rt" aria-live="polite"><a id="rtl" href="{order[0]["url"]}">{m.group(1)}</a></p>', s, count=1)
-wk = wk.replace('Tap any photograph to see it larger.', 'Tap any photo for the story behind it.')
+s = s.replace('Tap any photograph to see it larger.', 'Tap any photo for the story behind it.')
 open(os.path.join(ROOT, 'index.html'), 'w').write(s)
-open(os.path.join(ROOT, 'work.html'), 'w').write(wk)
-for f in ['index.html', 'work.html', 'contact.html', 'thanks.html', '404.html']:
+for f in ['index.html', 'contact.html', 'thanks.html', '404.html']:
     p = os.path.join(ROOT, f); t = open(p).read()
     t = re.sub(r'<header class="nav" id="nav">.*?</header>', lambda m: NAV, t, count=1, flags=re.S)
     t = re.sub(r'<footer class="foot">.*?</footer>', lambda m: FOOT, t, count=1, flags=re.S)

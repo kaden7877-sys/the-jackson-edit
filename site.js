@@ -649,9 +649,3 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   show(p)}).catch(function(){});
 })();
 
-/* r85 the home page is the portfolio now; old links to its sections go to /work */
-(function(){
- if(!document.getElementById('stage'))return;
- var h=location.hash.slice(1);
- if(/^(prints|about|all|coastal-wildlife|marina|pet-portraits|black-and-white|horizons|archive)$/.test(h))location.replace('/work#'+h);
-})();
