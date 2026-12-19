@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>map render 2d</title>
 <style>html,body{margin:0;background:#fff}canvas{display:block}#out{font:12px monospace;white-space:pre-wrap;padding:6px}</style></head>
-<body><canvas id="c" width="1600" height="1000"></canvas><pre id="out">rendering…</pre>
+<body><canvas id="c" width="800" height="500"></canvas><pre id="out">rendering…</pre>
 <script type="module">
 const O=document.getElementById('out');
 try{
@@ -10,7 +10,8 @@ const V={c:[-74.0045,40.7478],z:14.1,pitch:52,bearing:29};
 const S=2,W=800*S,H=500*S,Z=V.z+Math.log2(S),ws=512*2**Z;
 const mx=lo=>(lo+180)/360*ws, my=la=>(1-Math.log(Math.tan(Math.PI/4+la*Math.PI/360))/Math.PI)/2*ws;
 const cx=mx(V.c[0]),cy=my(V.c[1]),a=-V.bearing*Math.PI/180,th=V.pitch*Math.PI/180,d=0.5/Math.tan(0.6435011087932844/2)*H;
-const P=(wx,wy)=>{let x=wx-cx,y=wy-cy;[x,y]=[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];const z=d-y*Math.sin(th);return[W/2+x*d/z,H/2+y*Math.cos(th)*d/z,d/z]};
+const q=new URLSearchParams(location.search),OX=+(q.get('ox')||0),OY=+(q.get('oy')||0);const yTop=-H*d/2/(d*Math.cos(th)-H/2*Math.sin(th));
+const P=(wx,wy)=>{let x=wx-cx,y=wy-cy;[x,y]=[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];if(y<yTop*1.25)y=yTop*1.25;const z=d-y*Math.sin(th);return[W/2+x*d/z-OX,H/2+y*Math.cos(th)*d/z-OY,d/z]};
 const C={land:'#f3eee5',res:'#efe8dc',water:'#9fc4d2',wet:'#dfe5cf',green:'#d8e4c6',wood:'#cfdcbc',sand:'#f5ead0',bld:'#ebe4d8',bldEdge:'#ddd3c3',road:'#ffffff',roadCase:'#d8ccb6',minor:'#fdfbf7',minorCase:'#e9e0d0',path:'#e6dccb'};
 const lw=(a,b)=>{const t=(Z-S/2-9+ (S>1?0:0))/(16-9);const zz=V.z;const f=(Math.pow(1.5,zz-9)-1)/(Math.pow(1.5,7)-1);return (a+(b-a)*f)*S};
 const tj=await (await fetch('https://tiles.openfreemap.org/planet')).json();const url=tj.tiles[0];
@@ -21,9 +22,9 @@ const tiles=[];for(let x=tx(lon0);x<=tx(lon1);x++)for(let y=ty(lat1);y<=ty(lat0)
 O.textContent='tiles '+tiles.length;
 const layers={};
 await Promise.all(tiles.map(async([x,y])=>{const r=await fetch(url.replace('{z}',TZ).replace('{x}',x).replace('{y}',y));const vt=new VectorTile(new Pbf(new Uint8Array(await r.arrayBuffer())));
- for(const ln in vt.layers){const L=vt.layers[ln];for(let i=0;i<L.length;i++){const f=L.feature(i);const g=f.loadGeometry();const ext=L.extent;
+ for(const ln in vt.layers){if(!['water','waterway','landcover','landuse','park','transportation','building'].includes(ln))continue;const L=vt.layers[ln];for(let i=0;i<L.length;i++){const f=L.feature(i);const g=f.loadGeometry();const ext=L.extent;
   const rings=g.map(r=>r.map(p=>[(x+p.x/ext)/n*ws,(y+p.y/ext)/n*ws]));(layers[ln]=layers[ln]||[]).push({t:f.type,p:f.properties,rings})}}}));
-const cv=document.getElementById('c'),g=cv.getContext('2d');g.fillStyle=C.land;g.fillRect(0,0,W,H);
+const cv=document.getElementById('c'),g=cv.getContext('2d');g.fillStyle=C.land;g.fillRect(0,0,800,500);
 const path=rings=>{g.beginPath();for(const r of rings){r.forEach((p,i)=>{const q=P(p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])})}};
 const fill=(ln,test,col,al=1)=>{g.globalAlpha=al;g.fillStyle=col;for(const f of layers[ln]||[])if(f.t===3&&test(f.p)){path(f.rings);g.fill('evenodd')}g.globalAlpha=1};
 const line=(ln,test,col,w,dash)=>{g.strokeStyle=col;g.lineCap='round';g.lineJoin='round';g.setLineDash(dash||[]);for(const f of layers[ln]||[])if(f.t===2&&test(f.p)){const s=P(f.rings[0][0][0],f.rings[0][0][1])[2];g.lineWidth=Math.max(.5,w*s);path(f.rings);g.stroke()}g.setLineDash([])};
