@@ -2501,6 +2501,257 @@
 ]
 },
 {
+"set": "portfolio",
+"title": "From the pier",
+"src": "/img/pf/from-the-pier-full.jpg",
+"w": 2576,
+"h": 1717,
+"alt": "Looking down the beach from a pier under a torn teal shade cloth, with a kite line, people on the sand and tall buildings in the distance",
+"palette": [
+[
+"#222223",
+17
+],
+[
+"#003a40",
+6
+],
+[
+"#653024",
+1
+],
+[
+"#5a4522",
+2
+],
+[
+"#006269",
+5
+],
+[
+"#385e9d",
+4
+],
+[
+"#7d622e",
+1
+],
+[
+"#426da9",
+5
+],
+[
+"#7e6a5d",
+21
+],
+[
+"#007a99",
+1
+],
+[
+"#ad6433",
+2
+],
+[
+"#517db9",
+8
+],
+[
+"#7e7e82",
+6
+],
+[
+"#7d9bc1",
+11
+],
+[
+"#bd9b60",
+1
+],
+[
+"#98a4ae",
+12
+]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 2217 C",
+"PANTONE 483 C",
+"PANTONE 7553 C",
+"PANTONE 7715 C",
+"PANTONE 7684 C",
+"PANTONE 7560 C",
+"PANTONE 7683 C",
+"PANTONE 4272 C",
+"PANTONE 6132 C",
+"PANTONE 7566 C",
+"PANTONE 4150 C",
+"PANTONE 4278 C",
+"PANTONE 652 C",
+"PANTONE 7562 C",
+"PANTONE 7543 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Fire escapes",
+"src": "/img/pf/fire-escapes-full.jpg",
+"w": 1717,
+"h": 2576,
+"alt": "Sepia photo of an old brick apartment building with arched windows and black iron fire escapes",
+"palette": [
+[
+"#2d2926",
+18
+],
+[
+"#3d3935",
+15
+],
+[
+"#5e5047",
+3
+],
+[
+"#58534b",
+12
+],
+[
+"#696158",
+9
+],
+[
+"#776e64",
+11
+],
+[
+"#83786f",
+9
+],
+[
+"#9d968d",
+10
+],
+[
+"#b7a99a",
+4
+],
+[
+"#c5b9ac",
+2
+],
+[
+"#d7d2cb",
+6
+]
+],
+"pms": [
+"PANTONE Black C",
+"PANTONE Black 7 C",
+"PANTONE 2335 C",
+"PANTONE 4230 C",
+"PANTONE 405 C",
+"PANTONE 404 C",
+"PANTONE Warm Gray 9 C",
+"PANTONE 402 C",
+"PANTONE 7529 C",
+"PANTONE 7528 C",
+"PANTONE Warm Gray 1 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Sea oats and clouds",
+"src": "/img/pf/sea-oats-and-clouds-full.jpg",
+"w": 1512,
+"h": 2016,
+"alt": "Sea oats seen from below, bending against a deep blue sky with streaks of white cloud",
+"palette": [
+[
+"#222223",
+10
+],
+[
+"#00205b",
+9
+],
+[
+"#4f2c1d",
+7
+],
+[
+"#1c3775",
+17
+],
+[
+"#4a412a",
+6
+],
+[
+"#555025",
+3
+],
+[
+"#1d4f91",
+8
+],
+[
+"#8b4720",
+1
+],
+[
+"#7d622e",
+3
+],
+[
+"#4d6995",
+13
+],
+[
+"#6787b7",
+5
+],
+[
+"#b4875e",
+2
+],
+[
+"#7ba4db",
+7
+],
+[
+"#9bcbeb",
+3
+],
+[
+"#e9cda5",
+1
+],
+[
+"#e5e1e6",
+5
+]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 281 C",
+"PANTONE 4625 C",
+"PANTONE 3597 C",
+"PANTONE 448 C",
+"PANTONE 5815 C",
+"PANTONE 7686 C",
+"PANTONE 1615 C",
+"PANTONE 7560 C",
+"PANTONE 2139 C",
+"PANTONE 7682 C",
+"PANTONE 2317 C",
+"PANTONE 659 C",
+"PANTONE 291 C",
+"PANTONE 4029 C",
+"PANTONE 663 C"
+]
+},
+{
 "set": "work",
 "title": "Two pelicans soaring",
 "src": "/img/two-pelicans-soaring.jpg",

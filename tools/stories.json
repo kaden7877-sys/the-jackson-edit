@@ -270,5 +270,23 @@
   "collection": "Archive",
   "orig": "IMG_3834-Prompt.jpg",
   "story": "A palm leaning into the wind on a gray day, with the islands across the water."
+ },
+ "/img/pf/from-the-pier-full.jpg": {
+  "slug": "from-the-pier",
+  "collection": "Archive",
+  "orig": "IMG_0376.jpg",
+  "story": "Down the beach from the pier, with a kite line cutting across the sky."
+ },
+ "/img/pf/fire-escapes-full.jpg": {
+  "slug": "fire-escapes",
+  "collection": "Archive",
+  "orig": "IMG_4792-Topaz-Gigapixel-2X.jpg",
+  "story": "An old brick building, all windows and fire escapes."
+ },
+ "/img/pf/sea-oats-and-clouds-full.jpg": {
+  "slug": "sea-oats-and-clouds",
+  "collection": "Archive",
+  "orig": "IMG_0247.jpg",
+  "story": "Looking up through the sea oats at a sky full of streaky clouds."
  }
 }
