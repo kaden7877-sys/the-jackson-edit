@@ -482,6 +482,11 @@
  "IMG_0292.jpg": {
   "camera": "Canon EOS Rebel T3i",
   "lens": "EF 75–300mm f/4–5.6 IS USM",
+  "fl": 300,
+  "fl35": 480,
+  "shutter": "1/500",
+  "f": 5.6,
+  "iso": 250,
   "date": "2026:12:03 12:44:07"
  },
  "IMG_0376.jpg": {

@@ -201,9 +201,13 @@
  },
  "tabby-in-the-light": {
   "title": "Equis in the light",
-  "alt": "Black and white photo of Equis, a tabby cat, lying down and looking up into a patch of sunlight"
+  "alt": "Black and white photo of Equis, a tabby cat, lying down and looking up into a patch of sunlight",
+  "place": "Atlantic Beach, FL"
  },
  "sea-oats-and-clouds": {
   "place": "Atlantic Beach, FL"
+ },
+ "red-berries": {
+  "place": "Dutton Island, Atlantic Beach, FL"
  }
 }
