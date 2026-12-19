@@ -16,7 +16,9 @@
    links.appendChild(b);
    function set(v,say){on=v;d.documentElement.classList.toggle('dispo-on',v);b.setAttribute('aria-pressed',v);try{v?localStorage.setItem(K,'1'):localStorage.removeItem(K)}catch(_){}
     if(say){var t=d.createElement('div');t.className='shk glass';t.setAttribute('role','status');t.textContent=v?'Disposable camera on. 27 exposures left.':'Back to the real camera.';d.body.appendChild(t);setTimeout(function(){t.remove()},1900)}}
-   if(on)set(true);b.addEventListener('click',function(){set(!on,true)})})();
+   if(on)set(true);b.addEventListener('click',function(){set(!on,true);
+    /* close the menu so the new look is right there to see */
+    setTimeout(function(){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')},420)})})();
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus()}});
  }
 

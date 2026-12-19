@@ -1240,3 +1240,6 @@ html.y90 .mc,html.y90 .ixf{border-radius:0!important}
 @media (max-width:600px){.ag{columns:1}.ag .card{margin-bottom:18px}}
 html.y90 .ix-th{border-radius:0!important;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.ix-th img{transition:none}}
+
+/* r87 toasts stay on one line */
+.shk{white-space:nowrap;max-width:calc(100vw - 32px);line-height:1.2;text-overflow:ellipsis;overflow:hidden}
