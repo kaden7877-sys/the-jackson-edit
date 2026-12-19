@@ -469,10 +469,21 @@ for pg in C.pages(facts, order, cams):
 # ---------- postcard page ----------
 LETTER = {'Atlantic Beach, FL': 'Atlantic Beach', 'U.S. Virgin Islands': 'the Virgin Islands', 'St. John, U.S. Virgin Islands': 'St. John',
           'Mayport, FL': 'Mayport', 'Jacksonville, FL': 'Jacksonville', 'Northeast Florida': 'Florida', 'Manitou Springs, CO': 'Manitou Springs'}
+def lstar(h):
+    """CIELAB lightness of a hex color, 0 (black) to 100 (white)"""
+    def lin(v):
+        v /= 255; return v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+    Y = .2126729 * lin(int(h[1:3], 16)) + .7151522 * lin(int(h[3:5], 16)) + .072175 * lin(int(h[5:7], 16))
+    return 116 * (Y ** (1 / 3) if Y > 216 / 24389 else (24389 / 27 * Y + 16) / 116) - 16
 def main_pms(r):
-    """the Pantone chip that covers the most of the photo"""
-    best = max(((p, c, nm) for (c, p), nm in zip(r['palette'], r['pms']) if pms_ok(nm)), default=None)
-    return [best[2][8:], best[1]] if best else None
+    """the photo's main color, as the eye reads it: its standout color (the yellow of the mums, the red of the seed pods),
+    or for black and white and quiet photos the main mid-tone, never the deep shadows"""
+    items = [(c, p, nm) for (c, p), nm in zip(r['palette'], r['pms']) if pms_ok(nm)]
+    if not items: return None
+    vivid = [t for t in items if chroma(t[0]) >= 18 and t[1] >= 1.5 and 20 <= lstar(t[0]) <= 92]
+    if vivid: best = max(vivid, key=lambda t: (t[1] ** .6) * chroma(t[0]))
+    else: best = max([t for t in items if 25 <= lstar(t[0]) <= 85] or items, key=lambda t: t[1])
+    return [best[2][8:], best[0]]
 def shot(r):
     w = when(r['x']) if r['x'] else None
     return w['d'].strftime('%B %Y') if w else ''
