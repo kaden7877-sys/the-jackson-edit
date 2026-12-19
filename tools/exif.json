@@ -468,5 +468,15 @@
   "f": 2.2,
   "iso": 32,
   "date": "2026:12:11 11:56:28"
+ },
+ "IMG_3834-Prompt.jpg": {
+  "camera": "iPhone 17 Pro Max",
+  "lens": "iPhone 17 Pro Max main camera",
+  "fl": 6.76,
+  "fl35": 24,
+  "shutter": "1/1600",
+  "f": 1.8,
+  "iso": 64,
+  "date": "2026:08:15 18:08:56"
  }
 }

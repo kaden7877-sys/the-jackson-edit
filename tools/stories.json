@@ -264,5 +264,11 @@
   "collection": "Horizons",
   "orig": "CRW_8246",
   "story": "A storm rolling in over the marsh, with the last bit of light sneaking out underneath."
+ },
+ "/img/pf/palm-in-the-wind-full.jpg": {
+  "slug": "palm-in-the-wind",
+  "collection": "Archive",
+  "orig": "IMG_3834-Prompt.jpg",
+  "story": "A palm leaning into the wind on a gray day, with the islands across the water."
  }
 }

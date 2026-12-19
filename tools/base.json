@@ -2409,6 +2409,98 @@
 ]
 },
 {
+"set": "portfolio",
+"title": "Palm in the wind",
+"src": "/img/pf/palm-in-the-wind-full.jpg",
+"w": 3584,
+"h": 4779,
+"alt": "A lone palm tree blowing in the wind on a rocky shore, with rough water and islands under a stormy purple sky",
+"palette": [
+[
+"#222223",
+10
+],
+[
+"#26213f",
+1
+],
+[
+"#3f2021",
+15
+],
+[
+"#332f21",
+2
+],
+[
+"#4f2c1d",
+8
+],
+[
+"#01426a",
+2
+],
+[
+"#3b4559",
+6
+],
+[
+"#524727",
+1
+],
+[
+"#3e6991",
+3
+],
+[
+"#6b74ac",
+3
+],
+[
+"#758cc0",
+11
+],
+[
+"#8094dd",
+4
+],
+[
+"#90a5db",
+13
+],
+[
+"#a5b0e3",
+3
+],
+[
+"#a7c6ed",
+5
+],
+[
+"#becae9",
+13
+]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 4147 C",
+"PANTONE 4975 C",
+"PANTONE Black 2 C",
+"PANTONE 4625 C",
+"PANTONE 7694 C",
+"PANTONE 2379 C",
+"PANTONE 449 C",
+"PANTONE 2160 C",
+"PANTONE 6090 C",
+"PANTONE 2135 C",
+"PANTONE 7452 C",
+"PANTONE 6099 C",
+"PANTONE 2113 C",
+"PANTONE 2717 C",
+"PANTONE 2120 C"
+]
+},
+{
 "set": "work",
 "title": "Two pelicans soaring",
 "src": "/img/two-pelicans-soaring.jpg",
