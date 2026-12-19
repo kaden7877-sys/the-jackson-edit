@@ -504,8 +504,10 @@
   "shutter": "1/1600",
   "f": 4.5,
   "iso": 800,
-  "date": "2026:04:19",
-  "lens": "EF 17–40mm f/4L USM"
+  "date": "2026:04:19 13:00:00",
+  "lens": "EF-S 18–55mm f/3.5–5.6 IS II",
+  "fl": 34,
+  "fl35": 54
  },
  "IMG_0247.jpg": {
   "camera": "iPhone 17 Pro Max",
