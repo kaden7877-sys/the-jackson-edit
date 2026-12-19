@@ -7,18 +7,29 @@
  if(menu){
   menu.addEventListener('click',function(){var o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu')});
   links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
-  /* r41 disposable camera look: a switch that only lives inside the three-line menu */
-  (function(){var K='je-dispo',on=false;try{on=localStorage.getItem(K)==='1'}catch(_){}
+  /* r41 disposable camera look; r88: much stronger look, a flash, a film counter, and a footer switch for tablets and computers */
+  (function(){var K='je-dispo',KN='je-dispo-n',on=false,n=27;try{on=localStorage.getItem(K)==='1';n=+localStorage.getItem(KN)||27}catch(_){}
    var dt=new Date(),ds=(dt.getMonth()+1)+' '+dt.getDate()+" '"+String(dt.getFullYear()).slice(2);
    d.documentElement.style.setProperty('--ds','"'+ds+'"');
+   var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="12" rx="2"/><circle cx="14" cy="12.5" r="3.3"/><rect x="4.8" y="8.6" width="4" height="2.4" rx=".6"/><path d="M17.5 6.5V5h2.4v1.5"/></svg>';
    var b=d.createElement('button');b.type='button';b.className='dispo';b.setAttribute('aria-pressed',on);
-   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="12" rx="2"/><circle cx="14" cy="12.5" r="3.3"/><rect x="4.8" y="8.6" width="4" height="2.4" rx=".6"/><path d="M17.5 6.5V5h2.4v1.5"/></svg><span>Disposable camera</span><i class="dsw" aria-hidden="true"></i>';
+   b.innerHTML=ICON+'<span>Disposable camera</span><i class="dsw" aria-hidden="true"></i>';
    links.appendChild(b);
-   function set(v,say){on=v;d.documentElement.classList.toggle('dispo-on',v);b.setAttribute('aria-pressed',v);try{v?localStorage.setItem(K,'1'):localStorage.removeItem(K)}catch(_){}
-    if(say){var t=d.createElement('div');t.className='shk glass';t.setAttribute('role','status');t.textContent=v?'Disposable camera on. 27 exposures left.':'Back to the real camera.';d.body.appendChild(t);setTimeout(function(){t.remove()},1900)}}
-   if(on)set(true);b.addEventListener('click',function(){set(!on,true);
-    /* close the menu so the new look is right there to see */
-    setTimeout(function(){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')},420)})})();
+   var fb=d.getElementById('fdispo'),ctr=null;
+   function counter(){if(!ctr){ctr=d.createElement('div');ctr.className='dctr';ctr.setAttribute('aria-hidden','true');d.body.appendChild(ctr)}ctr.innerHTML='<b>'+(n<10?'0':'')+n+'</b><i>exp</i>'}
+   function save(){try{localStorage.setItem(KN,String(n))}catch(_){}}
+   function toast(t){var x=d.createElement('div');x.className='shk glass';x.setAttribute('role','status');x.textContent=t;d.body.appendChild(x);setTimeout(function(){x.remove()},1900)}
+   function flash(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var f=d.createElement('div');f.className='dflash';f.setAttribute('aria-hidden','true');d.body.appendChild(f);setTimeout(function(){f.remove()},700)}
+   function set(v,say){on=v;d.documentElement.classList.toggle('dispo-on',v);b.setAttribute('aria-pressed',v);if(fb)fb.setAttribute('aria-pressed',v);
+    try{v?localStorage.setItem(K,'1'):localStorage.removeItem(K)}catch(_){}
+    if(v){counter()}else if(ctr){ctr.remove();ctr=null}
+    if(say){if(v)flash();toast(v?'Disposable camera on. '+n+' exposures left.':'Back to the real camera.')}}
+   /* each new page with it on uses up one exposure; at the end of the roll, a fresh one */
+   if(on){n=n-1;if(n<1){n=27;setTimeout(function(){toast('Out of film. Loaded a new roll.')},600)}save();set(true)}
+   function flip(){set(!on,true)}
+   b.addEventListener('click',function(){flip();setTimeout(function(){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')},420)});
+   if(fb){fb.hidden=false;fb.addEventListener('click',flip)}
+  })();
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus()}});
  }
 
