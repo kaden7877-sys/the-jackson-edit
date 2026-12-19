@@ -501,5 +501,15 @@
   "iso": 800,
   "date": "2026:04:19",
   "lens": "EF 17–40mm f/4L USM"
+ },
+ "IMG_0247.jpg": {
+  "camera": "iPhone 17 Pro Max",
+  "lens": "iPhone 17 Pro Max ultra wide camera",
+  "fl": 2.22,
+  "fl35": 14,
+  "shutter": "1/1400",
+  "f": 2.2,
+  "iso": 20,
+  "date": "2026:10:01 12:41:00"
  }
 }
