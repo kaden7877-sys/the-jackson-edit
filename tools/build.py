@@ -47,6 +47,20 @@ for p in base:
     r['url'] = f"/photo/{r['slug']}"
     photos.append(r)
 
+# ---------- small copies of each photo: square thumbs for the Index, medium for the Archive ----------
+def small(r, kind):
+    """/img/thumb/<slug>.webp (160px square) or /img/md/<slug>.webp (900px long edge); made once, kept in the repo"""
+    rel = f'/img/{kind}/{r["slug"]}.webp'; out = ROOT + rel
+    if not os.path.exists(out):
+        try:
+            from PIL import Image, ImageOps
+            im = Image.open(ROOT + r['src']); im = ImageOps.exif_transpose(im).convert('RGB')
+            im = ImageOps.fit(im, (160, 160), Image.LANCZOS) if kind == 'thumb' else (im.thumbnail((900, 900), Image.LANCZOS) or im)
+            os.makedirs(os.path.dirname(out), exist_ok=True); im.save(out, 'WEBP', quality=80 if kind == 'thumb' else 82, method=6)
+        except Exception as ex:
+            print('could not make', rel, ex); return r['src']
+    return rel
+
 # ---------- helpers ----------
 def tod(h, m):
     t = h + m / 60
@@ -87,7 +101,7 @@ def mp(w, h): return f"{w*h/1e6:.1f}"
 
 NAV = '''<header class="nav" id="nav"><div class="nav-in glass">
  <a class="mark" href="/" aria-label="The Jackson Edit, home">The Jackson Edit</a>
- <nav class="links" id="links" aria-label="Main"><a href="/#portfolio">Portfolio</a><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/postcard">Postcards</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+ <nav class="links" id="links" aria-label="Main"><a href="/#portfolio">Portfolio</a><a href="/#prints">Work</a><a href="/archive">Archive</a><a href="/photos">Index</a><a href="/postcard">Postcards</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
  <a class="btn btn-glass sm" href="/contact">Say hello</a>
  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
 </div></header>'''
@@ -95,7 +109,7 @@ NAV = '''<header class="nav" id="nav"><div class="nav-in glass">
 FOOT = f'''<footer class="foot"><div class="wrap foot-in">
  <a class="mark" href="/"><span class="je" aria-hidden="true"></span>The Jackson Edit</a>
  <p>Fine art photography by Kaden Jackson · Atlantic Beach, Florida</p>
- <p class="foot-links"><a href="/#prints">Work</a><a href="/photos">Index</a><a href="/colors">Colors</a><a href="/postcard">Postcards</a><a href="/screensaver">Screensaver</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a><a class="quiet" href="{FAA}" target="_blank" rel="noopener">Prints ↗</a></p>
+ <p class="foot-links"><a href="/#prints">Work</a><a href="/archive">Archive</a><a href="/photos">Index</a><a href="/colors">Colors</a><a href="/postcard">Postcards</a><a href="/screensaver">Screensaver</a><a href="/notes/">Notes</a><a href="/about">About</a><a href="/contact">Contact</a><a class="quiet" href="{FAA}" target="_blank" rel="noopener">Prints ↗</a></p>
  <p class="sky" id="sky" hidden><i aria-hidden="true"></i><span></span></p>
  <p class="hits" id="hits" hidden>You are visitor <span class="odo" id="odo" aria-hidden="true"></span><span class="vh" id="hitn"></span></p>
  <p class="small">© Kaden Jackson. All photographs are protected by copyright. <a class="u" href="/licensing">Using a photo</a> · <a class="u" href="/faq">FAQ</a> · <a class="u" href="/press">Press</a></p>
@@ -351,7 +365,7 @@ for i, r in enumerate(order):
     meta = ' · '.join(filter(None, [r['collection'], r.get('place'), (x or {}).get('camera'), w['month'] if w else None, pms_label(r)]))
     cam, lens = (x or {}).get('camera'), (x or {}).get('lens')
     gear = (f' data-cam="{C.gear_slug(cam)}"' if cam else '') + (f' data-lens="{C.gear_slug(lens)}"' if lens else '')
-    items.append(f'<li class="rv"{gear}><a href="{r["url"]}"><span class="ix-n">{i+1:02d}</span><span class="ix-t"><b>{e(r["title"])}</b><i>{e(meta)}</i></span>{swatches(r["palette"])}</a></li>')
+    items.append(f'<li class="rv"{gear}><a href="{r["url"]}"><span class="ix-n">{i+1:02d}</span><span class="ix-th"><img src="{small(r, "thumb")}" width="80" height="80" alt="" loading="lazy" decoding="async"></span><span class="ix-t"><b>{e(r["title"])}</b><i>{e(meta)}</i></span>{swatches(r["palette"])}</a></li>')
 cams = Counter((r['x'] or {}).get('camera') for r in order if r['x'])
 
 dated = [when(r['x']) for r in order if r['x'] and r['x'].get('date')]
@@ -365,6 +379,24 @@ idx = head('Index of photographs', f'Every photo on The Jackson Edit, with where
 </main>
 ''' + tail()
 write('photos.html', idx)
+
+# ---------- the archive ----------
+arch = [r for r in order if r['collection'] == 'Archive']
+def acard(r):
+    md = small(r, 'md'); k = 900 / max(r['w'], r['h']); w, h = round(r['w'] * min(1, k)), round(r['h'] * min(1, k))
+    bg = sorted(r['palette'], key=lambda t: -t[1])[0][0]; x = r['x']; wn = when(x) if x else None
+    sub = ' · '.join(filter(None, [r.get('place'), wn['d'].strftime('%B %Y') if wn else None]))
+    return (f'<li class="card rv"><a href="{r["url"]}" aria-label="{e(r["title"])}: story and details"><span class="ph" style="aspect-ratio:{r["w"]}/{r["h"]};background-color:{bg}">'
+            f'<img src="{md}" width="{w}" height="{h}" alt="{e(r["alt"])}" loading="lazy" decoding="async"></span>'
+            f'<span class="cap"><span><b>{e(r["title"])}</b><i>{e(sub)}</i></span></span></a></li>')
+apage = head('Archive', 'Older photos and odds and ends by Kaden Jackson: flowers, cactus, donkeys and more.', '/archive', arch[0]['src'] if arch else '/img/share.jpg') + f'''<main id="main" class="wrap lst">
+<header class="lst-head"><p class="eyebrow">Archive</p><h1>From the <em>archive</em>.</h1>
+<p>Older shots and odds and ends that don't fit anywhere else. Flowers, a cactus, a couple of donkeys. Tap one for the story.</p></header>
+<ul class="grid ag">{''.join(acard(r) for r in arch)}</ul>
+<p class="more rv">Everything else is in the <a class="u" href="/photos">Index</a>.</p>
+</main>
+''' + tail()
+write('archive.html', apage)
 
 # ---------- every color ----------
 import colorsys
@@ -509,7 +541,7 @@ sspage = head('Screensaver', 'Turn any screen into a slow show of photos from th
 write('screensaver.html', sspage)
 
 # ---------- sitemap ----------
-urls = [('/', '1.0', 'monthly'), ('/postcard', '0.7', 'monthly'), ('/screensaver', '0.5', 'monthly'), ('/photos', '0.8', 'monthly'), ('/colors', '0.6', 'monthly'),('/notes/', '0.7', 'monthly'), ('/about', '0.7', 'yearly'),
+urls = [('/', '1.0', 'monthly'), ('/postcard', '0.7', 'monthly'), ('/screensaver', '0.5', 'monthly'), ('/photos', '0.8', 'monthly'), ('/archive', '0.6', 'monthly'), ('/colors', '0.6', 'monthly'),('/notes/', '0.7', 'monthly'), ('/about', '0.7', 'yearly'),
         ('/faq', '0.5', 'yearly'), ('/licensing', '0.4', 'yearly'), ('/press', '0.4', 'yearly'), ('/contact', '0.5', 'yearly')]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
 for u, pr, cf in urls: sm.append(f'  <url><loc>{SITE}{u}</loc><changefreq>{cf}</changefreq><priority>{pr}</priority></url>')
