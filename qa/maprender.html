@@ -39,6 +39,6 @@ line('transportation',cl(['minor','service','tertiary']),C.minor,lw(.25,5.5));
 line('transportation',cl(['motorway','trunk','primary','secondary']),C.roadCase,lw(1.2,13));
 line('transportation',cl(['motorway','trunk','primary','secondary']),C.road,lw(.7,10));
 g.globalAlpha=.92;g.fillStyle=C.bld;g.strokeStyle=C.bldEdge;g.lineWidth=.6;for(const f of layers.building||[])if(f.t===3){path(f.rings);g.fill('evenodd');g.stroke()}g.globalAlpha=1;
-O.textContent='READY tiles '+tiles.length+' layers '+Object.keys(layers).join(',');
+const cnt={};for(const k in layers){const t={};for(const f of layers[k])t[f.t]=(t[f.t]||0)+1;cnt[k]=t}O.textContent='READY '+JSON.stringify(cnt)+' wsample '+JSON.stringify((layers.water||[]).slice(0,3).map(f=>[f.p,f.rings.length,f.rings[0]&&f.rings[0].length]));
 }catch(e){O.textContent='ERR '+e.message}
 </script></body></html>
