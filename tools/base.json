@@ -897,62 +897,62 @@
 {
 "set": "portfolio",
 "title": "Storm over the marsh",
-"src": "/img/pf/marsh-3088.webp",
-"w": 3088,
-"h": 2056,
+"src": "/img/pf/marsh-full.jpg",
+"w": 3072,
+"h": 2048,
 "alt": "Dark storm clouds and a glowing sunset over a quiet marsh with a small dock",
 "palette": [
 [
-"#222223",
-42
+"#212322",
+29
 ],
 [
-"#393d47",
-8
+"#212721",
+11
 ],
 [
-"#3b4559",
+"#253746",
+10
+],
+[
+"#47555d",
+11
+],
+[
+"#53565a",
+6
+],
+[
+"#646566",
 7
 ],
 [
-"#4b4f54",
+"#6a7883",
+5
+],
+[
+"#8c8279",
 4
 ],
 [
-"#4f5a6b",
+"#97999b",
 8
 ],
 [
-"#716d6e",
-8
-],
-[
-"#676f7f",
-2
-],
-[
-"#968c83",
-3
-],
-[
-"#949fac",
-2
-],
-[
-"#d9b48f",
+"#cda786",
 1
 ],
 [
-"#bbbcbc",
-7
+"#c5b9ac",
+5
 ],
 [
-"#e7ceb5",
-4
+"#debc8b",
+1
 ],
 [
-"#d7d2cb",
-3
+"#dfd1a7",
+1
 ],
 [
 "#efd19f",
@@ -968,19 +968,19 @@
 ]
 ],
 "pms": [
-"PANTONE Neutral Black C",
-"PANTONE 4140 C",
-"PANTONE 2379 C",
-"PANTONE 7540 C",
-"PANTONE 4139 C",
-"PANTONE 4292 C",
-"PANTONE 4129 C",
-"PANTONE Warm Gray 7 C",
-"PANTONE 6218 C",
-"PANTONE 727 C",
-"PANTONE Cool Gray 4 C",
-"PANTONE 2309 C",
-"PANTONE Warm Gray 1 C",
+"PANTONE 419 C",
+"PANTONE Black 3 C",
+"PANTONE 7546 C",
+"PANTONE 6224 C",
+"PANTONE Cool Gray 11 C",
+"PANTONE 4195 C",
+"PANTONE 6221 C",
+"PANTONE Warm Gray 8 C",
+"PANTONE Cool Gray 7 C",
+"PANTONE 2311 C",
+"PANTONE 7528 C",
+"PANTONE 3596 C",
+"PANTONE 7500 C",
 "PANTONE 155 C",
 "PANTONE 7499 C",
 "PANTONE 6190 C"
@@ -1695,6 +1695,717 @@
 "PANTONE 1355 C",
 "PANTONE 2005 C",
 "PANTONE 7499 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Surf fisherman",
+"src": "/img/pf/surf-fisherman-full.jpg",
+"w": 2560,
+"h": 1707,
+"alt": "Silhouette of a man surf fishing at first light beside a folding chair and cooler, with a tall golden cloud over the ocean",
+"palette": [
+[
+"#222223",
+13
+],
+[
+"#505250",
+7
+],
+[
+"#6e6259",
+15
+],
+[
+"#727563",
+9
+],
+[
+"#8b7c5e",
+21
+],
+[
+"#94795d",
+4
+],
+[
+"#859587",
+8
+],
+[
+"#919388",
+10
+],
+[
+"#a09074",
+2
+],
+[
+"#af8c62",
+5
+],
+[
+"#a89968",
+1
+],
+[
+"#c39367",
+1
+],
+[
+"#b2a384",
+2
+],
+[
+"#d6a461",
+1
+],
+[
+"#ceb47e",
+1
+],
+[
+"#efbe7d",
+1
+]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 6216 C",
+"PANTONE Warm Gray 11 C",
+"PANTONE 4222 C",
+"PANTONE 2326 C",
+"PANTONE 7504 C",
+"PANTONE 4192 C",
+"PANTONE 415 C",
+"PANTONE 2325 C",
+"PANTONE 6009 C",
+"PANTONE 7503 C",
+"PANTONE 2313 C",
+"PANTONE 2324 C",
+"PANTONE 7509 C",
+"PANTONE 4022 C",
+"PANTONE 156 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Dinner outside",
+"src": "/img/pf/dinner-outside-full.jpg",
+"w": 3316,
+"h": 4422,
+"alt": "A plate of fried rice topped with grilled fish, sesame seeds and sauce, with a lime wedge and two drinks in the evening sun",
+"palette": [
+[
+"#212322",
+20
+],
+[
+"#3d441e",
+14
+],
+[
+"#623b2a",
+10
+],
+[
+"#555025",
+3
+],
+[
+"#963821",
+1
+],
+[
+"#59621d",
+2
+],
+[
+"#946037",
+5
+],
+[
+"#7e6a5d",
+12
+],
+[
+"#8f7e35",
+3
+],
+[
+"#b67233",
+3
+],
+[
+"#e35205",
+1
+],
+[
+"#4c9fc8",
+1
+],
+[
+"#dc8633",
+1
+],
+[
+"#bc9e7a",
+6
+],
+[
+"#c1c6c8",
+15
+],
+[
+"#efd19f",
+4
+]
+],
+"pms": [
+"PANTONE 419 C",
+"PANTONE 5747 C",
+"PANTONE 477 C",
+"PANTONE 5815 C",
+"PANTONE 174 C",
+"PANTONE 378 C",
+"PANTONE 4635 C",
+"PANTONE 4272 C",
+"PANTONE 7768 C",
+"PANTONE 7572 C",
+"PANTONE 166 C",
+"PANTONE 2389 C",
+"PANTONE 7413 C",
+"PANTONE 6008 C",
+"PANTONE 428 C",
+"PANTONE 155 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Heron on the rail",
+"src": "/img/pf/heron-on-the-rail-full.jpg",
+"w": 2450,
+"h": 3685,
+"alt": "A dark heron standing on a sunlit wooden boardwalk railing",
+"palette": [
+[
+"#222223",
+22
+],
+[
+"#0c2340",
+4
+],
+[
+"#252a36",
+13
+],
+[
+"#51284f",
+1
+],
+[
+"#01426a",
+1
+],
+[
+"#3d441e",
+9
+],
+[
+"#454142",
+6
+],
+[
+"#5a4522",
+1
+],
+[
+"#5d4777",
+1
+],
+[
+"#585c3b",
+1
+],
+[
+"#63666a",
+4
+],
+[
+"#816040",
+1
+],
+[
+"#865991",
+1
+],
+[
+"#9873ac",
+1
+],
+[
+"#8f8b90",
+4
+],
+[
+"#d9d9d6",
+36
+]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 289 C",
+"PANTONE 4280 C",
+"PANTONE 262 C",
+"PANTONE 7694 C",
+"PANTONE 5747 C",
+"PANTONE 4287 C",
+"PANTONE 7553 C",
+"PANTONE 7447 C",
+"PANTONE 7763 C",
+"PANTONE Cool Gray 10 C",
+"PANTONE 7505 C",
+"PANTONE 4083 C",
+"PANTONE 2080 C",
+"PANTONE 4277 C",
+"PANTONE Cool Gray 1 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Red berries",
+"src": "/img/pf/red-berries-full.jpg",
+"w": 3456,
+"h": 5184,
+"alt": "A few shiny red berries among dark green leaves, with more berries blurred behind",
+"palette": [
+[
+"#222223",
+26
+],
+[
+"#622128",
+2
+],
+[
+"#1c4220",
+7
+],
+[
+"#4b3d2a",
+4
+],
+[
+"#3d441e",
+8
+],
+[
+"#5f4029",
+8
+],
+[
+"#555025",
+4
+],
+[
+"#4b5e23",
+6
+],
+[
+"#af231c",
+2
+],
+[
+"#6f5d58",
+8
+],
+[
+"#716135",
+2
+],
+[
+"#526e3e",
+6
+],
+[
+"#686f12",
+2
+],
+[
+"#ac7052",
+2
+],
+[
+"#6b9560",
+10
+],
+[
+"#ffa3b5",
+1
+]
+],
+"pms": [
+"PANTONE Neutral Black C",
+"PANTONE 4101 C",
+"PANTONE 2411 C",
+"PANTONE 7554 C",
+"PANTONE 5747 C",
+"PANTONE 2472 C",
+"PANTONE 5815 C",
+"PANTONE 4217 C",
+"PANTONE 2350 C",
+"PANTONE 4258 C",
+"PANTONE 7769 C",
+"PANTONE 4215 C",
+"PANTONE 2307 C",
+"PANTONE 4264 C",
+"PANTONE 2264 C",
+"PANTONE 1765 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Tabby in the light",
+"src": "/img/pf/tabby-in-the-light-full.jpg",
+"w": 3456,
+"h": 5184,
+"alt": "Black and white photo of a tabby cat lying down and looking up into a patch of sunlight",
+"palette": [
+[
+"#101820",
+55
+],
+[
+"#222223",
+24
+],
+[
+"#3d3935",
+2
+],
+[
+"#454142",
+2
+],
+[
+"#505250",
+5
+],
+[
+"#646566",
+3
+],
+[
+"#707372",
+3
+],
+[
+"#888b8d",
+3
+],
+[
+"#999998",
+1
+],
+[
+"#a7a8aa",
+2
+],
+[
+"#bbbcbc",
+2
+]
+],
+"pms": [
+"PANTONE Black 6 C",
+"PANTONE Neutral Black C",
+"PANTONE Black 7 C",
+"PANTONE 4287 C",
+"PANTONE 6216 C",
+"PANTONE 4195 C",
+"PANTONE 424 C",
+"PANTONE Cool Gray 8 C",
+"PANTONE 4289 C",
+"PANTONE Cool Gray 6 C",
+"PANTONE Cool Gray 4 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Dune sunflower",
+"src": "/img/pf/dune-sunflower-full.jpg",
+"w": 3024,
+"h": 4032,
+"alt": "A yellow flower growing low in the sand dunes under a clear blue sky",
+"palette": [
+[
+"#322923",
+11
+],
+[
+"#3d441e",
+3
+],
+[
+"#623b2a",
+1
+],
+[
+"#1a4e8a",
+12
+],
+[
+"#546223",
+3
+],
+[
+"#385e9d",
+9
+],
+[
+"#816040",
+6
+],
+[
+"#0072ce",
+7
+],
+[
+"#418fde",
+5
+],
+[
+"#b4875e",
+3
+],
+[
+"#8f993e",
+5
+],
+[
+"#7ba6de",
+7
+],
+[
+"#bba887",
+12
+],
+[
+"#bfbe69",
+5
+],
+[
+"#a7c6ed",
+6
+],
+[
+"#f8e59a",
+5
+]
+],
+"pms": [
+"PANTONE 4259 C",
+"PANTONE 5747 C",
+"PANTONE 477 C",
+"PANTONE 4153 C",
+"PANTONE 371 C",
+"PANTONE 7684 C",
+"PANTONE 7505 C",
+"PANTONE 285 C",
+"PANTONE 279 C",
+"PANTONE 2317 C",
+"PANTONE 7495 C",
+"PANTONE 7453 C",
+"PANTONE 4250 C",
+"PANTONE 4236 C",
+"PANTONE 2717 C",
+"PANTONE 2001 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Sea oats",
+"src": "/img/pf/sea-oats-full.jpg",
+"w": 4032,
+"h": 3024,
+"alt": "Sea oats against a deep blue sky, with beach houses on the left and the ocean on the right",
+"palette": [
+[
+"#1a4e8a",
+16
+],
+[
+"#1d57a5",
+15
+],
+[
+"#6e6259",
+3
+],
+[
+"#7c6992",
+1
+],
+[
+"#0072ce",
+7
+],
+[
+"#6b74ac",
+1
+],
+[
+"#407ec9",
+7
+],
+[
+"#94795d",
+2
+],
+[
+"#948082",
+3
+],
+[
+"#5e93db",
+6
+],
+[
+"#7ba6de",
+5
+],
+[
+"#c3ad8b",
+7
+],
+[
+"#92c1e9",
+5
+],
+[
+"#abcae9",
+8
+],
+[
+"#d7d2cb",
+14
+],
+[
+"#efd19f",
+1
+]
+],
+"pms": [
+"PANTONE 4153 C",
+"PANTONE 2133 C",
+"PANTONE Warm Gray 11 C",
+"PANTONE 667 C",
+"PANTONE 285 C",
+"PANTONE 6090 C",
+"PANTONE 660 C",
+"PANTONE 7504 C",
+"PANTONE 4115 C",
+"PANTONE 2381 C",
+"PANTONE 7453 C",
+"PANTONE 4249 C",
+"PANTONE 283 C",
+"PANTONE 277 C",
+"PANTONE Warm Gray 1 C",
+"PANTONE 155 C"
+]
+},
+{
+"set": "portfolio",
+"title": "Palm and the blue house",
+"src": "/img/pf/palm-and-the-blue-house-full.jpg",
+"w": 3024,
+"h": 4032,
+"alt": "A tall palm tree in front of a pale blue three-story house under a clear sky",
+"palette": [
+[
+"#101820",
+15
+],
+[
+"#212322",
+11
+],
+[
+"#403a60",
+1
+],
+[
+"#4b3d2a",
+6
+],
+[
+"#3e5824",
+1
+],
+[
+"#4d6995",
+3
+],
+[
+"#0076ce",
+10
+],
+[
+"#88764f",
+1
+],
+[
+"#3d87cb",
+7
+],
+[
+"#5e93db",
+6
+],
+[
+"#a09958",
+1
+],
+[
+"#8aaac5",
+6
+],
+[
+"#7fade3",
+5
+],
+[
+"#98b6e4",
+6
+],
+[
+"#a7c6ed",
+8
+],
+[
+"#c3d7ee",
+15
+]
+],
+"pms": [
+"PANTONE Black 6 C",
+"PANTONE 419 C",
+"PANTONE 5265 C",
+"PANTONE 7554 C",
+"PANTONE 4216 C",
+"PANTONE 2139 C",
+"PANTONE 2174 C",
+"PANTONE 4242 C",
+"PANTONE 2143 C",
+"PANTONE 2381 C",
+"PANTONE 5835 C",
+"PANTONE 4149 C",
+"PANTONE 2142 C",
+"PANTONE 2128 C",
+"PANTONE 2717 C",
+"PANTONE 2707 C"
 ]
 },
 {

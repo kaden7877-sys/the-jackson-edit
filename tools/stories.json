@@ -59,12 +59,6 @@
   "orig": "IMG_7091.jpg",
   "story": "A mooring ball floating in water so clear you can see the line running down."
  },
- "/img/pf/marsh-3088.webp": {
-  "slug": "storm-over-the-marsh",
-  "collection": "Horizons",
-  "orig": "CRW_8246",
-  "story": "A storm rolling in over the marsh, with the last bit of light sneaking out underneath."
- },
  "/img/pf/glint-full.jpg": {
   "slug": "glints",
   "collection": "Archive",
@@ -216,5 +210,59 @@
   "slug": "wild-donkeys-on-a-mountain-trail",
   "story": "Two donkeys on a trail on St. John. One of them clearly had some questions.",
   "orig": "_MG_7510"
+ },
+ "/img/pf/surf-fisherman-full.jpg": {
+  "slug": "surf-fisherman",
+  "collection": "Archive",
+  "orig": "_MG_4907.jpg",
+  "story": "Setting up a line at first light while a big cloud stacks up over the water."
+ },
+ "/img/pf/dinner-outside-full.jpg": {
+  "slug": "dinner-outside",
+  "collection": "Archive",
+  "orig": "IMG_4747.JPG",
+  "story": "Dinner outside, with the evening sun coming through the drinks."
+ },
+ "/img/pf/heron-on-the-rail-full.jpg": {
+  "slug": "heron-on-the-rail",
+  "collection": "Archive",
+  "orig": "DSC_0240.jpg",
+  "story": "A heron holding still on a boardwalk railing in bright sun."
+ },
+ "/img/pf/red-berries-full.jpg": {
+  "slug": "red-berries",
+  "collection": "Archive",
+  "orig": "IMG_0295.jpg",
+  "story": "A few red berries catching the light between the leaves."
+ },
+ "/img/pf/tabby-in-the-light-full.jpg": {
+  "slug": "tabby-in-the-light",
+  "collection": "Archive",
+  "orig": "IMG_0071.jpg",
+  "story": "A tabby cat looking up into a patch of sun."
+ },
+ "/img/pf/dune-sunflower-full.jpg": {
+  "slug": "dune-sunflower",
+  "collection": "Archive",
+  "orig": "IMG_4607.jpg",
+  "story": "One yellow flower on the dune under a clear blue sky."
+ },
+ "/img/pf/sea-oats-full.jpg": {
+  "slug": "sea-oats",
+  "collection": "Archive",
+  "orig": "IMG_4591.jpg",
+  "story": "Sea oats on the dune, with the beach running off to the right."
+ },
+ "/img/pf/palm-and-the-blue-house-full.jpg": {
+  "slug": "palm-and-the-blue-house",
+  "collection": "Archive",
+  "orig": "IMG_4629.jpg",
+  "story": "A tall palm out front of a blue beach house."
+ },
+ "/img/pf/marsh-full.jpg": {
+  "slug": "storm-over-the-marsh",
+  "collection": "Horizons",
+  "orig": "CRW_8246",
+  "story": "A storm rolling in over the marsh, with the last bit of light sneaking out underneath."
  }
 }

@@ -493,7 +493,7 @@ pcd = [{'s': r['slug'], 't': r['title'], 'src': r['src'], 'w': r['w'], 'h': r['h
 start = next((r for r in order if r['slug'] == 'two-pelicans-soaring'), order[0])
 def pk(r):
     on = ' aria-pressed="true"' if r is start else ' aria-pressed="false"'
-    return f'<li><button type="button" class="pk" data-s="{r["slug"]}" aria-label="{e(r["title"])}"{on}><img src="{r["src"]}" alt="" loading="lazy" decoding="async" width="{r["w"]}" height="{r["h"]}"></button></li>'
+    return f'<li><button type="button" class="pk" data-s="{r["slug"]}" aria-label="{e(r["title"])}"{on}><img src="{small(r, 'thumb')}" alt="" loading="lazy" decoding="async" width="160" height="160"></button></li>'
 strip = ''.join(pk(r) for r in order)
 pcpage = head('Send a postcard', 'Pick one of my photos, write a few lines, and send it to someone as a postcard. The postmark shows the real weather in Atlantic Beach right now.', '/postcard', start['src'],
               extra='<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">\n') + f'''<main id="main" class="pcx wrap">

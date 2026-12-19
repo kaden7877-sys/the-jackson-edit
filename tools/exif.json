@@ -388,5 +388,85 @@
   "f": 10.0,
   "iso": 100,
   "date": "2026:04:08 06:43:39"
+ },
+ "_MG_4907.jpg": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
+  "fl": 75,
+  "fl35": 120,
+  "shutter": "1/800",
+  "f": 8.0,
+  "iso": 400,
+  "date": "2026:09:30 07:39:44"
+ },
+ "IMG_4747.JPG": {
+  "camera": "iPhone 15",
+  "lens": "iPhone main camera",
+  "fl": 5.96,
+  "fl35": 26,
+  "shutter": "1/160",
+  "f": 1.6,
+  "iso": 50,
+  "date": "2025:10:23 18:10:39"
+ },
+ "DSC_0240.jpg": {
+  "camera": "Nikon D3200",
+  "lens": "Nikkor 55–200mm f/4–5.6",
+  "fl": 200,
+  "fl35": 300,
+  "shutter": "1/500",
+  "f": 5.6,
+  "iso": 100,
+  "date": "2026:10:14 17:15:57"
+ },
+ "IMG_0295.jpg": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "EF 75–300mm f/4–5.6 IS USM",
+  "fl": 300,
+  "fl35": 480,
+  "shutter": "1/500",
+  "f": 5.6,
+  "iso": 250,
+  "date": "2026:12:03 12:44:07"
+ },
+ "IMG_0071.jpg": {
+  "camera": "Canon EOS Rebel T3i",
+  "lens": "35mm prime",
+  "fl": 35,
+  "fl35": 56,
+  "shutter": "1/160",
+  "f": 5.6,
+  "iso": 100,
+  "date": "2026:10:22 15:56:16"
+ },
+ "IMG_4607.jpg": {
+  "camera": "iPhone 17 Pro Max",
+  "lens": "iPhone 17 Pro Max ultra wide camera",
+  "fl": 2.22,
+  "fl35": 14,
+  "shutter": "1/750",
+  "f": 2.2,
+  "iso": 20,
+  "date": "2026:12:11 11:52:57"
+ },
+ "IMG_4591.jpg": {
+  "camera": "iPhone 17 Pro Max",
+  "lens": "iPhone 17 Pro Max ultra wide camera",
+  "fl": 2.22,
+  "fl35": 14,
+  "shutter": "1/950",
+  "f": 2.2,
+  "iso": 20,
+  "date": "2026:12:11 11:51:04"
+ },
+ "IMG_4629.jpg": {
+  "camera": "iPhone 17 Pro Max",
+  "lens": "iPhone 17 Pro Max ultra wide camera",
+  "fl": 2.22,
+  "fl35": 14,
+  "shutter": "1/750",
+  "f": 2.2,
+  "iso": 32,
+  "date": "2026:12:11 11:56:28"
  }
 }
