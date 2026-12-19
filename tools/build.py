@@ -49,13 +49,13 @@ for p in base:
 
 # ---------- small copies of each photo: square thumbs for the Index, medium for the Archive ----------
 def small(r, kind):
-    """/img/thumb/<slug>.webp (160px square) or /img/md/<slug>.webp (900px long edge); made once, kept in the repo"""
+    """/img/thumb/<slug>.webp (160px square), /img/md/<slug>.webp (900px long edge) or /img/cd/<slug>.webp (1400px, Selected work cards); made once, kept in the repo"""
     rel = f'/img/{kind}/{r["slug"]}.webp'; out = ROOT + rel
     if not os.path.exists(out):
         try:
             from PIL import Image, ImageOps
             im = Image.open(ROOT + r['src']); im = ImageOps.exif_transpose(im).convert('RGB')
-            im = ImageOps.fit(im, (160, 160), Image.LANCZOS) if kind == 'thumb' else (im.thumbnail((900, 900), Image.LANCZOS) or im)
+            im = ImageOps.fit(im, (160, 160), Image.LANCZOS) if kind == 'thumb' else (im.thumbnail(((1400, 1400) if kind == 'cd' else (900, 900)), Image.LANCZOS) or im)
             os.makedirs(os.path.dirname(out), exist_ok=True); im.save(out, 'WEBP', quality=80 if kind == 'thumb' else 82, method=6)
         except Exception as ex:
             print('could not make', rel, ex); return r['src']
@@ -231,7 +231,7 @@ MAPV = json.load(open(f'{T}/mapviews.json'))
 VIEW = {'Atlantic Beach, FL': ('atlantic-beach', (-81.3987, 30.3344)), 'Mayport, FL': ('mayport', (-81.432, 30.3936)),
         'Jacksonville, FL': ('jacksonville', (-81.6557, 30.3322)), 'Northeast Florida': ('nefl', None), 'Dutton Island, Atlantic Beach, FL': ('atlantic-beach', (-81.4135, 30.3398)), 'Jacksonville Beach Pier, FL': ('nefl', (-81.3857, 30.2858)),
         'U.S. Virgin Islands': ('usvi', None), 'St. John, U.S. Virgin Islands': ('st-john', (-64.73, 18.335)),
-        'Manitou Springs, CO': ('manitou', (-104.917, 38.857))}
+        'Manitou Springs, CO': ('manitou', (-104.917, 38.857)), 'The High Line, New York, NY': ('nyc', (-74.0048, 40.7480))}
 
 def merc(v, lon, lat):
     """lon/lat -> pixel on a rendered view, the way MapLibre's camera draws it (web mercator, 512px tiles, bearing, pitch)"""
@@ -582,6 +582,27 @@ for r in order:
         s = s.replace(f'alt="{e(r["orig_alt"], quote=True)}"', f'alt="{e(r["alt"], quote=True)}"', 1)
         s = re.sub(r'(data-p="' + re.escape(r['url']) + r'"><a [^>]*>\s*<span class="ph[^"]*"[^>]*><img [^>]*?alt=")[^"]*(")', lambda m: m.group(1) + e(r['alt'], quote=True) + m.group(2), s, count=1)
         s = re.sub(r'(data-p="' + re.escape(r['url']) + r'">.*?<span class="cap"><span><b>)[^<]*(</b>)', lambda m: m.group(1) + e(r['title'], quote=False) + m.group(2), s, count=1, flags=re.S)
+# the newer portfolio photos, mixed in among the Selected work cards (fixed order, so the grid stays the same between builds)
+MIX = [('heron-on-the-rail', 'coastal-wildlife'), ('surf-fisherman', 'horizons'), ('tabby-in-the-light', 'pet-portraits black-and-white'),
+       ('sea-oats', ''), ('fire-escapes', ''), ('palm-in-the-wind', 'horizons'), ('dinner-outside', ''), ('red-berries', ''),
+       ('from-the-pier', 'horizons'), ('dune-sunflower', ''), ('palm-and-the-blue-house', ''), ('sea-oats-and-clouds', '')]
+bys = {r['slug']: r for r in order}
+s = re.sub(r'\n  <li class="card"[^\n]* data-mix>.*?</li>', '', s, flags=re.S)
+def mixcard(r, tags):
+    from PIL import Image
+    src = small(r, 'cd'); cw, ch = Image.open(ROOT + src).size
+    return (f'\n  <li class="card" data-tags="{(tags + " archive").strip()}" data-p="{r["url"]}" data-mix><a href="{r["url"]}" aria-label="{e(r["title"])}: story and details">'
+            f'\n   <span class="ph" style="aspect-ratio:{cw}/{ch};background-color:{max(r["palette"], key=lambda q: q[1])[0]}"><img src="{src}" width="{cw}" height="{ch}" alt="{e(r["alt"], quote=True)}" loading="lazy" decoding="async" data-full="{r["src"]}"></span>'
+            f'\n   <span class="cap"><span><b>{e(r["title"], quote=False)}</b><i>Archive</i></span></span></a></li>')
+g0 = s.index('<ul class="grid" id="grid">'); g1 = s.index('\n </ul>', g0)
+cards = re.findall(r'\n  <li class="card".*?</li>', s[g0:g1], flags=re.S)
+outc = []; j = 0
+for i, c in enumerate(cards, 1):
+    outc.append(c)
+    while j < len(MIX) and i >= round((j + .6) * len(cards) / len(MIX)):
+        outc.append(mixcard(bys[MIX[j][0]], MIX[j][1])); j += 1
+outc += [mixcard(bys[a], b) for a, b in MIX[j:]]
+s = s[:g0] + '<ul class="grid" id="grid">' + ''.join(outc) + s[g1:]
 s = s.replace('<p id="rt" class="title"', '<p id="rt" class="title"')
 s = re.sub(r'<p class="title" id="rt" aria-live="polite">(?:<a[^>]*>)?([^<]*)(?:</a>)?</p>', lambda m: f'<p class="title" id="rt" aria-live="polite"><a id="rtl" href="{order[0]["url"]}">{m.group(1)}</a></p>', s, count=1)
 s = s.replace('Tap any photograph to see it larger.', 'Tap any photo for the story behind it.')
@@ -596,13 +617,13 @@ print(f'built {n} photo pages, {len(posts)} notes, index, studio pages, sitemap'
 # ---------- r39 back of the print: what gets "written" on the back of each home-page photo ----------
 backs = {}
 for r in order:
-    if r['set'] == 'portfolio': continue
+    if r['set'] == 'portfolio' and r['slug'] not in dict(MIX): continue
     x = r.get('x') or {}; w = when(x)
     st = []
     if x.get('shutter'): st.append(x['shutter'] + 's')
     if x.get('f'): st.append(f"f/{x['f']:g}")
     if x.get('iso'): st.append(f"ISO {x['iso']}")
     backs[r['url']] = {k: v for k, v in dict(
-        i=len(backs) + 1, t=r['title'], w=(f"{w['month']}, {w['label'].lower()}" if w else None),
+        i=len(backs) + 1, t=r['title'], w=((f"{w['month']}, {w['label'].lower()}" if w['label'] else w['month']) if w else None),
         p=r.get('place'), n=r.get('story'), x=' · '.join(st) or None).items() if v}
 write('backs.json', json.dumps(backs, separators=(',', ':'), ensure_ascii=False) + '\n')
