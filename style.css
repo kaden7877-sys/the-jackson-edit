@@ -1224,4 +1224,4 @@ html.iris.iris-go::before{opacity:0;transform:scale(.9);transition:opacity .22s,
 html.y90 .mc,html.y90 .ixf{border-radius:0!important}
 .pcx-view .pcx-h h1{font-size:clamp(44px,6vw,84px)}
 .pcx-view .pcx-grid{margin-top:clamp(20px,3vw,32px)}
-@media (min-width:901px){.pcx-view .pcard{max-height:calc(100svh - var(--nav) - 300px);width:min(100%,calc((100vh - var(--nav) - 300px) * var(--ar,3/2)));width:min(100%,calc((100svh - var(--nav) - 300px) * var(--ar,3/2)))}}
+@media (min-width:901px){.pcx-view .pcard{max-height:calc(100svh - var(--nav) - 360px);width:min(100%,calc((100vh - var(--nav) - 360px) * var(--ar,3/2)));width:min(100%,calc((100svh - var(--nav) - 360px) * var(--ar,3/2)))}}
