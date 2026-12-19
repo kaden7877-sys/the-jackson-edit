@@ -2136,276 +2136,276 @@
 "set": "portfolio",
 "title": "Dune sunflower",
 "src": "/img/pf/dune-sunflower-full.jpg",
-"w": 3024,
-"h": 4032,
+"w": 1512,
+"h": 2016,
 "alt": "A yellow flower growing low in the sand dunes under a clear blue sky",
 "palette": [
 [
-"#322923",
-11
+"#041c2c",
+18
+],
+[
+"#212322",
+23
+],
+[
+"#003b5c",
+13
 ],
 [
 "#3d441e",
-3
-],
-[
-"#623b2a",
 1
 ],
 [
-"#1a4e8a",
-12
+"#4a412a",
+6
 ],
 [
-"#546223",
-3
+"#5f4029",
+8
 ],
 [
-"#385e9d",
-9
+"#165c7d",
+8
+],
+[
+"#914910",
+1
 ],
 [
 "#816040",
-6
-],
-[
-"#0072ce",
-7
-],
-[
-"#418fde",
 5
 ],
 [
-"#b4875e",
+"#736635",
 3
 ],
 [
-"#8f993e",
+"#b97000",
+1
+],
+[
+"#9a7f62",
 5
 ],
 [
-"#7ba6de",
-7
-],
-[
-"#bba887",
-12
-],
-[
-"#bfbe69",
+"#83909b",
 5
 ],
 [
-"#a7c6ed",
-6
+"#c69214",
+1
 ],
 [
-"#f8e59a",
-5
+"#d1b249",
+2
+],
+[
+"#dcc681",
+1
 ]
 ],
 "pms": [
-"PANTONE 4259 C",
+"PANTONE 296 C",
+"PANTONE 419 C",
+"PANTONE 302 C",
 "PANTONE 5747 C",
-"PANTONE 477 C",
-"PANTONE 4153 C",
-"PANTONE 371 C",
-"PANTONE 7684 C",
+"PANTONE 448 C",
+"PANTONE 2472 C",
+"PANTONE 7700 C",
+"PANTONE 2315 C",
 "PANTONE 7505 C",
-"PANTONE 285 C",
-"PANTONE 279 C",
-"PANTONE 2317 C",
-"PANTONE 7495 C",
-"PANTONE 7453 C",
-"PANTONE 4250 C",
-"PANTONE 4236 C",
-"PANTONE 2717 C",
-"PANTONE 2001 C"
+"PANTONE 7756 C",
+"PANTONE 2014 C",
+"PANTONE 2470 C",
+"PANTONE 6219 C",
+"PANTONE 1245 C",
+"PANTONE 4018 C",
+"PANTONE 4002 C"
 ]
 },
 {
 "set": "portfolio",
 "title": "Sea oats",
 "src": "/img/pf/sea-oats-full.jpg",
-"w": 4032,
-"h": 3024,
+"w": 2016,
+"h": 1512,
 "alt": "Sea oats against a deep blue sky, with beach houses on the left and the ocean on the right",
 "palette": [
 [
-"#1a4e8a",
-16
+"#041c2c",
+13
 ],
 [
-"#1d57a5",
-15
+"#00263e",
+20
 ],
 [
-"#6e6259",
+"#31261d",
+5
+],
+[
+"#003b5c",
+10
+],
+[
+"#004860",
 3
 ],
 [
-"#7c6992",
+"#4e4544",
+5
+],
+[
+"#004f71",
+4
+],
+[
+"#674230",
 1
 ],
 [
-"#0072ce",
-7
-],
-[
-"#6b74ac",
-1
-],
-[
-"#407ec9",
-7
-],
-[
-"#94795d",
-2
-],
-[
-"#948082",
-3
-],
-[
-"#5e93db",
+"#165c7d",
 6
 ],
 [
-"#7ba6de",
-5
+"#6f5138",
+2
 ],
 [
-"#c3ad8b",
+"#816040",
+4
+],
+[
+"#506d85",
 7
 ],
 [
-"#92c1e9",
-5
+"#986a4c",
+1
 ],
 [
-"#abcae9",
+"#a18269",
+2
+],
+[
+"#978c87",
 8
 ],
 [
-"#d7d2cb",
-14
-],
-[
-"#efd19f",
-1
+"#869cae",
+9
 ]
 ],
 "pms": [
-"PANTONE 4153 C",
-"PANTONE 2133 C",
-"PANTONE Warm Gray 11 C",
-"PANTONE 667 C",
-"PANTONE 285 C",
-"PANTONE 6090 C",
-"PANTONE 660 C",
-"PANTONE 7504 C",
-"PANTONE 4115 C",
-"PANTONE 2381 C",
-"PANTONE 7453 C",
-"PANTONE 4249 C",
-"PANTONE 283 C",
-"PANTONE 277 C",
-"PANTONE Warm Gray 1 C",
-"PANTONE 155 C"
+"PANTONE 296 C",
+"PANTONE 2965 C",
+"PANTONE Black 4 C",
+"PANTONE 302 C",
+"PANTONE 4160 C",
+"PANTONE 4273 C",
+"PANTONE 3025 C",
+"PANTONE 7603 C",
+"PANTONE 7700 C",
+"PANTONE 2321 C",
+"PANTONE 7505 C",
+"PANTONE 2167 C",
+"PANTONE 2468 C",
+"PANTONE 4048 C",
+"PANTONE 408 C",
+"PANTONE 2163 C"
 ]
 },
 {
 "set": "portfolio",
 "title": "Palm and the blue house",
 "src": "/img/pf/palm-and-the-blue-house-full.jpg",
-"w": 3024,
-"h": 4032,
+"w": 1512,
+"h": 2016,
 "alt": "A tall palm tree in front of a pale blue three-story house under a clear sky",
 "palette": [
 [
 "#101820",
-15
-],
-[
-"#212322",
-11
-],
-[
-"#403a60",
-1
-],
-[
-"#4b3d2a",
-6
-],
-[
-"#3e5824",
-1
-],
-[
-"#4d6995",
-3
-],
-[
-"#0076ce",
-10
-],
-[
-"#88764f",
-1
-],
-[
-"#3d87cb",
-7
-],
-[
-"#5e93db",
-6
-],
-[
-"#a09958",
-1
-],
-[
-"#8aaac5",
-6
-],
-[
-"#7fade3",
-5
-],
-[
-"#98b6e4",
-6
-],
-[
-"#a7c6ed",
 8
 ],
 [
-"#c3d7ee",
-15
+"#212322",
+21
+],
+[
+"#3a3a59",
+1
+],
+[
+"#3d441e",
+1
+],
+[
+"#5a4522",
+1
+],
+[
+"#4b4f54",
+2
+],
+[
+"#3b5c7f",
+1
+],
+[
+"#675e33",
+1
+],
+[
+"#3e6991",
+10
+],
+[
+"#4e769b",
+10
+],
+[
+"#6c8797",
+7
+],
+[
+"#5e8ab4",
+6
+],
+[
+"#8d8b53",
+1
+],
+[
+"#7594b3",
+7
+],
+[
+"#7da1c4",
+14
+],
+[
+"#9bb8d3",
+8
 ]
 ],
 "pms": [
 "PANTONE Black 6 C",
 "PANTONE 419 C",
-"PANTONE 5265 C",
-"PANTONE 7554 C",
-"PANTONE 4216 C",
-"PANTONE 2139 C",
-"PANTONE 2174 C",
-"PANTONE 4242 C",
-"PANTONE 2143 C",
-"PANTONE 2381 C",
-"PANTONE 5835 C",
-"PANTONE 4149 C",
-"PANTONE 2142 C",
-"PANTONE 2128 C",
-"PANTONE 2717 C",
-"PANTONE 2707 C"
+"PANTONE 4144 C",
+"PANTONE 5747 C",
+"PANTONE 7553 C",
+"PANTONE 7540 C",
+"PANTONE 6112 C",
+"PANTONE 7757 C",
+"PANTONE 2160 C",
+"PANTONE 2159 C",
+"PANTONE 6113 C",
+"PANTONE 646 C",
+"PANTONE 4238 C",
+"PANTONE 2157 C",
+"PANTONE 645 C",
+"PANTONE 644 C"
 ]
 },
 {
