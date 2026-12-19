@@ -270,6 +270,17 @@ select.inp option{background:#0d2430;color:var(--ink)}
 .kv div{padding:10px 11px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);min-width:0}
 .kv b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.1;white-space:nowrap}
 .kv span{font-size:11.5px;color:var(--mute)}
+/* kit: a Pro feature */
+.kitgate{margin-bottom:24px}
+.kitgate .hero h2{padding-right:0}.kitgate .hero .eyebrow{padding-right:0;color:#fbe3b4}
+.kgl{list-style:none;padding:0;margin:16px 0 4px;display:grid;gap:10px;position:relative}
+.kgl li{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;align-items:baseline}
+.kgl li::before{content:"\2726";color:var(--gold);grid-row:1/3;font-size:12px}
+.kgl b{font-weight:600;font-size:14.5px}.kgl span{grid-column:2;font-size:12.5px;color:var(--mute)}
+.kitgate .pro-cta{margin-top:16px;position:relative}
+#vKit.locked>.sec{filter:blur(3px) saturate(.7);opacity:.4;pointer-events:none;user-select:none;-webkit-user-select:none}
+#vKit.locked>.note{display:none}
+@media (min-width:700px){.kgl{grid-template-columns:1fr 1fr;column-gap:24px}}
 /* tab bar icons */
 .tabbar button{display:inline-flex;align-items:center;gap:7px}
 .tabbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -277,23 +288,44 @@ select.inp option{background:#0d2430;color:var(--ink)}
 @media (max-width:400px){.win .what{font-size:19px}}
 @media (max-width:360px){.win .what{font-size:17px}}
 @media (max-width:300px){.tabbar button{padding:0 8px;font-size:12px}.moment{grid-template-columns:1fr}.moment .t{grid-row:auto}.kv{grid-template-columns:1fr 1fr}}
-@media (min-width:700px){.cond{grid-template-columns:repeat(4,1fr)}.dome{grid-template-columns:300px 1fr;align-items:center}.domeinfo{grid-template-columns:1fr}}
-/* tablets and desktops: use the width */
-@media (min-width:760px){
- .app{max-width:1180px;padding-left:28px;padding-right:28px}
- #vToday:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:24px;align-items:start}
- .col{display:block}#colA{grid-column:1;grid-row:1}#colB{grid-column:2;grid-row:1}#secChart{margin-top:0}#stale{grid-column:1/-1}
- .cond{grid-template-columns:repeat(2,1fr)}.dome{grid-template-columns:minmax(0,1fr)}.domeinfo{grid-template-columns:1fr 1fr}
- #vNight:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:24px;align-items:start}
- #nightHero{grid-column:1;grid-row:1}#vNight>section{grid-column:2;grid-row:1/3;margin-top:0}#vNight>.note{grid-column:1;grid-row:2}
- #vKit:not([hidden]){display:block;columns:2;column-gap:24px}
- #vKit>.sec{margin-top:0;margin-bottom:24px;break-inside:avoid;-webkit-column-break-inside:avoid;display:flow-root}
- #vKit>.sec:nth-of-type(3){break-after:column;-webkit-column-break-after:always}#vKit>.note{column-span:all;-webkit-column-span:all}
- #vWeek{max-width:760px;margin:0 auto}
+/* iPad portrait and up: one wide column, richer grids */
+@media (min-width:700px){
+ .app{max-width:860px;padding-left:32px;padding-right:32px}
+ .top{margin-bottom:18px}.brand{font-size:30px}
+ .sec{margin-top:30px}.card{padding:20px}
+ .hero{padding:26px 26px 22px}
+ .hero h2{font-size:clamp(42px,5.6vw,54px);padding-right:88px}.hero .eyebrow{padding-right:92px}
+ .score{top:22px;right:22px;width:70px;height:70px}.score b{font-size:26px}
+ .acts{max-width:460px}
+ .cond{grid-template-columns:repeat(4,1fr)}
+ .light{grid-template-columns:repeat(6,1fr)}
+ .dome{grid-template-columns:300px minmax(0,1fr);align-items:center;gap:28px}.domeinfo{grid-template-columns:1fr 1fr;gap:14px 20px}
+ .days{margin:0 -32px 12px;padding:0 32px}
+ .hero.night h2{font-size:clamp(40px,5vw,50px)}
+ #nightList{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}#nightList .nrow:nth-child(2){border-top:0}
+ #vKit:not([hidden]){display:block;columns:2;column-gap:20px}
+ #vKit>.sec{margin-top:0;margin-bottom:20px;break-inside:avoid;-webkit-column-break-inside:avoid;display:flow-root}
+ #vKit>.sec:nth-of-type(4){break-after:column;-webkit-column-break-after:always}#vKit>.note,#vKit>.kitgate{column-span:all;-webkit-column-span:all}
  .tabbar button{padding:0 20px}
+ .sheet{align-items:center;padding:24px}.sheet .in{max-width:600px;border-radius:28px;max-height:86svh;padding-bottom:22px}.sheet .grab{display:none}
 }
-@media (min-width:760px) and (max-width:1023px){#vToday:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero h2{font-size:34px}.hero .eyebrow{font-size:10.5px}}
-@media (min-width:1100px){.cond{grid-template-columns:repeat(4,1fr)}.dome{grid-template-columns:300px 1fr}.domeinfo{grid-template-columns:1fr}}
+/* iPad landscape and desktop: two columns */
+@media (min-width:1024px){
+ .app{max-width:1180px;padding-left:36px;padding-right:36px}
+ #vToday:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:28px;align-items:start}
+ .col{display:block}#colA{grid-column:1;grid-row:1}#colB{grid-column:2;grid-row:1}#secChart{margin-top:0}#stale{grid-column:1/-1}
+ .hero h2{font-size:clamp(40px,3.8vw,50px)}
+ .light{grid-template-columns:repeat(3,1fr)}.cond{grid-template-columns:repeat(2,1fr)}
+ .dome{grid-template-columns:minmax(0,1fr)}.domeinfo{grid-template-columns:1fr 1fr}
+ .days{margin:0 0 12px;padding:0}
+ #vWeek:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+ #vWeek>section:first-child{grid-column:1;grid-row:1/3}#secFinder{grid-column:2;grid-row:1;margin-top:0}#secEvents{grid-column:2;grid-row:2}
+ #vNight:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:28px;align-items:start}
+ #nightHero{grid-column:1;grid-row:1}#vNight>section{grid-column:2;grid-row:1/3;margin-top:0}#vNight>.note{grid-column:1;grid-row:2}
+ #nightList{display:block}#nightList .nrow:nth-child(2){border-top:1px solid var(--line)}
+ #vKit:not([hidden]){column-gap:28px}
+}
+@media (min-width:1100px){.cond{grid-template-columns:repeat(4,1fr)}.dome{grid-template-columns:300px minmax(0,1fr)}.domeinfo{grid-template-columns:1fr}}
 @media (max-width:340px){.tabbar button{padding:0 11px;font-size:13px}.light{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -361,6 +393,19 @@ select.inp option{background:#0d2430;color:var(--ink)}
  </main>
 
  <main id="vKit" class="view kit" hidden>
+  <section class="kitgate" id="kitGate" hidden><div class="hero glass">
+   <p class="eyebrow">Golden Tide Pro</p>
+   <h2>Your field <em>kit.</em></h2>
+   <p>The exposure math for long exposures, stars and time-lapse, set to your camera and lens.</p>
+   <ul class="kgl">
+    <li><b>ND filter exposure</b><span>Your shutter time behind the filter, with a countdown timer</span></li>
+    <li><b>Water look</b><span>Which filter gets you silky water, mist or glass</span></li>
+    <li><b>Sharp stars</b><span>The longest shutter before stars start to trail</span></li>
+    <li><b>Hyperfocal distance</b><span>Where to focus for sharp from front to back</span></li>
+    <li><b>Time-lapse</b><span>Frames, clip length and card space</span></li>
+   </ul>
+   <button class="pro-cta" data-pro>Unlock the kit with Pro</button>
+  </div></section>
   <section class="sec" id="secLens"><p class="eyebrow">Your lens</p>
   <div class="card glass">
    <div class="field">
@@ -435,7 +480,7 @@ select.inp option{background:#0d2430;color:var(--ink)}
 
 <div class="sheet" id="proSheet" hidden role="dialog" aria-modal="true" aria-labelledby="proH"><div class="in"><div class="grab"></div>
  <p class="eyebrow">Golden Tide Pro</p><h2 id="proH">Never miss the good light.</h2>
- <ul class="perks"><li>Golden low tides 14 days out, not 3</li><li>Plan any date up to a year ahead: tide, light, sun and moon</li><li>Tide finder across 14 days for pools, sandbars and rocks</li><li>Four months of king tides and full-moon risings</li><li>Dark-sky planner: 14 nights of moon-free darkness and Milky Way core times</li><li>Unlimited saved beaches</li><li>Golden-hour alerts the evening before great light</li><li>Apple Watch and Wear OS apps with watch-face complications</li></ul>
+ <ul class="perks"><li>Golden low tides 14 days out, not 3</li><li>Plan any date up to a year ahead: tide, light, sun and moon</li><li>Tide finder across 14 days for pools, sandbars and rocks</li><li>Four months of king tides and full-moon risings</li><li>Dark-sky planner: 14 nights of moon-free darkness and Milky Way core times</li><li>The field kit: ND exposure and timer, water look, sharp stars, hyperfocal and time-lapse</li><li>Unlimited saved beaches</li><li>Golden-hour alerts the evening before great light</li><li>Apple Watch and Wear OS apps with watch-face complications</li></ul>
  <div class="plans">
   <button class="plan best" data-p="year"><div><b>Yearly</b><small id="pYearS">7-day free trial, then $19.99/year</small></div><span id="pYear">$1.67<small>/mo</small></span></button>
   <button class="plan" data-p="month"><div><b>Monthly</b><small>Cancel anytime</small></div><span id="pMonth">$2.99</span></button>
@@ -973,7 +1018,10 @@ $('#proBuy').onclick=async()=>{tap();
   catch(e){if(!(e&&(e.userCancelled||/cancel/i.test(e.message||e.code||''))))toast("The purchase didn't go through. You weren't charged.")}
   finally{$('#proBuy').disabled=false;$('#proBuy').textContent=was}return}
  S.pro=true;LS.set('pro',true);proState();$('#proNote').textContent='Preview: Pro is switched on so you can try it. In the store version this is a real purchase.';setTimeout(()=>{closeSheet('#proSheet');render()},900)};
-function proState(){$('#proState').textContent=S.pro?(CAP?'On':'On (preview)'):'See Pro'}
+function proState(){$('#proState').textContent=S.pro?(CAP?'On':'On (preview)'):'See Pro';kitGate()}
+function kitGate(){const v=$('#vKit'),lock=!S.pro;v.classList.toggle('locked',lock);$('#kitGate').hidden=!lock;
+ $$('#vKit>.sec').forEach(x=>{x.inert=lock;lock?x.setAttribute('aria-hidden','true'):x.removeAttribute('aria-hidden')});
+ if(lock&&TIMER){clearInterval(TIMER.id);TIMER=null;$('#ndTimer').textContent='Start exposure timer';kit()}}
 /* in-app purchases through RevenueCat (App Store and Google Play billing) */
 const RC={ready:false,pkgs:{}};
 const entitled=ci=>!!(ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active.pro);
