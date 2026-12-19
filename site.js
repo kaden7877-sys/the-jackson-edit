@@ -631,7 +631,11 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
  var fl=rise(-6),sr=rise(-.833);if(!fl||!sr)return;
  item('First light',clock(fl));item('Sunrise',clock(sr));box.hidden=false;
  function hm(s){var m=/ (\d\d):(\d\d)$/.exec(s||'');if(!m)return null;var h=+m[1];return((h%12)||12)+':'+m[2]+'\u00a0'+(h<12?'am':'pm')}
- function show(list){var lo=null,hi=null;list.forEach(function(p){if(p.type==='L'&&!lo)lo=p;if(p.type==='H'&&!hi)hi=p});
+ /* the first low and high from first light on (or the day's first, if one doesn't come after) */
+ var pt={};new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(fl).forEach(function(x){pt[x.type]=x.value});
+ var dawn=tom+' '+(pt.hour==='24'?'00':pt.hour)+':'+pt.minute;
+ function show(list){var lo=null,hi=null;list.forEach(function(p){if(p.t<dawn)return;if(p.type==='L'&&!lo)lo=p;if(p.type==='H'&&!hi)hi=p});
+  list.forEach(function(p){if(p.type==='L'&&!lo)lo=p;if(p.type==='H'&&!hi)hi=p});
   [lo,hi].filter(Boolean).sort(function(a,b){return a.t<b.t?-1:1}).forEach(function(p){var c=hm(p.t);if(c)item(p.type==='L'?'Low tide':'High tide',c,'mc-t')});
   box.title='Tides: NOAA predictions for Atlantic Beach, FL'}
  var key='je-mc-'+tom;
