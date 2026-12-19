@@ -1,5 +1,6 @@
-/* Postcards: pick a photo, write a note, send it as two pictures (front and back).
-   Everything is drawn on the visitor's own device; nothing is uploaded. */
+/* Postcards: pick a photo, write a note, send it as two pictures (front and back) or as a link.
+   Everything is drawn on the visitor's own device; nothing is uploaded. A link carries the note inside
+   itself (?p=photo&to=&msg=&from=&sent=YYYYMMDD-HHMM&pm=72-clear) and opens as a postcard to turn over. */
 (function(){
  'use strict';
  var d=document,W=window,data;
@@ -9,6 +10,10 @@
  var card=q('#pcard'),cf=q('#pcf'),cb=q('#pcb'),form=q('#pcform'),flip=q('#pflip'),gname=q('#gname'),pkn=q('#pkn'),pfc=q('#pfc');
  var want=(location.search.match(/[?&]p=([a-z0-9-]+)/)||[])[1];
  var cur=byS[want]||byS[data.start]||P[0],img=null,wx=null,ready=false;
+ var Q=W.URLSearchParams?new URLSearchParams(location.search):{get:function(){return null}};
+ var sent=(Q.get('sent')||'').match(/^(\d{4})(\d\d)(\d\d)-([01]\d|2[0-3])([0-5]\d)$/),view=!!(sent&&byS[want]);
+ var MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+ if(sent&&!(+sent[2]>=1&&+sent[2]<=12))sent=view=null;
  var SERIF='"Instrument Serif", Georgia, serif',SANS='"Inter Tight", system-ui, sans-serif',SLAB='"Alfa Slab One", Rockwell, Georgia, serif';
  var INK='rgba(34,40,56,.82)';
 
@@ -77,8 +82,10 @@
  }
  function postmark(c,cx,cy,R,u,stampRight){
   var now=new Date(),tz={timeZone:'America/New_York'};
-  var date=new Intl.DateTimeFormat('en-US',Object.assign({month:'short',day:'numeric',year:'numeric'},tz)).format(now).replace(',','').toUpperCase();
-  var time=new Intl.DateTimeFormat('en-US',Object.assign({hour:'numeric',minute:'2-digit'},tz)).format(now).replace(/ /g,' ');
+  var date,time;
+  if(sent){var hh=+sent[4];date=MON[+sent[2]-1]+' '+(+sent[3])+' '+sent[1];time=((hh%12)||12)+':'+sent[5]+' '+(hh<12?'AM':'PM')}
+  else{date=new Intl.DateTimeFormat('en-US',Object.assign({month:'short',day:'numeric',year:'numeric'},tz)).format(now).replace(',','').toUpperCase();
+   time=new Intl.DateTimeFormat('en-US',Object.assign({hour:'numeric',minute:'2-digit'},tz)).format(now).replace(/ /g,' ');}
   c.save();c.translate(cx,cy);c.rotate(-.16);c.strokeStyle=INK;c.fillStyle=INK;c.globalAlpha=.92;
   c.lineWidth=u*.32;c.beginPath();c.arc(0,0,R,0,7);c.stroke();c.lineWidth=u*.18;c.beginPath();c.arc(0,0,R*.66,0,7);c.stroke();
   c.font='600 '+(R*.15)+'px '+SANS;arcText(c,'ATLANTIC BEACH · FL',0,0,R*.79,-Math.PI/2,true);
@@ -93,6 +100,18 @@
    for(var x=x0;x<=x1;x+=u*.5){var yv=yy+Math.sin((x-x0)/(u*2.2))*u*.9;if(rr()<.03){pen=false;continue}if(!pen){c.moveTo(x,yv);pen=true}else c.lineTo(x,yv)}c.stroke()}
   c.restore();
  }
+ /* the photo's main Pantone chip, with where and when it was shot beside it */
+ function fit(c,t,max,font,size){c.font=font.replace('#',size);while(c.measureText(t).width>max&&size>4){size*=.94;c.font=font.replace('#',size)}return size}
+ function chip(c,x,y,u,maxW){
+  var pm=cur.pm,cw=u*14,ch=u*16,tx=x;
+  if(pm){c.save();c.shadowColor='rgba(40,30,20,.16)';c.shadowBlur=u*.9;c.shadowOffsetY=u*.25;c.fillStyle='#FFFEFB';c.fillRect(x,y,cw,ch);c.restore();
+   c.fillStyle=pm[1];c.fillRect(x,y,cw,ch*.64);c.strokeStyle='rgba(0,0,0,.08)';c.lineWidth=u*.12;c.strokeRect(x,y,cw,ch);
+   c.fillStyle='#1d1c1a';fit(c,'PANTONE',cw-u*2.2,'600 #px '+SANS,u*1.9);c.fillText('PANTONE',x+u*1.1,y+ch*.64+u*2.7);
+   fit(c,pm[0],cw-u*2.2,'500 #px '+SANS,u*1.7);c.fillText(pm[0],x+u*1.1,y+ch*.64+u*4.9);tx=x+cw+u*3}
+  var room=maxW-(tx-x);if(room<u*12)return;
+  var pl=cur.pl||cur.t;c.fillStyle='#2a2622';var fs=fit(c,pl,room,'italic #px '+SERIF,u*4.4);c.fillText(pl,tx,y+fs+u*1.5);
+  if(cur.dt){c.fillStyle='rgba(60,52,42,.62)';fit(c,'SHOT '+cur.dt.toUpperCase(),room,'600 #px '+SANS,u*2);c.fillText('SHOT '+cur.dt.toUpperCase(),tx,y+fs+u*5.6)}
+ }
  function back(){
   if(!cb.width)return;
   var Wd=cb.width,Ht=cb.height,c=cb.getContext('2d'),land=Wd>=Ht*1.15,u=(land?Math.min(Wd,Ht):Wd*.82)/100;
@@ -102,11 +121,12 @@
   c.fillStyle='rgba(60,52,42,.55)';c.font='600 '+(u*2.4)+'px '+SANS;
   if(c.letterSpacing!==undefined)c.letterSpacing=(u*.5)+'px';c.fillText('POST CARD',pad,pad+u*1.5);if(c.letterSpacing!==undefined)c.letterSpacing='0px';
   var sw=u*(land?23:24),sh=sw*1.2,sx=Wd-pad-sw+u*2,sy=pad-u*2;
-  stamp(c,sx,sy,sw,sh,u);postmark(c,sx-u*2,sy+sh*.62,u*(land?10.5:11),u,sx+sw);
+  stamp(c,sx,sy,sw,sh,u);var pr=u*(land?10.5:11);postmark(c,sx-u*2,sy+sh*.62,pr,u,sx+sw);
   var mx,my,mw,mh,ax,aw,ay;
   if(land){var dv=Wd*.57;c.strokeStyle='rgba(60,50,40,.28)';c.lineWidth=u*.22;c.beginPath();c.moveTo(dv,Ht*.16);c.lineTo(dv,Ht-pad);c.stroke();
-   mx=pad;my=pad+u*8;mw=dv-pad-u*5;mh=Ht-my-pad-u*7;ax=dv+u*5;aw=Wd-ax-pad;ay=Ht*.58}
-  else{mx=pad;my=sy+sh+u*9;mw=Wd-2*pad;mh=Ht*.64-my;ax=pad;aw=Wd-2*pad;ay=Ht*.74;
+   chip(c,pad,pad+u*5,u,dv-pad*2-u*3);
+   mx=pad;my=pad+u*25;mw=dv-pad-u*5;mh=Ht-my-pad-u*7;ax=dv+u*5;aw=Wd-ax-pad;ay=Ht*.58}
+  else{chip(c,pad,pad+u*5,u,sx-u*2-pr*1.15-pad-u*2);mx=pad;my=sy+sh+u*9;mw=Wd-2*pad;mh=Ht*.64-my;ax=pad;aw=Wd-2*pad;ay=Ht*.74;
    c.strokeStyle='rgba(60,50,40,.28)';c.lineWidth=u*.22;c.beginPath();c.moveTo(pad,Ht*.67);c.lineTo(Wd-pad,Ht*.67);c.stroke()}
   /* message, shrunk until it fits */
   c.fillStyle='#2a2622';var fs=u*(land?8.5:9),lines;
@@ -128,7 +148,7 @@
  function pick(p,quiet){cur=p;token++;var my=token;
   [].forEach.call(d.querySelectorAll('.pk'),function(b){b.setAttribute('aria-pressed',b.dataset.s===p.s?'true':'false')});
   gname.textContent=p.g;pkn.textContent=p.t+(p.pl?' · '+p.pl:'');
-  if(history.replaceState)history.replaceState(null,'','?p='+p.s);
+  if(!view&&history.replaceState)history.replaceState(null,'','?p='+p.s);
   card.classList.add('busy');
   var im=new Image();im.decoding='async';im.src=p.src;
   (im.decode?im.decode():new Promise(function(ok,no){im.onload=ok;im.onerror=no})).then(function(){if(my!==token)return;img=im;front();back();card.classList.remove('busy');if(!quiet)show('front')}).catch(function(){card.classList.remove('busy')});
@@ -155,9 +175,39 @@
   else{save(fs);say(b,'Saved, now send them ✓')}})});
  q('#psave').addEventListener('click',function(){var b=this;if(!img)return;back();files().then(function(fs){save(fs);say(b,'Saved ✓')})});
 
+ /* ---------- a link to the postcard ---------- */
+ function link(){var u=new URL('/postcard',location.origin),sp=u.searchParams;sp.set('p',cur.s);
+  ['to','msg','from'].forEach(function(k){var v=val(k);if(v)sp.set(k,v)});
+  if(!val('greet'))sp.set('g','0');
+  var pt={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){pt[x.type]=x.value});
+  sp.set('sent',pt.year+pt.month+pt.day+'-'+(pt.hour==='24'?'00':pt.hour)+pt.minute);
+  var sky=wx&&String(wx.s||'').toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-+|-+$/g,'').slice(0,20).replace(/-+$/,'');
+  if(wx&&sky&&wx.f>=0&&wx.f<1000)sp.set('pm',wx.f+'-'+sky);
+  return u.href}
+ function copy(t){
+  if(navigator.clipboard&&W.isSecureContext)return navigator.clipboard.writeText(t);
+  return new Promise(function(ok,no){var a=d.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';d.body.appendChild(a);a.select();
+   try{d.execCommand('copy')?ok():no()}catch(e){no(e)}a.remove()})}
+ function label(b,t){var sp=b.querySelector('span')||b,o=sp.dataset.o||(sp.dataset.o=sp.textContent);sp.textContent=t;clearTimeout(b._t);b._t=setTimeout(function(){sp.textContent=o},2600)}
+ function share(b,url){copy(url).then(function(){label(b,'Link copied ✓')},function(){
+  if(navigator.share)navigator.share({url:url,title:'A postcard for you'}).catch(function(){});else label(b,'Couldn’t copy, try again')})}
+ q('#plink').addEventListener('click',function(){share(this,link())});
+ if(view){
+  ['to','msg','from'].forEach(function(k){var v=(Q.get(k)||'').replace(/\s+$/,'');if(form.elements[k])form.elements[k].value=v.slice(0,k==='msg'?220:40)});
+  if(Q.get('g')==='0')form.elements.greet.checked=false;
+  q('#main').classList.add('pcx-view');
+  var to=val('to'),fr=val('from'),h=q('#pch'),em=d.createElement('em');
+  q('#pceb').textContent='A postcard from Atlantic Beach';
+  h.textContent=to?'A postcard ':'You got a ';em.textContent=to?'for '+to+'.':'postcard.';h.appendChild(em);
+  q('#pcdek').textContent=(fr?'From '+fr+'. ':'')+'Tap it to turn it over.';
+  d.title=(to?'A postcard for '+to:'A postcard')+' · The Jackson Edit';
+  q('#pcv').hidden=false;q('#pvback').href='/postcard?p='+cur.s;
+  q('#pvcopy').addEventListener('click',function(){share(this,location.href)});
+ }
+
  /* ---------- start ---------- */
  var fontsReady=d.fonts&&d.fonts.load?Promise.all(['italic 40px "Instrument Serif"','600 20px "Inter Tight"','40px "Alfa Slab One"'].map(function(f){return d.fonts.load(f).catch(function(){})})):Promise.resolve();
  gname.textContent=cur.g;pkn.textContent=cur.t+(cur.pl?' · '+cur.pl:'');
  var sel=d.querySelector('.pk[data-s="'+cur.s+'"]');if(sel)setTimeout(function(){sel.scrollIntoView({block:'nearest',inline:'center'})},300);
- Promise.all([fontsReady,getWx()]).then(function(){pick(cur,true)});
+ Promise.all([fontsReady,view&&!/[?&]pm=/.test(location.search)?Promise.resolve():getWx()]).then(function(){pick(cur,true)});
 })();

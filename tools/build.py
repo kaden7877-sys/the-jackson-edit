@@ -5,7 +5,7 @@ Run from the repo root:  python3 tools/build.py
 Edit tools/stories.json (stories), tools/places.json (locations, cameras you
 supply by hand) and tools/content.py (notes and studio pages), then re-run.
 """
-import json, os, re, html, datetime
+import json, os, re, html, datetime, urllib.parse
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -295,7 +295,10 @@ for i, r in enumerate(order):
     pal = chips(r)
     related = [q for q in order if q is not r and q['collection'] == r['collection']][:4]
     rel = ''.join(f'<li><a href="{q["url"]}">{swatches(q["palette"])}<b>{e(q["title"])}</b></a></li>' for q in related)
-    buy = ''
+    buy = ask = ''
+    if not r.get('faa'):  # no Fine Art America page yet: one tap to ask about a print
+        ask = (f'<a class="btn btn-glass sm" href="/contact?print={r["slug"]}&amp;t={urllib.parse.quote(r["title"])}"><svg viewBox="0 0 24 24" aria-hidden="true">'
+               f'<rect x="4" y="3" width="16" height="18" rx="1.5"/><rect x="7.5" y="6.5" width="9" height="9" rx=".5"/><path d="M7.5 18.5h5"/></svg>Request this print</a>')
     if r.get('faa'):
         buy = f'<p class="pd-print"><a class="u" href="{e(r["faa"])}" target="_blank" rel="noopener">Available as a print ↗</a></p>'
     ld = {"@context": "https://schema.org", "@type": "Photograph", "name": r['title'], "description": r['story'],
@@ -319,7 +322,7 @@ for i, r in enumerate(order):
   {f'<p class="pd-tags glass pd-in" style="--k:2">{tags}</p>' if tags else ''}
   <p class="pd-story pd-in" style="--k:3">{e(r['story'])}</p>
   {buy}
-  <p class="pd-pc pd-in" style="--k:4"><a class="btn btn-glass sm" href="/postcard?p={r['slug']}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M13 10h5M13 13h5M13 16h3"/><rect x="6" y="8" width="4" height="5" rx=".5"/></svg>Send as a postcard</a></p>
+  <p class="pd-pc pd-in" style="--k:4"><a class="btn btn-glass sm" href="/postcard?p={r['slug']}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M13 10h5M13 13h5M13 16h3"/><rect x="6" y="8" width="4" height="5" rx=".5"/></svg>Send as a postcard</a>{ask}</p>
   {expl}
   <section class="pd-pal rv"><div class="pd-pal-h"><p class="eyebrow">Palette</p><p class="pd-lib"><b class="pd-count">{pms_label(r)}</b> · Solid Coated</p></div>{swatches(r['palette'], True)}{pal}<p class="pd-hint" aria-live="polite">Tap a color to see where else it shows up, or to copy its number. <a class="u" href="/colors">Every color on the site</a></p><script type="application/json" id="cthread">{jattr({nm: {'hex': thread[nm]['hex'], 'ph': thread[nm]['ph']} for nm in sorted(set(r['pms'])) if pms_ok(nm)})}</script><p class="pd-note">Each color is matched to the closest chip in the Pantone Solid Coated guide. Screens show color differently, so check a physical Pantone guide before printing.</p></section>
   {where_map(r.get('place'))}
@@ -336,19 +339,29 @@ for i, r in enumerate(order):
     write(f"photo/{r['slug']}.html", page)
 
 # ---------- index of every photograph ----------
+gear_names = {'camera': {}, 'lens': {}}
+for r in order:
+    for k, kk in (('camera', 'camera'), ('lens', 'lens')):
+        v = (r['x'] or {}).get(kk)
+        if v: gear_names[k][C.gear_slug(v)] = v
 cols = Counter(r['collection'] for r in order)
 items = []
 for i, r in enumerate(order):
     x = r['x']; w = when(x) if x else None
     meta = ' · '.join(filter(None, [r['collection'], r.get('place'), (x or {}).get('camera'), w['month'] if w else None, pms_label(r)]))
-    items.append(f'<li class="rv"><a href="{r["url"]}"><span class="ix-n">{i+1:02d}</span><span class="ix-t"><b>{e(r["title"])}</b><i>{e(meta)}</i></span>{swatches(r["palette"])}</a></li>')
+    cam, lens = (x or {}).get('camera'), (x or {}).get('lens')
+    gear = (f' data-cam="{C.gear_slug(cam)}"' if cam else '') + (f' data-lens="{C.gear_slug(lens)}"' if lens else '')
+    items.append(f'<li class="rv"{gear}><a href="{r["url"]}"><span class="ix-n">{i+1:02d}</span><span class="ix-t"><b>{e(r["title"])}</b><i>{e(meta)}</i></span>{swatches(r["palette"])}</a></li>')
 cams = Counter((r['x'] or {}).get('camera') for r in order if r['x'])
+
 dated = [when(r['x']) for r in order if r['x'] and r['x'].get('date')]
 early = sum(1 for w in dated if w['d'].hour < 10)
 idx = head('Index of photographs', f'Every photo on The Jackson Edit, with where it was taken and what it was shot on.', '/photos') + f'''<main id="main" class="wrap lst">
 <header class="lst-head"><p class="eyebrow">Index</p><h1>All the <em>photos</em>.</h1>
 <p>Every photo on the site in one list. Tap one for the story and the camera details. Or look through them <a class="u" href="/colors">by color</a>.</p></header>
+<p class="ixf glass" id="ixf" hidden aria-live="polite"></p>
 <ol class="ix">{''.join(items)}</ol>
+<script type="application/json" id="ixgear">{jattr(gear_names)}</script>
 </main>
 ''' + tail()
 write('photos.html', idx)
@@ -424,8 +437,16 @@ for pg in C.pages(facts, order, cams):
 # ---------- postcard page ----------
 LETTER = {'Atlantic Beach, FL': 'Atlantic Beach', 'U.S. Virgin Islands': 'the Virgin Islands', 'St. John, U.S. Virgin Islands': 'St. John',
           'Mayport, FL': 'Mayport', 'Jacksonville, FL': 'Jacksonville', 'Northeast Florida': 'Florida', 'Manitou Springs, CO': 'Manitou Springs'}
+def main_pms(r):
+    """the Pantone chip that covers the most of the photo"""
+    best = max(((p, c, nm) for (c, p), nm in zip(r['palette'], r['pms']) if pms_ok(nm)), default=None)
+    return [best[2][8:], best[1]] if best else None
+def shot(r):
+    w = when(r['x']) if r['x'] else None
+    return w['d'].strftime('%B %Y') if w else ''
 pcd = [{'s': r['slug'], 't': r['title'], 'src': r['src'], 'w': r['w'], 'h': r['h'], 'pl': r.get('place') or '',
-        'g': LETTER.get(r.get('place') or '', 'Florida'), 'c': [c for c, _ in sorted(r['palette'], key=lambda t: -t[1])[:6]]} for r in order]
+        'g': LETTER.get(r.get('place') or '', 'Florida'), 'c': [c for c, _ in sorted(r['palette'], key=lambda t: -t[1])[:6]],
+        'pm': main_pms(r), 'dt': shot(r)} for r in order]
 start = next((r for r in order if r['slug'] == 'two-pelicans-soaring'), order[0])
 def pk(r):
     on = ' aria-pressed="true"' if r is start else ' aria-pressed="false"'
@@ -434,9 +455,9 @@ strip = ''.join(pk(r) for r in order)
 pcpage = head('Send a postcard', 'Pick one of my photos, write a few lines, and send it to someone as a postcard. The postmark shows the real weather in Atlantic Beach right now.', '/postcard', start['src'],
               extra='<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">\n') + f'''<main id="main" class="pcx wrap">
  <header class="pcx-h">
-  <p class="eyebrow rv">Postcards</p>
-  <h1 class="rv">Send a <em>postcard.</em></h1>
-  <p class="pcx-dek rv">Pick a photo, write a few lines, and send it to someone. The postmark shows the real weather in Atlantic Beach right now.</p>
+  <p class="eyebrow rv" id="pceb">Postcards</p>
+  <h1 class="rv" id="pch">Send a <em>postcard.</em></h1>
+  <p class="pcx-dek rv" id="pcdek">Pick a photo, write a few lines, and send it to someone. The postmark shows the real weather in Atlantic Beach right now.</p>
  </header>
  <div class="pcx-grid">
   <div class="pcx-stage">
@@ -445,6 +466,7 @@ pcpage = head('Send a postcard', 'Pick one of my photos, write a few lines, and 
     <div class="pface pback"><canvas id="pcb" role="img" aria-label="Back of the postcard"></canvas></div>
    </div>
    <p class="pcx-flip"><button class="btn btn-glass sm" type="button" id="pflip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span>Turn it over</span></button></p>
+   <p class="pcx-v" id="pcv" hidden><button class="btn btn-ink sm" type="button" id="pvcopy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button><a class="btn btn-glass sm" id="pvback" href="/postcard">Send one back</a></p>
   </div>
   <form class="pcx-f glass" id="pcform" autocomplete="off">
    <p class="eyebrow">1 &middot; Pick a photo</p>
@@ -456,13 +478,13 @@ pcpage = head('Send a postcard', 'Pick one of my photos, write a few lines, and 
    <label class="pf">From<input name="from" maxlength="40" placeholder="Your name"></label>
    <label class="sw-row"><input type="checkbox" name="greet" checked><span class="sw-t" aria-hidden="true"></span><span>&ldquo;Greetings from <b id="gname"></b>&rdquo; lettering</span></label>
    <p class="eyebrow">3 &middot; Send it</p>
-   <p class="pcx-b"><button class="btn btn-ink" type="button" id="psend">Send postcard</button><button class="btn btn-glass" type="button" id="psave">Save it</button></p>
-   <p class="pcx-note" id="pnote">It goes out as two pictures, front and back, from your own texts or email. Nothing you write is sent to me or kept here.</p>
+   <p class="pcx-b"><button class="btn btn-ink" type="button" id="psend">Send postcard</button><button class="btn btn-glass" type="button" id="psave">Save it</button><button class="btn btn-glass" type="button" id="plink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button></p>
+   <p class="pcx-note" id="pnote">Send it as two pictures, front and back, or copy a link they can open and turn over. Your words travel inside the link itself. Nothing you write is sent to me or saved on the site.</p>
   </form>
  </div>
  <script type="application/json" id="pcdata">{jattr({'start': start['slug'], 'p': pcd})}</script>
 </main>
-<script src="/postcard.js?v=3" defer></script>
+<script src="/postcard.js?v=4" defer></script>
 ''' + tail()
 write('postcard.html', pcpage)
 

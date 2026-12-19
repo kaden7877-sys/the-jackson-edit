@@ -4,6 +4,12 @@ import html
 e = html.escape
 
 
+def gear_slug(name):
+    """a camera or lens name as it goes in a link: Canon EOS 10D -> canon-eos-10d"""
+    import re
+    return re.sub(r'[^a-z0-9]+', '-', str(name).lower()).strip('-')
+
+
 def L(slug, text, F):
     return f'<a class="u" href="/photo/{slug}">{text}</a>'
 
@@ -53,15 +59,19 @@ def notes(F):
 def pages(F, order, cams):
     shot = [r for r in order if r['x']]
     lens = Counter(r['x'].get('lens') for r in shot if r['x'].get('lens'))
-    cam_rows = ''.join(f'<li><b>{e(c)}</b><span>{k} photo{"s" if k != 1 else ""}</span></li>' for c, k in cams.most_common())
-    lens_rows = ''.join(f'<li><b>{e(c)}</b><span>{k} photo{"s" if k != 1 else ""}</span></li>' for c, k in lens.most_common())
+    def gear(kind, c, k):
+        return (f'<li><a class="gear" href="/photos?{kind}={gear_slug(c)}" aria-label="See the {k} photo{"s" if k != 1 else ""} shot on the {e(c)}">'
+                f'<b>{e(c)}</b><span>{k} photo{"s" if k != 1 else ""}<i aria-hidden="true">→</i></span></a></li>')
+    cam_rows = ''.join(gear('camera', c, k) for c, k in cams.most_common() if c)
+    lens_rows = ''.join(gear('lens', c, k) for c, k in lens.most_common())
     fs = [r['x']['f'] for r in shot if r['x'].get('f')]
     places = Counter(r['place'] for r in order if r.get('place'))
     place_rows = ''.join(f'<li><b>{e(p)}</b><span>{k} photo{"s" if k != 1 else ""}</span></li>' for p, k in places.most_common())
     coll = Counter(r['collection'] for r in order)
 
     about = f'''<header class="lst-head"><p class="eyebrow">About</p><h1>Hey, I'm <em>Kaden</em>.</h1>
-<p>I'm a photographer in Atlantic Beach, Florida. Most of what I shoot is near the water: birds on the beach, boats in the harbor, and whatever the sky is doing that morning.</p></header>
+<p>I'm a photographer in Atlantic Beach, Florida. Most of what I shoot is near the water: birds on the beach, boats in the harbor, and whatever the sky is doing that morning.</p>
+<p class="mc glass" id="mc" hidden><span class="mc-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6.5 17a5.5 5.5 0 0 1 11 0M12 5v3M4.6 9.6l2 2M19.4 9.6l-2 2M3 20.5h18"/></svg><b>Tomorrow morning</b> in Atlantic Beach</span><span class="mc-i" id="mci"></span></p></header>
 <section class="st-sec rv"><h2>How I work</h2><div class="st-txt">
 <p>I don't rush it. Most mornings it's the same stretch of beach, and it's a little different every time.</p>
 <p>Atlantic Beach faces east, so if the sun is in the shot, it's coming up, not going down. There's more on that in <a class="u" href="/notes/why-the-sun-rises-here">the notes</a>.</p>
@@ -69,7 +79,7 @@ def pages(F, order, cams):
 <section class="st-sec rv"><h2>Editing</h2><div class="st-txt">
 <p>I keep it light: brightness, contrast, a little color, a crop, and sometimes black and white.</p></div></section>
 <section class="st-sec rv" id="kit"><h2>The kit</h2><div class="st-txt">
-<p>Nothing fancy. Here's what took the photos on this site.</p>
+<p>Nothing fancy. Here's what took the photos on this site. Tap one to see everything it shot.</p>
 <div class="st-cols"><div><p class="eyebrow">Cameras</p><ul class="tally">{cam_rows}</ul></div><div><p class="eyebrow">Lenses</p><ul class="tally">{lens_rows}</ul></div></div></div></section>
 <section class="st-sec rv"><h2>Where</h2><div class="st-txt"><ul class="tally">{place_rows}</ul>
 <p>Each photo has its own page with the camera settings. <a class="u" href="/photos">See them all</a>.</p></div></section>
