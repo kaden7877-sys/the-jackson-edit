@@ -212,9 +212,9 @@ def fov_svg(x, w, h):
         x2, y2 = cx + R * math.sin(t), cy - R * math.cos(t)
         return f'<path class="{cls}" d="M{cx} {cy}L{x1:.1f} {y1:.1f}A{R} {R} 0 0 1 {x2:.1f} {y2:.1f}Z"/>'
     word = 'wide' if fl35 <= 30 else 'normal' if fl35 <= 70 else 'zoomed in'
-    fl = x.get('fl'); ln = (x.get('lens') or '').replace(' main camera', '').replace(' 4x telephoto', '')
+    fl = x.get('fl'); ln = (x.get('lens') or '').replace(' main camera', '').replace(' 4x telephoto', '').replace(' ultra wide camera', '')
     if 'iPhone' in (x.get('camera') or ''):
-        lensline = f"{x.get('camera')} {'4x telephoto' if fl35 >= 90 else 'main camera'}, {fl35}mm full-frame equiv."
+        lensline = f"{x.get('camera')} {'4x telephoto' if fl35 >= 90 else 'ultra wide camera' if fl35 < 20 else 'main camera'}, {fl35}mm full-frame equiv."
     else:
         lensline = (ln if 'prime' in ln.lower() else f"{ln} at {fl:g}mm") + (f" ({fl35}mm full-frame equiv.)" if fl35 != fl else '')
     if fl35 > 200 * 1.12: cmp = f'Tighter than any iPhone 18 Pro lens. Its longest, the {rz} ({rf}mm), sees {ref:.0f}°.'
