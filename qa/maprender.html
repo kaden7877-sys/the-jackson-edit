@@ -47,8 +47,10 @@ const PTS={nyc:[['Chelsea',-73.9975,40.7445,'town'],['Hudson River',-74.0145,40.
  nefl:[['Pier',-81.3857,30.2858,'x']]};
 const q=new URLSearchParams(location.search),key=q.get('v')||'nyc',s=+(q.get('s')||1),v=VIEWS[key];
 const m=document.getElementById('m');m.style.width=800*s+'px';m.style.height=500*s+'px';
+const O=document.getElementById('out');O.textContent='gl:'+(!!document.createElement('canvas').getContext('webgl2'))+' ml:'+(typeof maplibregl);
+window.onerror=(m)=>{O.textContent+=' ERR '+m};
 const map=new maplibregl.Map({container:'m',style,center:v.c,zoom:v.z+Math.log2(s),pitch:v.pitch,bearing:v.bearing,maxPitch:70,interactive:false,attributionControl:false,fadeDuration:0,preserveDrawingBuffer:true});
-map.once('idle',()=>setTimeout(()=>{const b=map.getBounds();const pr=p=>{const x=map.project(p);return[+(x.x/s).toFixed(1),+(x.y/s).toFixed(1)]};
+map.on('error',e=>{O.textContent+=' MAPERR '+(e.error&&e.error.message)});map.on('load',()=>{O.textContent+=' loaded'});map.once('idle',()=>setTimeout(()=>{const b=map.getBounds();const pr=p=>{const x=map.project(p);return[+(x.x/s).toFixed(1),+(x.y/s).toFixed(1)]};
 const o={key,bounds:[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],spot:v.spot?pr(v.spot):null,labels:(PTS[key]||[]).map(([n,lo,la,k])=>{const p=pr([lo,la]);return[n,p[0],p[1],k,lo,la]}),center:v.c,zoom:v.z,pitch:v.pitch,w:800,h:500};
 document.getElementById('out').textContent='READY '+JSON.stringify(o)},600));
 </script></body></html>
