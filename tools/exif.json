@@ -493,5 +493,12 @@
   "date": "2026:10:21 08:00:00",
   "f": 8.0,
   "iso": 100
+ },
+ "IMG_4792-Topaz-Gigapixel-2X.jpg": {
+  "camera": "Canon EOS Rebel T6",
+  "shutter": "1/1600",
+  "f": 4.5,
+  "iso": 800,
+  "date": "2026:04:19"
  }
 }

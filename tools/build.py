@@ -77,6 +77,9 @@ def tod(h, m):
 
 def when(x):
     if not x or not x.get('date'): return None
+    if len(x['date']) == 10:  # a day with no time of day, as given by hand
+        d = datetime.datetime.strptime(x['date'], '%Y:%m:%d')
+        return dict(label=None, clock=None, day=d.strftime('%B %-d, %Y'), month=d.strftime('%B'), iso=d.strftime('%Y-%m-%d'), d=d)
     d = datetime.datetime.strptime(x['date'], '%Y:%m:%d %H:%M:%S')
     clock = d.strftime('%I:%M %p').lstrip('0').lower()
     return dict(label=tod(d.hour, d.minute), clock=clock, day=d.strftime('%B %-d, %Y'), month=d.strftime('%B'), iso=d.strftime('%Y-%m-%d'), d=d)
@@ -295,7 +298,7 @@ for i, r in enumerate(order):
         if x.get('shutter'): rows.append(('Shutter', f"{x['shutter']} sec"))
         if x.get('iso'): rows.append(('ISO', str(x['iso'])))
     if w and (x or {}).get('camera') != 'Canon EOS 10D':  # the 10D's clock runs about two hours off, so its times aren't trustworthy
-        rows.append(('Time of day', w['label']))
+        if w['label']: rows.append(('Time of day', w['label']))
         rows.append(('Month', w['month']))
     if r.get('place'): rows.append(('Place', e(r['place'])))
     rows.append(('Collection', e(r['collection'])))
