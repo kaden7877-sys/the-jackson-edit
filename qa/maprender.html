@@ -1,56 +1,44 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>map render</title>
-<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<style>html,body{margin:0;background:#fff}#m{position:absolute;left:0;top:0}#out{position:absolute;left:0;top:1010px;font:12px monospace;white-space:pre-wrap;width:1500px}</style></head>
-<body><div id="m"></div><pre id="out">rendering…</pre>
-<script>
-const C = { land: '#f3eee5', res: '#efe8dc', water: '#9fc4d2', waterDeep: '#8fb9c9', wet: '#dfe5cf', green: '#d8e4c6', wood: '#cfdcbc',
-            sand: '#f5ead0', bld: '#ebe4d8', bldTop: '#f6f1e8', road: '#ffffff', roadCase: '#d8ccb6', minor: '#fdfbf7', path: '#e6dccb' };
-const lw = (a, b) => ['interpolate', ['exponential', 1.5], ['zoom'], 9, a, 16, b];
-const style = {
-  version: 8,
-  light: { anchor: 'viewport', color: '#fff8ee', intensity: .28, position: [1.2, 210, 40] },
-  sources: { omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } },
-  layers: [
-    { id: 'bg', type: 'background', paint: { 'background-color': C.land } },
-    { id: 'res', type: 'fill', source: 'omt', 'source-layer': 'landuse', filter: ['in', ['get', 'class'], ['literal', ['residential', 'suburb', 'neighbourhood']]], paint: { 'fill-color': C.res } },
-    { id: 'wood', type: 'fill', source: 'omt', 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'wood'], paint: { 'fill-color': C.wood, 'fill-opacity': .85 } },
-    { id: 'green', type: 'fill', source: 'omt', 'source-layer': 'landcover', filter: ['in', ['get', 'class'], ['literal', ['grass', 'farmland', 'scrub']]], paint: { 'fill-color': C.green, 'fill-opacity': .75 } },
-    { id: 'wet', type: 'fill', source: 'omt', 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'wetland'], paint: { 'fill-color': C.wet } },
-    { id: 'sand', type: 'fill', source: 'omt', 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'sand'], paint: { 'fill-color': C.sand } },
-    { id: 'park', type: 'fill', source: 'omt', 'source-layer': 'park', paint: { 'fill-color': C.green, 'fill-opacity': .8 } },
-    { id: 'water-edge', type: 'line', source: 'omt', 'source-layer': 'water', paint: { 'line-color': '#c3dbe3', 'line-width': lw(1, 6), 'line-blur': lw(1, 5) } },
-    { id: 'water', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': C.water, 'fill-antialias': true } },
-    { id: 'waterway', type: 'line', source: 'omt', 'source-layer': 'waterway', layout: { 'line-cap': 'round' }, paint: { 'line-color': C.water, 'line-width': lw(.6, 4) } },
-    { id: 'path', type: 'line', source: 'omt', 'source-layer': 'transportation', minzoom: 13, filter: ['in', ['get', 'class'], ['literal', ['path', 'track']]], paint: { 'line-color': C.path, 'line-width': lw(.3, 1.2), 'line-dasharray': [2, 1.5] } },
-    { id: 'minor-case', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['minor', 'service', 'tertiary']]],
-      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#e9e0d0', 'line-width': lw(.4, 7) } },
-    { id: 'minor', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['minor', 'service', 'tertiary']]],
-      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.minor, 'line-width': lw(.25, 5.5) } },
-    { id: 'major-case', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary']]],
-      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.roadCase, 'line-width': lw(1.2, 13) } },
-    { id: 'major', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary']]],
-      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.road, 'line-width': lw(.7, 10) } },
-    { id: 'bld', type: 'fill-extrusion', source: 'omt', 'source-layer': 'building', minzoom: 12.5,
-      paint: { 'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 6], 0, C.bld, 60, C.bldTop],
-               'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': .92 } },
-  ],
-};
-
-
-const VIEWS={
- nyc:{c:[-74.0045,40.7478],z:14.1,pitch:52,bearing:29,spot:[-74.0048,40.7480]},
- 'atlantic-beach':{c:[-81.405,30.333],z:14.1,pitch:52,bearing:-18},
- nefl:{c:[-81.52,30.3],z:10.2,pitch:35,bearing:0}};
-const PTS={nyc:[['Chelsea',-73.9975,40.7445,'town'],['Hudson River',-74.0145,40.7505,'water'],['Hudson Yards',-74.0005,40.7540,'town'],['Meatpacking District',-74.0068,40.7405,'town']],
- 'atlantic-beach':[['Dutton Island',-81.4135,30.3398,'x'],['Atlantic Beach',-81.3987,30.3344,'x']],
- nefl:[['Pier',-81.3857,30.2858,'x']]};
-const q=new URLSearchParams(location.search),key=q.get('v')||'nyc',s=+(q.get('s')||1),v=VIEWS[key];
-const m=document.getElementById('m');m.style.width=800*s+'px';m.style.height=500*s+'px';
-const O=document.getElementById('out');O.textContent='gl:'+(!!document.createElement('canvas').getContext('webgl2'))+' ml:'+(typeof maplibregl);
-window.onerror=(m)=>{O.textContent+=' ERR '+m};
-const map=new maplibregl.Map({container:'m',style,center:v.c,zoom:v.z+Math.log2(s),pitch:v.pitch,bearing:v.bearing,maxPitch:70,interactive:false,attributionControl:false,fadeDuration:0,preserveDrawingBuffer:true});
-map.on('error',e=>{O.textContent+=' MAPERR '+(e.error&&e.error.message)});map.on('load',()=>{O.textContent+=' loaded'});map.once('idle',()=>setTimeout(()=>{const b=map.getBounds();const pr=p=>{const x=map.project(p);return[+(x.x/s).toFixed(1),+(x.y/s).toFixed(1)]};
-const o={key,bounds:[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],spot:v.spot?pr(v.spot):null,labels:(PTS[key]||[]).map(([n,lo,la,k])=>{const p=pr([lo,la]);return[n,p[0],p[1],k,lo,la]}),center:v.c,zoom:v.z,pitch:v.pitch,w:800,h:500};
-document.getElementById('out').textContent='READY '+JSON.stringify(o)},600));
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>map render 2d</title>
+<style>html,body{margin:0;background:#fff}canvas{display:block}#out{font:12px monospace;white-space:pre-wrap;padding:6px}</style></head>
+<body><canvas id="c" width="1600" height="1000"></canvas><pre id="out">rendering…</pre>
+<script type="module">
+const O=document.getElementById('out');
+try{
+const {default:Pbf}=await import('https://esm.sh/pbf@3.2.1');
+const {VectorTile}=await import('https://esm.sh/@mapbox/vector-tile@1.3.1');
+const V={c:[-74.0045,40.7478],z:14.1,pitch:52,bearing:29};
+const S=2,W=800*S,H=500*S,Z=V.z+Math.log2(S),ws=512*2**Z;
+const mx=lo=>(lo+180)/360*ws, my=la=>(1-Math.log(Math.tan(Math.PI/4+la*Math.PI/360))/Math.PI)/2*ws;
+const cx=mx(V.c[0]),cy=my(V.c[1]),a=-V.bearing*Math.PI/180,th=V.pitch*Math.PI/180,d=0.5/Math.tan(0.6435011087932844/2)*H;
+const P=(wx,wy)=>{let x=wx-cx,y=wy-cy;[x,y]=[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];const z=d-y*Math.sin(th);return[W/2+x*d/z,H/2+y*Math.cos(th)*d/z,d/z]};
+const C={land:'#f3eee5',res:'#efe8dc',water:'#9fc4d2',wet:'#dfe5cf',green:'#d8e4c6',wood:'#cfdcbc',sand:'#f5ead0',bld:'#ebe4d8',bldEdge:'#ddd3c3',road:'#ffffff',roadCase:'#d8ccb6',minor:'#fdfbf7',minorCase:'#e9e0d0',path:'#e6dccb'};
+const lw=(a,b)=>{const t=(Z-S/2-9+ (S>1?0:0))/(16-9);const zz=V.z;const f=(Math.pow(1.5,zz-9)-1)/(Math.pow(1.5,7)-1);return (a+(b-a)*f)*S};
+const tj=await (await fetch('https://tiles.openfreemap.org/planet')).json();const url=tj.tiles[0];
+const TZ=14,n=2**TZ;
+const tx=lo=>Math.floor((lo+180)/360*n),ty=la=>Math.floor((1-Math.log(Math.tan(Math.PI/4+la*Math.PI/360))/Math.PI)/2*n);
+const lon0=-74.035,lon1=-73.965,lat0=40.725,lat1=40.785;
+const tiles=[];for(let x=tx(lon0);x<=tx(lon1);x++)for(let y=ty(lat1);y<=ty(lat0);y++)tiles.push([x,y]);
+O.textContent='tiles '+tiles.length;
+const layers={};
+await Promise.all(tiles.map(async([x,y])=>{const r=await fetch(url.replace('{z}',TZ).replace('{x}',x).replace('{y}',y));const vt=new VectorTile(new Pbf(new Uint8Array(await r.arrayBuffer())));
+ for(const ln in vt.layers){const L=vt.layers[ln];for(let i=0;i<L.length;i++){const f=L.feature(i);const g=f.loadGeometry();const ext=L.extent;
+  const rings=g.map(r=>r.map(p=>[(x+p.x/ext)/n*ws,(y+p.y/ext)/n*ws]));(layers[ln]=layers[ln]||[]).push({t:f.type,p:f.properties,rings})}}}));
+const cv=document.getElementById('c'),g=cv.getContext('2d');g.fillStyle=C.land;g.fillRect(0,0,W,H);
+const path=rings=>{g.beginPath();for(const r of rings){r.forEach((p,i)=>{const q=P(p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])})}};
+const fill=(ln,test,col,al=1)=>{g.globalAlpha=al;g.fillStyle=col;for(const f of layers[ln]||[])if(f.t===3&&test(f.p)){path(f.rings);g.fill('evenodd')}g.globalAlpha=1};
+const line=(ln,test,col,w,dash)=>{g.strokeStyle=col;g.lineCap='round';g.lineJoin='round';g.setLineDash(dash||[]);for(const f of layers[ln]||[])if(f.t===2&&test(f.p)){const s=P(f.rings[0][0][0],f.rings[0][0][1])[2];g.lineWidth=Math.max(.5,w*s);path(f.rings);g.stroke()}g.setLineDash([])};
+const cl=k=>p=>k.includes(p.class);
+fill('landuse',cl(['residential','suburb','neighbourhood']),C.res);
+fill('landcover',cl(['wood']),C.wood,.85);fill('landcover',cl(['grass','farmland','scrub']),C.green,.75);fill('landcover',cl(['wetland']),C.wet);fill('landcover',cl(['sand']),C.sand);
+fill('park',()=>true,C.green,.8);
+fill('water',()=>true,C.water);
+line('waterway',()=>true,C.water,lw(.6,4));
+line('transportation',cl(['path','track']),C.path,lw(.3,1.2),[4*S,3*S]);
+line('transportation',cl(['minor','service','tertiary']),C.minorCase,lw(.4,7));
+line('transportation',cl(['minor','service','tertiary']),C.minor,lw(.25,5.5));
+line('transportation',cl(['motorway','trunk','primary','secondary']),C.roadCase,lw(1.2,13));
+line('transportation',cl(['motorway','trunk','primary','secondary']),C.road,lw(.7,10));
+g.globalAlpha=.92;g.fillStyle=C.bld;g.strokeStyle=C.bldEdge;g.lineWidth=.6;for(const f of layers.building||[])if(f.t===3){path(f.rings);g.fill('evenodd');g.stroke()}g.globalAlpha=1;
+O.textContent='READY tiles '+tiles.length+' layers '+Object.keys(layers).join(',');
+}catch(e){O.textContent='ERR '+e.message}
 </script></body></html>

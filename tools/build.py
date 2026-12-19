@@ -234,12 +234,15 @@ VIEW = {'Atlantic Beach, FL': ('atlantic-beach', (-81.3987, 30.3344)), 'Mayport,
         'Manitou Springs, CO': ('manitou', (-104.917, 38.857))}
 
 def merc(v, lon, lat):
-    """lon/lat -> pixel on a rendered view (web mercator, 512px tiles, as MapLibre draws it)"""
+    """lon/lat -> pixel on a rendered view, the way MapLibre's camera draws it (web mercator, 512px tiles, bearing, pitch)"""
     import math
     ws = 512 * 2 ** v['zoom']
     X = lambda lo: (lo + 180) / 360 * ws
     Y = lambda la: (1 - math.log(math.tan(math.radians(la)) + 1 / math.cos(math.radians(la))) / math.pi) / 2 * ws
-    return X(lon) - X(v['center'][0]) + v['w'] / 2, Y(lat) - Y(v['center'][1]) + v['h'] / 2
+    x, y = X(lon) - X(v['center'][0]), Y(lat) - Y(v['center'][1])
+    a = math.radians(-v.get('bearing', 0)); x, y = x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+    th = math.radians(v.get('pitch', 0)); d = 0.5 / math.tan(0.6435011087932844 / 2) * v['h']; z = d - y * math.sin(th)
+    return v['w'] / 2 + x * d / z, v['h'] / 2 + y * math.cos(th) * d / z
 
 def where_map(place):
     """a still map from real OpenStreetMap data in the site's colors, one dot (none when the place is a whole area)"""
@@ -247,7 +250,7 @@ def where_map(place):
     key, pt = VIEW[place]; v = MAPV[key]; w, h = v['w'], v['h']
     g = [f'<svg class="wm-o" viewBox="0 0 {w} {h}" aria-hidden="true">']
     sx = sy = None
-    if pt: sx, sy = v['spot'] if v.get('spot') else merc(v, *pt)
+    if pt: sx, sy = merc(v, *pt)
     SKIP = {'nefl': {'Neptune Beach', 'Intracoastal Waterway', 'Jacksonville Beach'}, 'usvi': {'Coral Bay'}}
     for nm, x, y, kind, lo, la in v['labels']:
         if place.startswith(nm) or nm in SKIP.get(key, ()): continue

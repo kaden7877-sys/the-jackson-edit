@@ -27,7 +27,8 @@
   "zoom": 14.1,
   "pitch": 52,
   "w": 800,
-  "h": 500
+  "h": 500,
+  "bearing": -18
  },
  "mayport": {
   "bounds": [
@@ -57,7 +58,8 @@
   "zoom": 13.6,
   "pitch": 50,
   "w": 800,
-  "h": 500
+  "h": 500,
+  "bearing": -10
  },
  "jacksonville": {
   "bounds": [
@@ -87,7 +89,8 @@
   "zoom": 14.2,
   "pitch": 55,
   "w": 800,
-  "h": 500
+  "h": 500,
+  "bearing": 20
  },
  "nefl": {
   "bounds": [
@@ -170,7 +173,8 @@
   "zoom": 10.2,
   "pitch": 35,
   "w": 800,
-  "h": 500
+  "h": 500,
+  "bearing": 0
  },
  "usvi": {
   "bounds": [
@@ -237,7 +241,8 @@
   "zoom": 10.9,
   "pitch": 40,
   "w": 800,
-  "h": 500
+  "h": 500,
+  "bearing": 0
  },
  "st-john": {
   "bounds": [
@@ -283,7 +288,8 @@
   "zoom": 12.2,
   "pitch": 45,
   "w": 800,
-  "h": 500
+  "h": 500,
+  "bearing": 0
  },
  "manitou": {
   "bounds": [
@@ -321,6 +327,7 @@
   "zoom": 12.3,
   "pitch": 50,
   "w": 800,
-  "h": 500
+  "h": 500,
+  "bearing": 10
  }
 }
