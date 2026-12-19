@@ -226,7 +226,7 @@ def fov_svg(x, w, h):
 
 MAPV = json.load(open(f'{T}/mapviews.json'))
 VIEW = {'Atlantic Beach, FL': ('atlantic-beach', (-81.3987, 30.3344)), 'Mayport, FL': ('mayport', (-81.432, 30.3936)),
-        'Jacksonville, FL': ('jacksonville', (-81.6557, 30.3322)), 'Northeast Florida': ('nefl', None),
+        'Jacksonville, FL': ('jacksonville', (-81.6557, 30.3322)), 'Northeast Florida': ('nefl', None), 'Jacksonville Beach Pier, FL': ('nefl', (-81.3857, 30.2858)),
         'U.S. Virgin Islands': ('usvi', None), 'St. John, U.S. Virgin Islands': ('st-john', (-64.73, 18.335)),
         'Manitou Springs, CO': ('manitou', (-104.917, 38.857))}
 
