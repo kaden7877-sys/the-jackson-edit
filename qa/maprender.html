@@ -17,7 +17,7 @@ const lw=(a,b)=>{const t=(Z-S/2-9+ (S>1?0:0))/(16-9);const zz=V.z;const f=(Math.
 const tj=await (await fetch('https://tiles.openfreemap.org/planet')).json();const url=tj.tiles[0];
 const TZ=14,n=2**TZ;
 const tx=lo=>Math.floor((lo+180)/360*n),ty=la=>Math.floor((1-Math.log(Math.tan(Math.PI/4+la*Math.PI/360))/Math.PI)/2*n);
-const lon0=-74.035,lon1=-73.965,lat0=40.725,lat1=40.785;
+const lon0=-74.045,lon1=-73.96,lat0=40.72,lat1=40.775;
 const tiles=[];for(let x=tx(lon0);x<=tx(lon1);x++)for(let y=ty(lat1);y<=ty(lat0);y++)tiles.push([x,y]);
 O.textContent='tiles '+tiles.length;
 const layers={};
@@ -28,7 +28,7 @@ const cv=document.getElementById('c'),g=cv.getContext('2d');g.fillStyle=C.land;g
 const path=rings=>{g.beginPath();for(const r of rings){r.forEach((p,i)=>{const q=P(p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])})}};
 const fill=(ln,test,col,al=1)=>{g.globalAlpha=al;g.fillStyle=col;for(const f of layers[ln]||[])if(f.t===3&&test(f.p)){path(f.rings);g.fill('evenodd')}g.globalAlpha=1};
 const line=(ln,test,col,w,dash)=>{g.strokeStyle=col;g.lineCap='round';g.lineJoin='round';g.setLineDash(dash||[]);for(const f of layers[ln]||[])if(f.t===2&&test(f.p)){const s=P(f.rings[0][0][0],f.rings[0][0][1])[2];g.lineWidth=Math.max(.5,w*s);path(f.rings);g.stroke()}g.setLineDash([])};
-const cl=k=>p=>k.includes(p.class);
+const cl=k=>p=>k.includes(p.class)&&p.brunnel!=='tunnel';
 fill('landuse',cl(['residential','suburb','neighbourhood']),C.res);
 fill('landcover',cl(['wood']),C.wood,.85);fill('landcover',cl(['grass','farmland','scrub']),C.green,.75);fill('landcover',cl(['wetland']),C.wet);fill('landcover',cl(['sand']),C.sand);
 fill('park',()=>true,C.green,.8);
