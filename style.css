@@ -1163,18 +1163,20 @@ html.y90 .odo{background:#141414;box-shadow:3px 3px 0 #d6281f}
  html.y90 .dispo[aria-pressed=true] .dsw{background:#d6281f}
 }
 /* r88 the disposable camera look, everywhere it can be switched on (menu on phones, footer on bigger screens) */
-html.dispo-on main img:not(.wm img):not([src$=".svg"]),html.dispo-on .pol img{filter:sepia(.32) saturate(1.65) contrast(1.18) brightness(1.06) hue-rotate(-8deg);transition:filter .5s}
+html.dispo-on main img:not(.wm img):not([src$=".svg"]),html.dispo-on .pol img{filter:sepia(.42) saturate(1.85) contrast(1.24) brightness(1.05) hue-rotate(-10deg);transition:filter .5s}
 html.dispo-on .card .ph,html.dispo-on .lost-ph,html.dispo-on .stage,html.dispo-on .pd-hero{position:relative}
 html.dispo-on .card .ph::after,html.dispo-on .lost-ph::after,html.dispo-on .pd-hero::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:1;background:radial-gradient(ellipse 72% 64% at 50% 45%,rgba(255,248,228,.22),rgba(255,248,228,0) 55%,rgba(40,18,0,.42) 100%),linear-gradient(118deg,rgba(255,110,30,.32),rgba(255,128,40,0) 30%);mix-blend-mode:soft-light}
-html.dispo-on .card .ph::before,html.dispo-on .stage::after,html.dispo-on .pd-hero::before{content:var(--ds,"");position:absolute;right:12px;bottom:10px;z-index:3;pointer-events:none;font:700 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#ff8a2b;text-shadow:0 0 5px rgba(255,110,20,.85);opacity:.95}
-html.dispo-on .stage::after{right:clamp(16px,4vw,48px);bottom:28px;font-size:15px}
+html.dispo-on .card .ph::before,html.dispo-on .pd-hero::before{content:var(--ds,"");position:absolute;right:12px;bottom:10px;z-index:3;pointer-events:none;font:700 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#ff8a2b;text-shadow:0 0 5px rgba(255,110,20,.85);opacity:.95}
 html.dispo-on .pd-hero::before{bottom:18px;right:clamp(16px,3vw,32px);font-size:15px}
-html.dispo-on body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+html.dispo-on body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.34;mix-blend-mode:overlay;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-html.dispo-on .ix-th img{filter:sepia(.32) saturate(1.65) contrast(1.18) hue-rotate(-8deg)}
+/* a warm light leak across the screen, so it's plain the mode is on */
+html.dispo-on body::before{content:"";position:fixed;inset:0;z-index:2147482999;pointer-events:none;mix-blend-mode:screen;opacity:.55;
+ background:radial-gradient(ellipse 55% 40% at 0% 100%,rgba(255,96,24,.55),rgba(255,96,24,0) 70%),radial-gradient(ellipse 40% 30% at 100% 0%,rgba(255,170,60,.35),rgba(255,170,60,0) 70%)}
+html.dispo-on .ix-th img{filter:sepia(.42) saturate(1.85) contrast(1.24) hue-rotate(-10deg)}
 .dflash{position:fixed;inset:0;z-index:2147483002;background:#fff;pointer-events:none;animation:dflash .6s ease-out both}
 @keyframes dflash{0%{opacity:0}8%{opacity:.95}100%{opacity:0}}
-.dctr{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:120;display:flex;align-items:baseline;gap:4px;padding:6px 10px;border-radius:8px;background:#1b1a18;color:#ff8a2b;font:700 15px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-shadow:0 0 5px rgba(255,110,20,.8);box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
+.dctr{position:fixed;right:14px;top:calc(var(--nav,72px) + 12px + env(safe-area-inset-top));z-index:120;display:flex;align-items:baseline;gap:4px;padding:6px 10px;border-radius:8px;background:#1b1a18;color:#ff8a2b;font:700 15px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-shadow:0 0 5px rgba(255,110,20,.8);box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
 .dctr i{font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
 .fdispo{display:none}
 @media (min-width:761px){.fdispo:not([hidden]){display:inline-flex;align-items:center;gap:6px;padding:0;background:none;border:0;font:inherit;color:var(--mute);cursor:pointer}
